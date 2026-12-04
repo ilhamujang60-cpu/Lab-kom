@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Ruangan — LABkom Admin Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased flex">
+
+  <!-- ==================== SIDEBAR NAVIGASI KIRI ==================== -->
+  <aside
+    id="admin-sidebar"
+    class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200/90 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-200"
+  >
+    <div>
+      <!-- Logo Admin Pojok Kiri Atas -->
+      <div class="h-[72px] px-6 flex items-center justify-between border-b border-slate-100">
+        <a href="admin.html" class="inline-flex items-center gap-2.5">
+          <img
+            src="assets/labkom-admin.svg"
+            onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'assets/labkom.svg'; } else { this.style.display = 'none'; document.getElementById('logo-fallback').classList.remove('hidden'); }"
+            alt="Logo LABkom Admin"
+            class="h-8 sm:h-9 w-auto object-contain select-none"
+          />
+          <span id="logo-fallback" class="hidden inline-flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-[#0038B8] text-white flex items-center justify-center font-extrabold text-sm">L</span>
+            <span class="text-xl font-extrabold tracking-tight text-[#0038B8]">LAB<span class="font-semibold text-[#38BDF8]">kom</span></span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          onclick="toggleMobileSidebar()"
+          aria-label="Tutup menu"
+          class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu Admin Workspace -->
+      <div class="px-4 py-6">
+        <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          ADMIN WORKSPACE
+        </p>
+
+        <nav class="mt-3 space-y-1 text-xs sm:text-[13px]">
+          <a
+            href="admin.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <a
+            href="admin-ruangan.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Kelola Ruangan</span>
+          </a>
+
+          <a
+            href="admin-jadwal.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#EFF6FF] text-[#2563EB] font-semibold transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Jadwal</span>
+          </a>
+
+          <a
+            href="admin-inventaris.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Inventaris &amp; PC Rusak</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Bagian Bawah Sidebar: Butuh Bantuan & Keluar -->
+    <div class="p-4 space-y-4">
+      <div class="rounded-2xl bg-[#EFF6FF]/85 p-4">
+        <div class="w-7 h-7 rounded-lg bg-white text-[#2563EB] flex items-center justify-center shadow-2xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-[#0F172A]">Butuh bantuan?</p>
+        <p class="mt-0.5 text-[11px] text-slate-500">Hubungi tim IT kampus</p>
+      </div>
+
+      <button
+        type="button"
+        onclick="clearAuthSession()"
+        class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#DC2626] hover:bg-red-50 transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Backdrop Sidebar Mobile -->
+  <div
+    id="sidebar-backdrop"
+    onclick="toggleMobileSidebar()"
+    class="hidden fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
+  ></div>
+
+  <!-- ==================== AREA KANAN (HEADER BIRU + KONTEN) ==================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Header Biru -->
+    <header class="sticky top-0 z-20 h-[72px] bg-[#0038B8] text-white px-4 sm:px-8 flex items-center justify-between gap-4 shadow-xs">
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="toggleMobileSidebar()"
+          aria-label="Buka navigasi"
+          class="lg:hidden p-2 rounded-lg text-white/90 hover:bg-white/10"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- Breadcrumb Workspace -->
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-white/75">Workspace</span>
+          <span class="text-white/50">/</span>
+          <span class="font-semibold text-white">Jadwal Ruangan</span>
+        </div>
+      </div>
+
+      <!-- Notifikasi & Profil Admin Kanan -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- Lonceng Notifikasi -->
+        <div class="relative" id="notif-wrapper">
+          <button
+            type="button"
+            onclick="toggleNotifDropdown()"
+            aria-label="Notifikasi"
+            class="relative p-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+          </button>
+
+          <div
+            id="notif-dropdown"
+            class="hidden absolute right-0 mt-2 w-80 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#0F172A]">Antrean Masuk</span>
+              <span id="notif-badge-count" class="text-[11px] font-semibold text-[#2563EB]">0 Menunggu</span>
+            </div>
+            <div id="notif-list" class="divide-y divide-slate-100 max-h-60 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Profil Admin -->
+        <div class="relative" id="user-menu-wrapper">
+          <button
+            type="button"
+            onclick="toggleUserDropdown()"
+            class="flex items-center gap-2.5 text-left rounded-full py-1 pl-1 pr-2 hover:bg-white/10 transition focus:outline-none"
+          >
+            <img
+              src="assets/user.png"
+              alt="Foto Profil Admin"
+              class="w-10 h-10 rounded-full object-cover border-2 border-white/85 bg-white shrink-0"
+            />
+            <div class="hidden sm:block leading-tight">
+              <p id="nav-user-name" class="text-sm font-bold text-white">Jum'atul Fitri</p>
+              <p class="text-[11px] text-white/80">Administrator</p>
+            </div>
+            <svg
+              id="user-chevron"
+              class="w-3.5 h-3.5 text-white/90 transition-transform duration-150"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div
+            id="user-dropdown"
+            class="hidden absolute right-0 mt-2 w-60 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-5 py-4 border-b border-slate-200/80">
+              <p id="dropdown-user-name" class="text-sm font-bold text-[#0F172A] truncate">Jum'atul Fitri</p>
+              <p id="dropdown-user-email" class="text-xs text-slate-400 mt-0.5 truncate">admin@kampus.ac.id</p>
+            </div>
+            <div class="p-3 space-y-1.5">
+              <button
+                type="button"
+                onclick="openProfileModal()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition"
+              >
+                Profil
+              </button>
+              <button
+                type="button"
+                onclick="clearAuthSession()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] transition"
+              >
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA JADWAL RUANGAN ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-7 sm:py-8">
+
+      <!-- Judul & Subjudul -->
+      <div>
+        <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] tracking-tight">
+          Jadwal ruangan
+        </h1>
+        <p class="mt-1 text-xs sm:text-sm text-slate-500">
+          Satu tampilan untuk seluruh aktivitas laboratorium kampus.
+        </p>
+      </div>
+
+      <!-- Toolbar Kontrol Kalender -->
+      <section class="mt-6 bg-white rounded-2xl border border-slate-200/90 px-4 py-3.5 shadow-2xs flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Navigasi Minggu -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="goToToday()"
+            class="h-9 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-xs font-semibold text-slate-700 transition"
+          >
+            Hari ini
+          </button>
+
+          <div class="inline-flex items-center gap-1">
+            <button
+              type="button"
+              onclick="shiftPeriod(-1)"
+              aria-label="Periode sebelumnya"
+              class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#0F172A] flex items-center justify-center transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onclick="shiftPeriod(1)"
+              aria-label="Periode berikutnya"
+              class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#0F172A] flex items-center justify-center transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <h2 id="calendar-range-label" class="text-sm sm:text-base font-bold text-[#0F172A]">
+            23–29 November 2026
+          </h2>
+        </div>
+
+        <!-- Filter Ruangan & Mode Tampilan -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select
+            id="room-filter-select"
+            onchange="renderScheduleGrid()"
+            aria-label="Filter ruangan laboratorium"
+            class="h-9 px-3.5 rounded-xl bg-white border border-slate-200/90 focus:border-[#2563EB] text-xs font-medium text-slate-700 outline-none transition"
+          >
+            <option value="all">Semua ruangan</option>
+          </select>
+
+          <select
+            id="view-mode-select"
+            onchange="handleViewModeChange()"
+            aria-label="Mode tampilan kalender"
+            class="h-9 px-3.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-semibold text-[#2563EB] outline-none transition"
+          >
+            <option value="week">Mingguan</option>
+            <option value="day">Harian</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- ==================== GRID KALENDER MINGGUAN / HARIAN ==================== -->
+      <section class="mt-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <div id="calendar-grid-container" class="min-w-[860px]">
+            <!-- Header Hari & Grid Jam dirender dinamis oleh JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Legenda Status & Zona Waktu -->
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-500">
+        <div class="flex flex-wrap items-center gap-6">
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-xs bg-[#2563EB]"></span>
+            <span>Disetujui</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-xs bg-[#F59E0B]"></span>
+            <span>Menunggu</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-xs bg-[#94A3B8]"></span>
+            <span>Selesai</span>
+          </span>
+        </div>
+
+        <p class="text-[11px] sm:text-xs text-slate-400">
+          Seluruh jadwal dalam Waktu Indonesia Barat (WIB)
+        </p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL DETAIL JADWAL ==================== -->
+  <div
+    id="schedule-detail-modal"
+    onclick="if (event.target === this) closeScheduleDetailModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-[1px] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sched-modal-title"
+  >
+    <div class="w-full max-w-[460px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeScheduleDetailModal()"
+        aria-label="Tutup detail jadwal"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2.5">
+        <span id="sched-modal-badge"></span>
+        <span id="sched-modal-code" class="text-xs font-bold text-slate-400">LB-01-001</span>
+      </div>
+
+      <h2 id="sched-modal-title" class="mt-2 text-xl font-bold text-[#0F172A] tracking-tight">
+        Detail Jadwal Ruangan
+      </h2>
+      <p id="sched-modal-room" class="mt-0.5 text-xs sm:text-sm font-semibold text-[#2563EB]">
+        Lab Komputer 1
+      </p>
+
+      <div class="mt-5 space-y-3 text-xs sm:text-sm border-y border-slate-100 py-4">
+        <div class="flex justify-between gap-4">
+          <span class="text-slate-500">Kegiatan / Keperluan</span>
+          <span id="sched-modal-activity" class="font-bold text-[#0F172A] text-right">-</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-slate-500">Peminjam</span>
+          <span id="sched-modal-borrower" class="font-medium text-[#0F172A] text-right">-</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-slate-500">Tanggal</span>
+          <span id="sched-modal-date" class="font-medium text-[#0F172A] text-right">-</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-slate-500">Waktu</span>
+          <span id="sched-modal-time" class="font-medium text-[#0F172A] text-right">-</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="text-slate-500">Jumlah Peserta</span>
+          <span id="sched-modal-participants" class="font-medium text-[#0F172A] text-right">-</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <a
+          id="sched-modal-dashboard-link"
+          href="admin.html"
+          class="hidden flex-1 h-11 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2563EB] text-xs sm:text-sm font-semibold flex items-center justify-center transition"
+        >
+          Tinjau di Dashboard
+        </a>
+        <button
+          type="button"
+          onclick="closeScheduleDetailModal()"
+          class="flex-1 h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-xs sm:text-sm font-semibold transition shadow-xs"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PROFIL ADMIN ==================== -->
+  <div
+    id="profile-modal"
+    onclick="if (event.target === this) closeProfileModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profile-modal-title"
+  >
+    <div class="w-full max-w-[460px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        aria-label="Tutup modal profil"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="profile-modal-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+        Profil administrator
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-500">
+        Informasi akun pengelola laboratorium.
+      </p>
+
+      <div class="mt-6 space-y-4 text-sm">
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Nama lengkap</span>
+          <span id="modal-user-nama" class="col-span-7 font-medium text-[#0F172A]">Jum'atul Fitri</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">NIP / ID Admin</span>
+          <span id="modal-user-nim" class="col-span-7 font-medium text-[#0F172A]">720819310801</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Unit kerja</span>
+          <span id="modal-user-prodi" class="col-span-7 font-medium text-[#0F172A]">UPT Laboratorium Komputer</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Email</span>
+          <span id="modal-user-email" class="col-span-7 font-medium text-[#0F172A] break-all">admin@kampus.ac.id</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        class="mt-7 w-full h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-sm font-semibold transition shadow-xs"
+      >
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/realtime-notif.js"></script>
+  <script>
+    const session = requireRole('admin');
+    const currentUser = (session && session.user) ? session.user : {
+      nama: "Jum'atul Fitri",
+      nim_nip: '720819310801',
+      prodi: 'UPT Laboratorium Komputer',
+      email: 'admin@kampus.ac.id',
+      role: 'admin'
+    };
+
+    const DAY_NAMES_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const MONTH_NAMES_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const SHORT_MONTH_ID = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+      'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+    ];
+
+    const START_HOUR = 8;
+    const END_HOUR = 18; // Menampilkan label 08.00 hingga 17.00 (10 slot jam)
+    const ROW_HEIGHT_PX = 64;
+
+    let activeAnchorDate = new Date();
+    let viewMode = 'week'; // 'week' | 'day'
+    let allSchedules = [];
+    let roomDirectory = [
+      { id: 1, nama_ruangan: 'Lab Komputer 1' },
+      { id: 2, nama_ruangan: 'Lab Komputer 2' }
+    ];
+
+    function initAdminHeader() {
+      const displayName = currentUser.nama || "Jum'atul Fitri";
+      document.getElementById('nav-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
+
+      document.getElementById('modal-user-nama').textContent = displayName;
+      document.getElementById('modal-user-nim').textContent = currentUser.nim_nip || '720819310801';
+      document.getElementById('modal-user-prodi').textContent = currentUser.prodi || 'UPT Laboratorium Komputer';
+      document.getElementById('modal-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
+    }
+
+    function toIsoDateLocal(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMondayOfWeek(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = d.getDay(); // 0 = Minggu, 1 = Senin, ...
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function addDays(dateObj, offset) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      d.setDate(d.getDate() + offset);
+      return d;
+    }
+
+    function parseTimeToDecimal(timeStr) {
+      const parts = String(timeStr || '08:00').slice(0, 5).split(':').map(Number);
+      return (parts[0] || 8) + ((parts[1] || 0) / 60);
+    }
+
+    function formatTimeDot(timeStr) {
+      return String(timeStr || '08:00').slice(0, 5).replace(':', '.');
+    }
+
+    function normalizeRawStatus(raw) {
+      const s = String(raw || 'pending').toLowerCase();
+      if (s === 'approved' || s === 'disetujui' || s === 'completed' || s === 'selesai') return 'approved';
+      if (s === 'rejected' || s === 'ditolak' || s === 'cancelled' || s === 'dibatalkan') return 'rejected';
+      return 'pending';
+    }
+
+    // Tentukan status tampilan kalender: 'approved' (Disetujui), 'pending' (Menunggu), atau 'completed' (Selesai)
+    function resolveCalendarVisualState(item) {
+      if (item.status === 'pending') return 'pending';
+      const endDt = new Date(`${item.tanggal}T${String(item.jam_selesai || '10:00').slice(0, 5)}:00`);
+      if (!isNaN(endDt.getTime()) && endDt < new Date()) {
+        return 'completed';
+      }
+      return 'approved';
+    }
+
+    function buildDefaultWeekSchedules() {
+      const monday = getMondayOfWeek(new Date());
+      return [
+        {
+          id: 901,
+          kode_booking: 'LB-01-SCH-01',
+          room_id: 1,
+          room_name: 'Lab Komputer 1',
+          nama_peminjam: 'Dosen Pengampu Web',
+          nim_nip: '1988041201',
+          tanggal: toIsoDateLocal(addDays(monday, 0)),
+          jam_mulai: '08:00',
+          jam_selesai: '10:00',
+          jumlah_peserta: 28,
+          keperluan: 'Praktikum Web',
+          status: 'approved'
+        },
+        {
+          id: 902,
+          kode_booking: 'LB-02-SCH-02',
+          room_id: 2,
+          room_name: 'Lab Komputer 2',
+          nama_peminjam: 'Dosen Multimedia',
+          nim_nip: '1989071902',
+          tanggal: toIsoDateLocal(addDays(monday, 0)),
+          jam_mulai: '13:00',
+          jam_selesai: '15:00',
+          jumlah_peserta: 24,
+          keperluan: 'Kelas Multimedia',
+          status: 'approved'
+        },
+        {
+          id: 903,
+          kode_booking: 'LB-01-SCH-03',
+          room_id: 1,
+          room_name: 'Lab Komputer 1',
+          nama_peminjam: 'Dosen Basis Data',
+          nim_nip: '1987021003',
+          tanggal: toIsoDateLocal(addDays(monday, 1)),
+          jam_mulai: '10:00',
+          jam_selesai: '12:00',
+          jumlah_peserta: 30,
+          keperluan: 'Basis Data',
+          status: 'approved'
+        },
+        {
+          id: 904,
+          kode_booking: 'LB-01-SCH-04',
+          room_id: 1,
+          room_name: 'Lab Komputer 1',
+          nama_peminjam: 'Alya Putri',
+          nim_nip: '220101001',
+          tanggal: toIsoDateLocal(addDays(monday, 2)),
+          jam_mulai: '10:00',
+          jam_selesai: '12:00',
+          jumlah_peserta: 26,
+          keperluan: 'Praktikum Web',
+          status: 'pending'
+        },
+        {
+          id: 905,
+          kode_booking: 'LB-02-SCH-05',
+          room_id: 2,
+          room_name: 'Lab Komputer 2',
+          nama_peminjam: 'Rizky Saputra',
+          nim_nip: '220101017',
+          tanggal: toIsoDateLocal(addDays(monday, 2)),
+          jam_mulai: '15:00',
+          jam_selesai: '17:00',
+          jumlah_peserta: 22,
+          keperluan: 'Pelatihan Python',
+          status: 'pending'
+        },
+        {
+          id: 906,
+          kode_booking: 'LB-02-SCH-06',
+          room_id: 2,
+          room_name: 'Lab Komputer 2',
+          nama_peminjam: 'Siti Rahmawati',
+          nim_nip: '2401111340',
+          tanggal: toIsoDateLocal(addDays(monday, 3)),
+          jam_mulai: '08:00',
+          jam_selesai: '10:00',
+          jumlah_peserta: 18,
+          keperluan: 'Diskusi Tugas Akhir',
+          status: 'approved'
+        },
+        {
+          id: 907,
+          kode_booking: 'LB-01-SCH-07',
+          room_id: 1,
+          room_name: 'Lab Komputer 1',
+          nama_peminjam: 'Tim Riset Ilkom',
+          nim_nip: '220101045',
+          tanggal: toIsoDateLocal(addDays(monday, 3)),
+          jam_mulai: '13:00',
+          jam_selesai: '15:00',
+          jumlah_peserta: 15,
+          keperluan: 'Riset Mahasiswa',
+          status: 'approved'
+        },
+        {
+          id: 908,
+          kode_booking: 'LB-01-SCH-08',
+          room_id: 1,
+          room_name: 'Lab Komputer 1',
+          nama_peminjam: 'Nadia Permata',
+          nim_nip: '220101024',
+          tanggal: toIsoDateLocal(addDays(monday, 4)),
+          jam_mulai: '10:00',
+          jam_selesai: '12:00',
+          jumlah_peserta: 25,
+          keperluan: 'Workshop UI/UX',
+          status: 'approved'
+        },
+        {
+          id: 909,
+          kode_booking: 'LB-02-SCH-09',
+          room_id: 2,
+          room_name: 'Lab Komputer 2',
+          nama_peminjam: 'Himpunan Mahasiswa Ilkom',
+          nim_nip: '220101088',
+          tanggal: toIsoDateLocal(addDays(monday, 5)),
+          jam_mulai: '08:00',
+          jam_selesai: '10:00',
+          jumlah_peserta: 24,
+          keperluan: 'Pelatihan Himpunan',
+          status: 'approved'
+        }
+      ];
+    }
+
+    async function loadRoomOptions() {
+      try {
+        const localRooms = JSON.parse(localStorage.getItem('labkom_rooms') || 'null');
+        if (Array.isArray(localRooms) && localRooms.length > 0) {
+          roomDirectory = localRooms;
+        }
+      } catch (_) {}
+
+      if (typeof apiRequest === 'function') {
+        try {
+          const res = await apiRequest('/rooms');
+          const apiRooms = Array.isArray(res) ? res : (res.data || res.rooms || []);
+          if (apiRooms.length > 0) {
+            roomDirectory = apiRooms.map((r) => ({
+              id: r.id,
+              nama_ruangan: r.nama_ruangan || r.name || `Lab Komputer ${r.id}`
+            }));
+          }
+        } catch (_) {}
+      }
+
+      const selectEl = document.getElementById('room-filter-select');
+      const currentVal = selectEl.value || 'all';
+      selectEl.innerHTML = '<option value="all">Semua ruangan</option>';
+      roomDirectory.forEach((room) => {
+        const opt = document.createElement('option');
+        opt.value = String(room.id);
+        opt.textContent = room.nama_ruangan;
+        selectEl.appendChild(opt);
+      });
+      selectEl.value = currentVal;
+    }
+
+    async function loadAllScheduleData() {
+      const mergedMap = new Map();
+
+      buildDefaultWeekSchedules().forEach((item) => {
+        mergedMap.set(item.kode_booking, { ...item });
+      });
+
+      const roomNameById = new Map(roomDirectory.map((r) => [String(r.id), r.nama_ruangan]));
+
+      try {
+        const saved = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
+        saved.forEach((item) => {
+          const status = normalizeRawStatus(item.status);
+          if (status === 'rejected') return; // Jadwal ditolak tidak memblokir kalender
+
+          const labId = String(item.room_id || '1');
+          const code = item.kode_booking || `LB-${labId.padStart(2, '0')}-${String(item.id).padStart(3, '0')}`;
+          mergedMap.set(code, {
+            id: item.id,
+            kode_booking: code,
+            room_id: Number(labId),
+            room_name: item.room_name || roomNameById.get(labId) || `Lab Komputer ${labId}`,
+            nama_peminjam: item.nama_peminjam || 'Mahasiswa',
+            nim_nip: item.nim_nip || '-',
+            tanggal: String(item.tanggal || '').slice(0, 10),
+            jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
+            jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
+            jumlah_peserta: item.jumlah_peserta || 20,
+            keperluan: item.keperluan || 'Praktikum Lab',
+            status
+          });
+        });
+      } catch (_) {}
+
+      if (typeof apiRequest === 'function') {
+        try {
+          const res = await apiRequest('/bookings');
+          const list = Array.isArray(res) ? res : (res.data || res.bookings || []);
+          list.forEach((item) => {
+            const status = normalizeRawStatus(item.status);
+            if (status === 'rejected') return;
+
+            const labId = String(item.room_id || '1');
+            const code = item.kode_booking || `LB-${labId.padStart(2, '0')}-${String(item.id).padStart(3, '0')}`;
+            mergedMap.set(code, {
+              id: item.id,
+              kode_booking: code,
+              room_id: Number(labId),
+              room_name: item.room_name || item.nama_ruangan || roomNameById.get(labId) || `Lab Komputer ${labId}`,
+              nama_peminjam: item.nama_peminjam || item.user_nama || 'Mahasiswa',
+              nim_nip: item.nim_nip || '-',
+              tanggal: String(item.tanggal || '').slice(0, 10),
+              jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
+              jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
+              jumlah_peserta: item.jumlah_peserta || 20,
+              keperluan: item.keperluan || 'Praktikum Lab',
+              status
+            });
+          });
+        } catch (_) {}
+      }
+
+      allSchedules = Array.from(mergedMap.values());
+      updateTopNotifSummary();
+      renderScheduleGrid();
+    }
+
+    function updateTopNotifSummary() {
+      const pendingItems = allSchedules.filter((s) => s.status === 'pending');
+      document.getElementById('notif-badge-count').textContent = `${pendingItems.length} Menunggu`;
+      document.getElementById('notif-dot').classList.toggle('hidden', pendingItems.length === 0);
+
+      const notifListEl = document.getElementById('notif-list');
+      if (pendingItems.length === 0) {
+        notifListEl.innerHTML = '<div class="px-4 py-4 text-center text-slate-400">Tidak ada pengajuan menunggu.</div>';
+      } else {
+        notifListEl.innerHTML = pendingItems.slice(0, 5).map((item) => `
+          <a href="admin.html" class="block px-4 py-3 hover:bg-slate-50">
+            <p class="font-bold text-[#0F172A]">${escapeHtml(item.nama_peminjam)} &middot; ${escapeHtml(item.room_name)}</p>
+            <p class="text-slate-500 mt-0.5">${formatFullDateId(item.tanggal)}, ${formatTimeDot(item.jam_mulai)}–${formatTimeDot(item.jam_selesai)}</p>
+          </a>
+        `).join('');
+      }
+    }
+
+    // Hook otomatis dari js/realtime-notif.js
+    window.onLabkomRealtimeSync = function () {
+      loadAllScheduleData();
+    };
+
+    // ==================== NAVIGASI KALENDER ====================
+    function goToToday() {
+      activeAnchorDate = new Date();
+      renderScheduleGrid();
+    }
+
+    function shiftPeriod(direction) {
+      const stepDays = viewMode === 'week' ? 7 * direction : direction;
+      activeAnchorDate = addDays(activeAnchorDate, stepDays);
+      renderScheduleGrid();
+    }
+
+    function handleViewModeChange() {
+      viewMode = document.getElementById('view-mode-select').value;
+      renderScheduleGrid();
+    }
+
+    function formatRangeHeader(daysList) {
+      if (daysList.length === 1) {
+        const d = daysList[0];
+        return `${d.getDate()} ${MONTH_NAMES_ID[d.getMonth()]} ${d.getFullYear()}`;
+      }
+      const first = daysList[0];
+      const last = daysList[daysList.length - 1];
+      if (first.getMonth() === last.getMonth() && first.getFullYear() === last.getFullYear()) {
+        return `${first.getDate()}–${last.getDate()} ${MONTH_NAMES_ID[first.getMonth()]} ${first.getFullYear()}`;
+      }
+      if (first.getFullYear() === last.getFullYear()) {
+        return `${first.getDate()} ${SHORT_MONTH_ID[first.getMonth()]} – ${last.getDate()} ${SHORT_MONTH_ID[last.getMonth()]} ${last.getFullYear()}`;
+      }
+      return `${first.getDate()} ${SHORT_MONTH_ID[first.getMonth()]} ${first.getFullYear()} – ${last.getDate()} ${SHORT_MONTH_ID[last.getMonth()]} ${last.getFullYear()}`;
+    }
+
+    function formatFullDateId(isoDate) {
+      if (!isoDate) return '-';
+      const parts = String(isoDate).slice(0, 10).split('-').map(Number);
+      if (parts.length !== 3) return isoDate;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return `${DAY_NAMES_ID[d.getDay()]}, ${d.getDate()} ${MONTH_NAMES_ID[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Hitung posisi kolom menyamping bila dua ruangan dipakai di jam yang sama
+    function assignOverlapLayout(dayEvents) {
+      const sorted = [...dayEvents].sort((a, b) => a._start - b._start || a._end - b._end);
+      const placed = sorted.map((ev) => ({ ...ev, _colIndex: 0, _colTotal: 1 }));
+
+      for (let i = 0; i < placed.length; i++) {
+        const group = [placed[i]];
+        for (let j = i + 1; j < placed.length; j++) {
+          const overlaps = group.some((g) => placed[j]._start < g._end && placed[j]._end > g._start);
+          if (overlaps) {
+            group.push(placed[j]);
+          }
+        }
+        if (group.length > 1) {
+          group.forEach((item, idx) => {
+            item._colIndex = Math.max(item._colIndex, idx);
+            item._colTotal = Math.max(item._colTotal, group.length);
+          });
+        }
+      }
+      return placed;
+    }
+
+    // ==================== RENDER GRID KALENDER ====================
+    function renderScheduleGrid() {
+      const selectedRoom = document.getElementById('room-filter-select').value;
+      const todayIso = toIsoDateLocal(new Date());
+
+      let visibleDays = [];
+      if (viewMode === 'day') {
+        visibleDays = [new Date(activeAnchorDate.getFullYear(), activeAnchorDate.getMonth(), activeAnchorDate.getDate())];
+      } else {
+        const monday = getMondayOfWeek(activeAnchorDate);
+        for (let i = 0; i < 7; i++) {
+          visibleDays.push(addDays(monday, i));
+        }
+      }
+
+      document.getElementById('calendar-range-label').textContent = formatRangeHeader(visibleDays);
+
+      const container = document.getElementById('calendar-grid-container');
+      const totalHours = END_HOUR - START_HOUR;
+      const bodyHeight = totalHours * ROW_HEIGHT_PX;
+      const colCount = visibleDays.length;
+      const gridColsStyle = `grid-template-columns: 72px repeat(${colCount}, minmax(0, 1fr));`;
+
+      // 1. Header Hari
+      const dayHeadersHtml = visibleDays.map((dayDate) => {
+        const iso = toIsoDateLocal(dayDate);
+        const isToday = iso === todayIso;
+        const dayName = DAY_NAMES_ID[dayDate.getDay()];
+        const dateNum = dayDate.getDate();
+
+        return `
+          <div class="px-3.5 py-3.5 border-l border-slate-100 flex flex-col justify-center">
+            <span class="text-[11px] font-medium ${isToday ? 'text-[#2563EB] font-semibold' : 'text-slate-400'}">
+              ${dayName}
+            </span>
+            <div class="mt-1">
+              ${isToday
+                ? `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#2563EB] text-white text-sm font-bold">${dateNum}</span>`
+                : `<span class="inline-flex items-center h-7 text-base font-extrabold text-[#0F172A]">${dateNum}</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 2. Label Jam Kiri (08.00 – 17.00)
+      let timeLabelsHtml = '';
+      for (let h = START_HOUR; h < END_HOUR; h++) {
+        const label = `${String(h).padStart(2, '0')}.00`;
+        timeLabelsHtml += `
+          <div style="height: ${ROW_HEIGHT_PX}px;" class="relative border-b border-slate-100/90 last:border-b-0">
+            <span class="block text-right pr-3 pt-1.5 text-[11px] font-medium text-slate-400 select-none">
+              ${label}
+            </span>
+          </div>
+        `;
+      }
+
+      // 3. Kolom Hari & Kartu Jadwal
+      const dayColumnsHtml = visibleDays.map((dayDate) => {
+        const iso = toIsoDateLocal(dayDate);
+        const rawEvents = allSchedules
+          .filter((item) => {
+            if (item.tanggal !== iso) return false;
+            if (selectedRoom !== 'all' && String(item.room_id) !== selectedRoom) return false;
+            return true;
+          })
+          .map((item) => {
+            const s = Math.max(START_HOUR, parseTimeToDecimal(item.jam_mulai));
+            const e = Math.min(END_HOUR, Math.max(s + 0.5, parseTimeToDecimal(item.jam_selesai)));
+            return { ...item, _start: s, _end: e };
+          });
+
+        const positionedEvents = assignOverlapLayout(rawEvents);
+
+        let hourLinesHtml = '';
+        for (let h = START_HOUR; h < END_HOUR; h++) {
+          hourLinesHtml += `<div style="height: ${ROW_HEIGHT_PX}px;" class="border-b border-slate-100/90 last:border-b-0"></div>`;
+        }
+
+        let eventsHtml = '';
+        if (positionedEvents.length === 0) {
+          eventsHtml = `
+            <div style="top: ${3 * ROW_HEIGHT_PX + 14}px;" class="absolute inset-x-3 text-center pointer-events-none">
+              <p class="text-[11px] text-slate-400 leading-tight">Tidak ada<br/>jadwal</p>
+            </div>
+          `;
+        } else {
+          eventsHtml = positionedEvents.map((ev) => {
+            const topPx = (ev._start - START_HOUR) * ROW_HEIGHT_PX + 4;
+            const heightPx = Math.max(44, (ev._end - ev._start) * ROW_HEIGHT_PX - 8);
+            const widthPct = 100 / ev._colTotal;
+            const leftPct = ev._colIndex * widthPct;
+
+            const visualState = resolveCalendarVisualState(ev);
+            const styleMap = {
+              approved: {
+                box: 'bg-[#EFF6FF] hover:bg-[#DBEAFE]/80 border-l-[3px] border-l-[#2563EB]',
+                room: 'text-[#2563EB]',
+                activity: 'text-[#3B82F6]',
+                time: 'text-[#2563EB]'
+              },
+              pending: {
+                box: 'bg-[#FEF9EC] hover:bg-[#FEF3C7]/85 border-l-[3px] border-l-[#D97706]',
+                room: 'text-[#B45309]',
+                activity: 'text-[#D97706]',
+                time: 'text-[#B45309]'
+              },
+              completed: {
+                box: 'bg-[#F1F5F9] hover:bg-[#E2E8F0]/80 border-l-[3px] border-l-[#64748B]',
+                room: 'text-[#334155]',
+                activity: 'text-[#64748B]',
+                time: 'text-[#475569]'
+              }
+            };
+            const st = styleMap[visualState] || styleMap.approved;
+
+            return `
+              <button
+                type="button"
+                onclick="openScheduleDetailModal('${escapeHtml(ev.kode_booking)}')"
+                style="top: ${topPx}px; height: ${heightPx}px; left: calc(${leftPct}% + 5px); width: calc(${widthPct}% - 10px);"
+                class="absolute rounded-xl ${st.box} px-2.5 py-2 text-left flex flex-col justify-between overflow-hidden transition cursor-pointer shadow-2xs"
+              >
+                <div class="min-w-0">
+                  <p class="text-[11px] font-bold ${st.room} truncate leading-tight">
+                    ${escapeHtml(ev.room_name)}
+                  </p>
+                  <p class="mt-1 text-[10px] font-medium ${st.activity} truncate leading-tight">
+                    ${escapeHtml(ev.keperluan)}
+                  </p>
+                </div>
+                <p class="text-[10px] font-semibold ${st.time} leading-none">
+                  ${formatTimeDot(ev.jam_mulai)}–${formatTimeDot(ev.jam_selesai)}
+                </p>
+              </button>
+            `;
+          }).join('');
+        }
+
+        return `
+          <div style="height: ${bodyHeight}px;" class="relative border-l border-slate-100">
+            ${hourLinesHtml}
+            ${eventsHtml}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <!-- Baris Header Hari -->
+        <div style="${gridColsStyle}" class="grid border-b border-slate-200/80 bg-white">
+          <div class="py-3.5"></div>
+          ${dayHeadersHtml}
+        </div>
+
+        <!-- Area Slot Waktu & Jadwal -->
+        <div style="${gridColsStyle}" class="grid bg-white">
+          <div>${timeLabelsHtml}</div>
+          ${dayColumnsHtml}
+        </div>
+      `;
+    }
+
+    // ==================== MODAL DETAIL JADWAL ====================
+    function openScheduleDetailModal(kodeBooking) {
+      const target = allSchedules.find((s) => s.kode_booking === kodeBooking);
+      if (!target) return;
+
+      const visualState = resolveCalendarVisualState(target);
+      const badgeMap = {
+        approved: '<span class="inline-flex items-center px-3 py-1 rounded-md bg-[#DCFCE7] text-[#15803D] text-xs font-bold">Disetujui</span>',
+        pending: '<span class="inline-flex items-center px-3 py-1 rounded-md bg-[#FEF3C7] text-[#B45309] text-xs font-bold">Menunggu</span>',
+        completed: '<span class="inline-flex items-center px-3 py-1 rounded-md bg-slate-200 text-slate-700 text-xs font-bold">Selesai</span>'
+      };
+
+      document.getElementById('sched-modal-badge').innerHTML = badgeMap[visualState] || badgeMap.approved;
+      document.getElementById('sched-modal-code').textContent = target.kode_booking;
+      document.getElementById('sched-modal-room').textContent = target.room_name;
+      document.getElementById('sched-modal-activity').textContent = target.keperluan || '-';
+      document.getElementById('sched-modal-borrower').textContent = `${target.nama_peminjam} (${target.nim_nip})`;
+      document.getElementById('sched-modal-date').textContent = formatFullDateId(target.tanggal);
+      document.getElementById('sched-modal-time').textContent = `${formatTimeDot(target.jam_mulai)}–${formatTimeDot(target.jam_selesai)} WIB`;
+      document.getElementById('sched-modal-participants').textContent = `${target.jumlah_peserta || 20} orang`;
+
+      const dashboardBtn = document.getElementById('sched-modal-dashboard-link');
+      dashboardBtn.classList.toggle('hidden', target.status !== 'pending');
+
+      document.getElementById('schedule-detail-modal').classList.remove('hidden');
+    }
+
+    function closeScheduleDetailModal() {
+      document.getElementById('schedule-detail-modal').classList.add('hidden');
+    }
+
+    // ==================== KONTROL DROPDOWN & SIDEBAR ====================
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isClosed = sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden', isClosed);
+    }
+
+    function toggleUserDropdown() {
+      document.getElementById('notif-dropdown').classList.add('hidden');
+      const dropdown = document.getElementById('user-dropdown');
+      const isHidden = dropdown.classList.toggle('hidden');
+      document.getElementById('user-chevron').classList.toggle('rotate-180', !isHidden);
+    }
+
+    function toggleNotifDropdown() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('notif-dropdown').classList.toggle('hidden');
+    }
+
+    function openProfileModal() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('user-menu-wrapper').contains(e.target)) {
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('user-chevron').classList.remove('rotate-180');
+      }
+      if (!document.getElementById('notif-wrapper').contains(e.target)) {
+        document.getElementById('notif-dropdown').classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeScheduleDetailModal();
+        closeProfileModal();
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('notif-dropdown').classList.add('hidden');
+      }
+    });
+
+    (async function initPage() {
+      initAdminHeader();
+      await loadRoomOptions();
+      await loadAllScheduleData();
+    })();
+  </script>
+</body>
+</html>

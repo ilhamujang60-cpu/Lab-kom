@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Workspace — LABkom Sistem Peminjaman Laboratorium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased flex">
+
+  <!-- ==================== SIDEBAR NAVIGASI KIRI ==================== -->
+  <aside
+    id="admin-sidebar"
+    class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200/90 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-200"
+  >
+    <div>
+      <!-- Logo Admin Pojok Kiri Atas -->
+      <div class="h-[72px] px-6 flex items-center justify-between border-b border-slate-100">
+        <a href="admin.html" class="inline-flex items-center gap-2.5">
+          <img
+            src="assets/labkom-admin.svg"
+            onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'assets/labkom.svg'; } else { this.style.display = 'none'; document.getElementById('logo-fallback').classList.remove('hidden'); }"
+            alt="Logo LABkom Admin"
+            class="h-8 sm:h-9 w-auto object-contain select-none"
+          />
+          <span id="logo-fallback" class="hidden inline-flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-[#0038B8] text-white flex items-center justify-center font-extrabold text-sm">L</span>
+            <span class="text-xl font-extrabold tracking-tight text-[#0038B8]">LAB<span class="font-semibold text-[#38BDF8]">kom</span></span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          onclick="toggleMobileSidebar()"
+          aria-label="Tutup menu"
+          class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu Admin Workspace (4 Menu Utama) -->
+      <div class="px-4 py-6">
+        <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          ADMIN WORKSPACE
+        </p>
+
+        <nav class="mt-3 space-y-1 text-xs sm:text-[13px]">
+          <a
+            href="admin.html"
+            class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#EFF6FF] text-[#2563EB] font-semibold transition"
+          >
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              <span>Dashboard</span>
+            </span>
+            <span id="sidebar-pending-pill" class="px-2 py-0.5 rounded-full bg-[#2563EB] text-white text-[10px] font-bold">
+              0
+            </span>
+          </a>
+
+          <a
+            href="admin-ruangan.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Kelola Ruangan</span>
+          </a>
+
+          <a
+            href="admin-jadwal.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Jadwal</span>
+          </a>
+
+          <a
+            href="admin-inventaris.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Inventaris &amp; PC Rusak</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Bagian Bawah Sidebar: Butuh Bantuan & Keluar -->
+    <div class="p-4 space-y-4">
+      <div class="rounded-2xl bg-[#EFF6FF]/85 p-4">
+        <div class="w-7 h-7 rounded-lg bg-white text-[#2563EB] flex items-center justify-center shadow-2xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-[#0F172A]">Butuh bantuan?</p>
+        <p class="mt-0.5 text-[11px] text-slate-500">Hubungi tim IT kampus</p>
+      </div>
+
+      <button
+        type="button"
+        onclick="clearAuthSession()"
+        class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#DC2626] hover:bg-red-50 transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Backdrop Sidebar Mobile -->
+  <div
+    id="sidebar-backdrop"
+    onclick="toggleMobileSidebar()"
+    class="hidden fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
+  ></div>
+
+  <!-- ==================== AREA KANAN (HEADER BIRU + KONTEN) ==================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Header Biru -->
+    <header class="sticky top-0 z-20 h-[72px] bg-[#0038B8] text-white px-4 sm:px-8 flex items-center justify-between gap-4 shadow-xs">
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="toggleMobileSidebar()"
+          aria-label="Buka navigasi"
+          class="lg:hidden p-2 rounded-lg text-white/90 hover:bg-white/10"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- Breadcrumb Workspace -->
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-white/75">Workspace</span>
+          <span class="text-white/50">/</span>
+          <span class="font-semibold text-white">Dashboard</span>
+        </div>
+      </div>
+
+      <!-- Notifikasi & Profil Admin Kanan -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- Lonceng Notifikasi -->
+        <div class="relative" id="notif-wrapper">
+          <button
+            type="button"
+            onclick="toggleNotifDropdown()"
+            aria-label="Notifikasi"
+            class="relative p-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="notif-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+          </button>
+
+          <div
+            id="notif-dropdown"
+            class="hidden absolute right-0 mt-2 w-80 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#0F172A]">Antrean Masuk</span>
+              <span id="notif-badge-count" class="text-[11px] font-semibold text-[#2563EB]">0 Menunggu</span>
+            </div>
+            <div id="notif-list" class="divide-y divide-slate-100 max-h-60 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Profil Admin -->
+        <div class="relative" id="user-menu-wrapper">
+          <button
+            type="button"
+            onclick="toggleUserDropdown()"
+            class="flex items-center gap-2.5 text-left rounded-full py-1 pl-1 pr-2 hover:bg-white/10 transition focus:outline-none"
+          >
+            <img
+              src="assets/user.png"
+              alt="Foto Profil Admin"
+              class="w-10 h-10 rounded-full object-cover border-2 border-white/85 bg-white shrink-0"
+            />
+            <div class="hidden sm:block leading-tight">
+              <p id="nav-user-name" class="text-sm font-bold text-white">Admin</p>
+              <p class="text-[11px] text-white/80">Administrator</p>
+            </div>
+            <svg
+              id="user-chevron"
+              class="w-3.5 h-3.5 text-white/90 transition-transform duration-150"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div
+            id="user-dropdown"
+            class="hidden absolute right-0 mt-2 w-60 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-5 py-4 border-b border-slate-200/80">
+              <p id="dropdown-user-name" class="text-sm font-bold text-[#0F172A] truncate">Admin</p>
+              <p id="dropdown-user-email" class="text-xs text-slate-400 mt-0.5 truncate">admin@kampus.ac.id</p>
+            </div>
+            <div class="p-3 space-y-1.5">
+              <button
+                type="button"
+                onclick="openProfileModal()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition"
+              >
+                Profil
+              </button>
+              <button
+                type="button"
+                onclick="clearAuthSession()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] transition"
+              >
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA WORKSPACE ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-7 sm:py-8">
+
+      <!-- Baris Judul Halo Admin & Pill Tanggal -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] tracking-tight">
+              Halo Admin
+            </h1>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-emerald-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Live Sync</span>
+            </span>
+          </div>
+          <p class="mt-1 text-xs sm:text-sm text-slate-500">
+            Kelola verifikasi peminjaman laboratorium dan unduh laporan bulanan langsung dari dashboard.
+          </p>
+        </div>
+
+        <div class="self-start sm:self-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs font-medium text-slate-700 shadow-2xs">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span id="current-date-pill">Rabu, 25 November 2026</span>
+        </div>
+      </div>
+
+      <!-- 4 KARTU RINGKASAN STATISTIK -->
+      <section class="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+
+        <!-- Kartu 1: Total Booking Hari Ini -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Total Booking Hari Ini</p>
+            <p id="stat-total-today" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">24</p>
+            <p class="mt-2 text-[11px] font-semibold text-emerald-600">&uarr; 12% dari kemarin</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Menunggu Persetujuan -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Menunggu Persetujuan</p>
+            <p id="stat-pending-count" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">0</p>
+            <p class="mt-2 text-[11px] text-slate-400">Perlu ditinjau</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Kartu 3: Ruangan Tersedia -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Ruangan Tersedia</p>
+            <p class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">2 / 2</p>
+            <p class="mt-2 text-[11px] text-slate-400">2 ruangan aktif</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-[#ECFDF5] text-[#16A34A] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Kartu 4: Total Pengguna -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Total Pengguna</p>
+            <p class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">1.284</p>
+            <p class="mt-2 text-[11px] text-slate-400">Mahasiswa &amp; dosen</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-[#F3E8FF] text-[#7E22CE] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== KARTU ANTREAN VERIFIKASI PEMINJAMAN & LAPORAN ==================== -->
+      <section class="mt-7 bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-visible">
+
+        <!-- Header Kartu, Filter Status & Tombol Export Excel -->
+        <div class="px-6 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[#0F172A]">
+              Antrean Verifikasi Peminjaman
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Tinjau pengajuan masuk, setujui atau tolak jadwal, serta unduh laporan penggunaan lab.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Filter Status Cepat -->
+            <select
+              id="queue-status-filter"
+              onchange="renderAdminView()"
+              aria-label="Filter status antrean"
+              class="h-9 px-3 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 outline-none focus:border-[#2563EB]"
+            >
+              <option value="all">Semua Status</option>
+              <option value="pending">Menunggu</option>
+              <option value="approved">Disetujui</option>
+              <option value="rejected">Ditolak</option>
+            </select>
+
+            <!-- Filter Bulan untuk Laporan Bulanan -->
+            <input
+              type="month"
+              id="export-month-picker"
+              aria-label="Pilih bulan laporan"
+              class="h-9 px-3 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 outline-none focus:border-[#2563EB]"
+            />
+
+            <!-- Dropdown Export Excel (Bulanan / Riwayat Database) -->
+            <div class="relative" id="export-menu-wrapper">
+              <button
+                type="button"
+                onclick="toggleExportMenu()"
+                class="h-9 px-3.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-[#0F172A] inline-flex items-center gap-2 shadow-2xs transition"
+              >
+                <svg class="w-4 h-4 text-[#16A34A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Export Excel</span>
+              </button>
+
+              <div
+                id="export-dropdown-menu"
+                class="hidden absolute right-0 mt-1.5 w-64 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-30 text-xs"
+              >
+                <button
+                  type="button"
+                  onclick="exportBookingsToExcel('monthly')"
+                  class="w-full px-4 py-2.5 text-left hover:bg-slate-50 transition"
+                >
+                  <p class="font-bold text-[#0F172A]">Export Laporan Bulanan (.xls)</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Sesuai bulan yang dipilih di samping</p>
+                </button>
+                <div class="border-t border-slate-100 my-1"></div>
+                <button
+                  type="button"
+                  onclick="exportBookingsToExcel('database')"
+                  class="w-full px-4 py-2.5 text-left hover:bg-slate-50 transition"
+                >
+                  <p class="font-bold text-[#0F172A]">Export Riwayat Database (.xls)</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Seluruh kolom &amp; riwayat dari database</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Antrean Verifikasi -->
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[780px] text-center border-collapse">
+            <thead>
+              <tr class="bg-[#F1F5F9] border-y border-slate-200/80 text-xs sm:text-[13px] font-bold text-[#0F172A]">
+                <th class="py-3.5 px-6">Peminjam</th>
+                <th class="py-3.5 px-4">Ruang Lab</th>
+                <th class="py-3.5 px-4">Tanggal &amp; Jam</th>
+                <th class="py-3.5 px-4">Keperluan</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-6">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-queue-tbody" class="divide-y divide-slate-100 text-xs sm:text-[13px]">
+              <!-- Baris antrean dirender oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== OVERLAY 1: PERMINTAAN DISETUJUI ==================== -->
+  <div
+    id="approved-success-modal"
+    onclick="if (event.target === this) closeApprovedModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-[1px] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="approved-modal-title"
+  >
+    <div class="w-full max-w-[440px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeApprovedModal()"
+        aria-label="Tutup pemberitahuan"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="approved-modal-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+        Permintaan disetujui
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-500">
+        Pemesan akan menerima pembaruan status secara real-time.
+      </p>
+
+      <div class="mt-6 flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#16A34A] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <p class="text-xs sm:text-sm font-medium text-[#0F172A]">
+          Booking telah disetujui.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeApprovedModal()"
+        class="mt-7 w-full h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-xs sm:text-sm font-semibold transition shadow-xs"
+      >
+        Selesai
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY 2: TOLAK PERMINTAAN BOOKING ==================== -->
+  <div
+    id="reject-booking-modal"
+    onclick="if (event.target === this) closeRejectModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-[1px] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reject-modal-title"
+  >
+    <div class="w-full max-w-[440px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeRejectModal()"
+        aria-label="Tutup form penolakan"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="reject-modal-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+        Tolak permintaan booking
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-500">
+        Alasan penolakan akan dikirim ke pemesan.
+      </p>
+
+      <div class="mt-5">
+        <label for="reject-reason-textarea" class="block text-xs font-bold text-[#0F172A] mb-2">
+          Alasan penolakan
+        </label>
+        <textarea
+          id="reject-reason-textarea"
+          rows="4"
+          placeholder="Jadwal berbenturan dengan kegiatan akademik.&#10;Silakan pilih slot waktu yang lain."
+          class="w-full p-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#DC2626] focus:ring-2 focus:ring-[#DC2626]/15 text-xs sm:text-sm text-[#0F172A] placeholder:text-slate-400 outline-none resize-none transition"
+        ></textarea>
+        <p class="mt-2 text-[11px] text-slate-400">
+          Pastikan alasan jelas dan membantu pemesan.
+        </p>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button
+          type="button"
+          onclick="closeRejectModal()"
+          class="flex-1 h-11 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-[#0F172A] transition"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="btn-submit-reject"
+          onclick="submitRejectionWithReason()"
+          class="flex-1 h-11 rounded-xl bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] text-xs sm:text-sm font-bold transition"
+        >
+          Tolak Booking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PROFIL ADMIN ==================== -->
+  <div
+    id="profile-modal"
+    onclick="if (event.target === this) closeProfileModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profile-modal-title"
+  >
+    <div class="w-full max-w-[460px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        aria-label="Tutup modal profil"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="profile-modal-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+        Profil administrator
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-500">
+        Informasi akun pengelola laboratorium.
+      </p>
+
+      <div class="mt-6 space-y-4 text-sm">
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Nama lengkap</span>
+          <span id="modal-user-nama" class="col-span-7 font-medium text-[#0F172A]">Admin</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">NIP / ID Admin</span>
+          <span id="modal-user-nim" class="col-span-7 font-medium text-[#0F172A]">720819310801</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Unit kerja</span>
+          <span id="modal-user-prodi" class="col-span-7 font-medium text-[#0F172A]">UPT Laboratorium Komputer</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Email</span>
+          <span id="modal-user-email" class="col-span-7 font-medium text-[#0F172A] break-all">admin@kampus.ac.id</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        class="mt-7 w-full h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-sm font-semibold transition shadow-xs"
+      >
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/realtime-notif.js"></script>
+  <script>
+    const session = requireRole('admin');
+    const currentUser = (session && session.user) ? session.user : {
+      nama: "Jum'atul Fitri",
+      nim_nip: '720819310801',
+      prodi: 'UPT Laboratorium Komputer',
+      email: 'admin@kampus.ac.id',
+      role: 'admin'
+    };
+
+    const syncChannel = ('BroadcastChannel' in window)
+      ? new BroadcastChannel('labkom_realtime_sync')
+      : null;
+
+    const ROOM_NAMES = {
+      '1': 'Lab Komputer 1',
+      '2': 'Lab Komputer 2'
+    };
+
+    const DEFAULT_ADMIN_QUEUE = [
+      {
+        id: 1,
+        kode_booking: 'LB-01-261130-001',
+        room_id: 1,
+        room_name: 'Lab Komputer 1',
+        nama_peminjam: 'User',
+        nim_nip: '2401111335',
+        tanggal: '2026-11-30',
+        jam_mulai: '08:00',
+        jam_selesai: '10:00',
+        jumlah_peserta: 25,
+        keperluan: 'Praktikum Pemrograman Web',
+        surat_pengantar: 'Surat_pengantar_web.pdf',
+        status: 'pending',
+        catatan_admin: '',
+        created_at: '2026-11-25T08:15:00'
+      },
+      {
+        id: 2,
+        kode_booking: 'LB-02-261125-014',
+        room_id: 2,
+        room_name: 'Lab Komputer 2',
+        nama_peminjam: 'User',
+        nim_nip: '2401111335',
+        tanggal: '2026-11-25',
+        jam_mulai: '10:00',
+        jam_selesai: '12:00',
+        jumlah_peserta: 25,
+        keperluan: 'Praktikum Web',
+        surat_pengantar: 'Surat_pengantar_web.pdf',
+        status: 'pending',
+        catatan_admin: '',
+        created_at: '2026-11-24T14:20:00'
+      },
+      {
+        id: 3,
+        kode_booking: 'LB-01-261126-008',
+        room_id: 1,
+        room_name: 'Lab Komputer 1',
+        nama_peminjam: 'Siti Rahmawati',
+        nim_nip: '2401111340',
+        tanggal: '2026-11-26',
+        jam_mulai: '08:00',
+        jam_selesai: '10:00',
+        jumlah_peserta: 18,
+        keperluan: 'Diskusi tugas akhir',
+        surat_pengantar: 'Surat_tugas_akhir.pdf',
+        status: 'approved',
+        catatan_admin: '',
+        created_at: '2026-11-23T09:10:00'
+      }
+    ];
+
+    let allBookings = [];
+    let targetRejectCode = null;
+
+    function initAdminHeader() {
+      const displayName = currentUser.nama || "Jum'atul Fitri";
+      document.getElementById('nav-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
+
+      document.getElementById('modal-user-nama').textContent = displayName;
+      document.getElementById('modal-user-nim').textContent = currentUser.nim_nip || '-';
+      document.getElementById('modal-user-prodi').textContent = currentUser.prodi || 'UPT Laboratorium Komputer';
+      document.getElementById('modal-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
+
+      const now = new Date();
+      document.getElementById('current-date-pill').textContent = new Intl.DateTimeFormat('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(now);
+
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      document.getElementById('export-month-picker').value = ym;
+    }
+
+    function normalizeStatus(raw) {
+      const s = String(raw || 'pending').toLowerCase();
+      if (s === 'approved' || s === 'disetujui' || s === 'completed' || s === 'selesai') return 'approved';
+      if (s === 'rejected' || s === 'ditolak' || s === 'cancelled' || s === 'dibatalkan') return 'rejected';
+      return 'pending';
+    }
+
+    function formatShortDate(isoDate) {
+      if (!isoDate) return '-';
+      const parts = String(isoDate).slice(0, 10).split('-').map(Number);
+      if (parts.length !== 3) return isoDate;
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).format(dt);
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadAdminQueue() {
+      const mapByCode = new Map();
+
+      DEFAULT_ADMIN_QUEUE.forEach((item) => {
+        mapByCode.set(item.kode_booking, { ...item });
+      });
+
+      try {
+        const localList = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
+        localList.forEach((item) => {
+          const labId = item.room_id || 1;
+          const code = item.kode_booking || `LB-${String(labId).padStart(2, '0')}-${String(item.id || Date.now()).slice(-3)}`;
+          mapByCode.set(code, {
+            id: item.id || Date.now(),
+            kode_booking: code,
+            room_id: labId,
+            room_name: item.room_name || ROOM_NAMES[String(labId)] || `Lab Komputer ${labId}`,
+            nama_peminjam: item.nama_peminjam || 'User',
+            nim_nip: item.nim_nip || '-',
+            tanggal: String(item.tanggal || '').slice(0, 10),
+            jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
+            jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
+            jumlah_peserta: item.jumlah_peserta || 20,
+            keperluan: item.keperluan || 'Peminjaman Lab',
+            surat_pengantar: item.surat_pengantar || 'Surat_pengantar.pdf',
+            status: normalizeStatus(item.status),
+            catatan_admin: item.catatan_admin || '',
+            created_at: item.created_at || new Date().toISOString()
+          });
+        });
+      } catch (_) {}
+
+      try {
+        const res = await apiRequest('/bookings');
+        const list = Array.isArray(res) ? res : (res.data || res.bookings || []);
+        list.forEach((item) => {
+          const labId = item.room_id || 1;
+          const isoDate = String(item.tanggal || '2026-11-30').slice(0, 10);
+          const dateParts = isoDate.split('-');
+          const fallbackCode = `LB-${String(labId).padStart(2, '0')}-${(dateParts[0] || '2026').slice(-2)}${dateParts[1] || '11'}${dateParts[2] || '30'}-${String(item.id || 1).padStart(3, '0')}`;
+          const code = item.kode_booking || fallbackCode;
+
+          mapByCode.set(code, {
+            id: item.id,
+            kode_booking: code,
+            room_id: labId,
+            room_name: item.room_name || item.nama_ruangan || ROOM_NAMES[String(labId)] || `Lab Komputer ${labId}`,
+            nama_peminjam: item.nama_peminjam || item.user_nama || 'User',
+            nim_nip: item.nim_nip || '-',
+            tanggal: isoDate,
+            jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
+            jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
+            jumlah_peserta: item.jumlah_peserta || 20,
+            keperluan: item.keperluan || 'Peminjaman Lab',
+            surat_pengantar: item.surat_pengantar || 'Surat_pengantar.pdf',
+            status: normalizeStatus(item.status),
+            catatan_admin: item.catatan_admin || '',
+            created_at: item.created_at || new Date().toISOString()
+          });
+        });
+      } catch (_) {}
+
+      allBookings = Array.from(mapByCode.values());
+      renderAdminView();
+    }
+
+    // Hook otomatis dari js/realtime-notif.js saat ada booking baru masuk
+    window.onLabkomRealtimeSync = function () {
+      loadAdminQueue();
+    };
+
+    function getStatusBadgeHtml(status) {
+      if (status === 'pending') {
+        return '<span class="inline-flex items-center justify-center px-3 py-1 rounded-md bg-[#FACC15] text-[#0F172A] text-[11px] font-bold">Menunggu</span>';
+      }
+      if (status === 'approved') {
+        return '<span class="inline-flex items-center justify-center px-3 py-1 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">Disetujui</span>';
+      }
+      return '<span class="inline-flex items-center justify-center px-3 py-1 rounded-md bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold">Ditolak</span>';
+    }
+
+    function renderAdminView() {
+      const pendingItems = allBookings.filter((b) => b.status === 'pending');
+
+      document.getElementById('stat-pending-count').textContent = pendingItems.length;
+      document.getElementById('sidebar-pending-pill').textContent = String(pendingItems.length);
+      document.getElementById('notif-badge-count').textContent = `${pendingItems.length} Menunggu`;
+      document.getElementById('notif-dot').classList.toggle('hidden', pendingItems.length === 0);
+
+      const notifListEl = document.getElementById('notif-list');
+      if (pendingItems.length === 0) {
+        notifListEl.innerHTML = '<div class="px-4 py-4 text-center text-slate-400">Tidak ada pengajuan menunggu.</div>';
+      } else {
+        notifListEl.innerHTML = pendingItems.slice(0, 5).map((item) => `
+          <div class="px-4 py-3 hover:bg-slate-50">
+            <p class="font-bold text-[#0F172A]">${escapeHtml(item.nama_peminjam)} &middot; ${escapeHtml(item.room_name)}</p>
+            <p class="text-slate-500 mt-0.5">${formatShortDate(item.tanggal)}, ${item.jam_mulai} - ${item.jam_selesai}</p>
+          </div>
+        `).join('');
+      }
+
+      const statusFilter = document.getElementById('queue-status-filter').value;
+      const filteredBookings = allBookings
+        .filter((item) => statusFilter === 'all' || item.status === statusFilter)
+        .sort((a, b) => {
+          if (a.status === 'pending' && b.status !== 'pending') return -1;
+          if (a.status !== 'pending' && b.status === 'pending') return 1;
+          return String(b.created_at || b.tanggal).localeCompare(String(a.created_at || a.tanggal));
+        });
+
+      const tbody = document.getElementById('admin-queue-tbody');
+      tbody.innerHTML = '';
+
+      if (filteredBookings.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-12 px-6 text-center text-xs sm:text-sm text-slate-400">
+              Belum ada data peminjaman pada kategori ini.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filteredBookings.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70 transition';
+
+        const actionHtml = item.status === 'pending'
+          ? `
+            <div class="inline-flex items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onclick="handleApproveBooking('${escapeHtml(item.kode_booking)}')"
+                class="min-w-[76px] px-4 py-1.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition shadow-2xs"
+              >
+                Setujui
+              </button>
+              <button
+                type="button"
+                onclick="openRejectModal('${escapeHtml(item.kode_booking)}')"
+                class="min-w-[76px] px-4 py-1.5 rounded-full bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] text-xs font-semibold transition"
+              >
+                Tolak
+              </button>
+            </div>
+          `
+          : `
+            <span class="text-xs text-slate-400 font-medium">
+              ${item.status === 'approved' ? 'Terverifikasi' : 'Ditolak'}
+            </span>
+          `;
+
+        tr.innerHTML = `
+          <td class="py-5 px-6 font-medium text-[#0F172A]">
+            <p>${escapeHtml(item.nama_peminjam)}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(item.kode_booking)}</p>
+          </td>
+          <td class="py-5 px-4 font-medium text-[#0F172A]">${escapeHtml(item.room_name)}</td>
+          <td class="py-5 px-4 text-[#0F172A] leading-snug">
+            <span class="block">${formatShortDate(item.tanggal)},</span>
+            <span class="block">${item.jam_mulai} - ${item.jam_selesai}</span>
+          </td>
+          <td class="py-5 px-4 text-slate-600">${escapeHtml(item.keperluan)}</td>
+          <td class="py-5 px-4">${getStatusBadgeHtml(item.status)}</td>
+          <td class="py-5 px-6">${actionHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== 1. SETUJUI PENGAJUAN & BROADCAST REAL-TIME ====================
+    async function handleApproveBooking(bookingCode) {
+      const target = allBookings.find((b) => b.kode_booking === bookingCode);
+      if (!target) return;
+
+      target.status = 'approved';
+      target.catatan_admin = '';
+
+      try {
+        await apiRequest(`/bookings/${target.id}/approve`, { method: 'PATCH' });
+      } catch (_) {}
+
+      syncBookingDecisionToStorage(target, 'approved', '');
+      if (syncChannel) {
+        syncChannel.postMessage({ type: 'BOOKING_UPDATED', kode_booking: bookingCode, status: 'approved' });
+      }
+
+      renderAdminView();
+      document.getElementById('approved-success-modal').classList.remove('hidden');
+    }
+
+    function closeApprovedModal() {
+      document.getElementById('approved-success-modal').classList.add('hidden');
+    }
+
+    // ==================== 2. TOLAK PENGAJUAN DENGAN ALASAN ====================
+    function openRejectModal(bookingCode) {
+      const target = allBookings.find((b) => b.kode_booking === bookingCode);
+      if (!target) return;
+      targetRejectCode = bookingCode;
+      document.getElementById('reject-reason-textarea').value = '';
+      document.getElementById('reject-booking-modal').classList.remove('hidden');
+    }
+
+    function closeRejectModal() {
+      document.getElementById('reject-booking-modal').classList.add('hidden');
+      targetRejectCode = null;
+    }
+
+    async function submitRejectionWithReason() {
+      if (!targetRejectCode) return;
+      const target = allBookings.find((b) => b.kode_booking === targetRejectCode);
+      if (!target) return;
+
+      const textarea = document.getElementById('reject-reason-textarea');
+      const reasonText = textarea.value.trim() || 'Jadwal berbenturan dengan kegiatan akademik. Silakan pilih slot waktu yang lain.';
+
+      const submitBtn = document.getElementById('btn-submit-reject');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+
+      target.status = 'rejected';
+      target.catatan_admin = reasonText;
+
+      try {
+        await apiRequest(`/bookings/${target.id}/reject`, {
+          method: 'PATCH',
+          body: JSON.stringify({ catatan_admin: reasonText })
+        });
+      } catch (_) {}
+
+      syncBookingDecisionToStorage(target, 'rejected', reasonText);
+      if (syncChannel) {
+        syncChannel.postMessage({ type: 'BOOKING_UPDATED', kode_booking: target.kode_booking, status: 'rejected' });
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Tolak Booking';
+      closeRejectModal();
+      renderAdminView();
+    }
+
+    function syncBookingDecisionToStorage(bookingItem, newStatus, reasonText) {
+      try {
+        const localList = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
+        const exists = localList.some((entry) => entry.kode_booking === bookingItem.kode_booking);
+        if (exists) {
+          const updated = localList.map((entry) =>
+            entry.kode_booking === bookingItem.kode_booking
+              ? { ...entry, status: newStatus, catatan_admin: reasonText }
+              : entry
+          );
+          localStorage.setItem('labkom_saved_bookings', JSON.stringify(updated));
+        } else {
+          localList.unshift({ ...bookingItem, status: newStatus, catatan_admin: reasonText });
+          localStorage.setItem('labkom_saved_bookings', JSON.stringify(localList));
+        }
+
+        const userNotifs = JSON.parse(localStorage.getItem('labkom_user_notifications') || '[]');
+        userNotifs.unshift({
+          id: Date.now(),
+          kode_booking: bookingItem.kode_booking,
+          nim_nip: bookingItem.nim_nip,
+          phase: 'done',
+          title: newStatus === 'approved'
+            ? `Booking ${bookingItem.room_name} Disetujui`
+            : `Booking ${bookingItem.room_name} Ditolak`,
+          message: newStatus === 'approved'
+            ? `Pengajuan ${bookingItem.kode_booking} (${formatShortDate(bookingItem.tanggal)}, ${bookingItem.jam_mulai}-${bookingItem.jam_selesai}) telah disetujui admin.`
+            : `Alasan: ${reasonText}`,
+          status: newStatus,
+          read: false,
+          created_at: new Date().toISOString()
+        });
+        localStorage.setItem('labkom_user_notifications', JSON.stringify(userNotifs));
+      } catch (_) {}
+    }
+
+    // ==================== 3. EXPORT EXCEL (LAPORAN BULANAN / RIWAYAT DATABASE) ====================
+    function toggleExportMenu() {
+      document.getElementById('export-dropdown-menu').classList.toggle('hidden');
+    }
+
+    function exportBookingsToExcel(mode) {
+      document.getElementById('export-dropdown-menu').classList.add('hidden');
+
+      const selectedMonth = document.getElementById('export-month-picker').value;
+      let rowsToExport = [...allBookings];
+      let fileLabel = 'Riwayat_Database_LABkom';
+
+      if (mode === 'monthly' && selectedMonth) {
+        rowsToExport = rowsToExport.filter((b) => String(b.tanggal || '').startsWith(selectedMonth));
+        fileLabel = `Laporan_Bulanan_LABkom_${selectedMonth}`;
+      }
+
+      if (rowsToExport.length === 0) {
+        alert('Tidak ada data peminjaman pada periode bulan yang dipilih.');
+        return;
+      }
+
+      const statusLabelMap = {
+        pending: 'Menunggu',
+        approved: 'Disetujui',
+        rejected: 'Ditolak'
+      };
+
+      const tableRowsHtml = rowsToExport.map((row, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td class="text-cell">${escapeHtml(row.id)}</td>
+          <td class="text-cell">${escapeHtml(row.kode_booking)}</td>
+          <td>${escapeHtml(row.room_id)}</td>
+          <td>${escapeHtml(row.room_name)}</td>
+          <td>${escapeHtml(row.nama_peminjam)}</td>
+          <td class="text-cell">${escapeHtml(row.nim_nip)}</td>
+          <td class="text-cell">${escapeHtml(row.tanggal)}</td>
+          <td class="text-cell">${escapeHtml(row.jam_mulai)}</td>
+          <td class="text-cell">${escapeHtml(row.jam_selesai)}</td>
+          <td>${escapeHtml(row.jumlah_peserta)}</td>
+          <td>${escapeHtml(row.keperluan)}</td>
+          <td>${escapeHtml(row.surat_pengantar)}</td>
+          <td>${escapeHtml(statusLabelMap[row.status] || row.status)}</td>
+          <td>${escapeHtml(row.catatan_admin || '-')}</td>
+          <td class="text-cell">${escapeHtml(row.created_at || '-')}</td>
+        </tr>
+      `).join('');
+
+      const excelHtml = [
+        '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">',
+        '<head>',
+        '<meta charset="UTF-8" />',
+        '<style>',
+        'table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 11pt; }',
+        'th { background-color: #0038B8; color: #FFFFFF; font-weight: bold; border: 1px solid #CBD5E1; padding: 8px; }',
+        'td { border: 1px solid #CBD5E1; padding: 6px 8px; }',
+        '.text-cell { mso-number-format:"\\@"; }',
+        '</style>',
+        '<' + '/head>',
+        '<' + 'body>',
+        '<table>',
+        '<thead>',
+        '<tr>',
+        '<th>No</th>',
+        '<th>ID Booking (DB)</th>',
+        '<th>Kode Booking</th>',
+        '<th>ID Ruangan (room_id)</th>',
+        '<th>Nama Ruangan</th>',
+        '<th>Nama Peminjam</th>',
+        '<th>NIM / NIP</th>',
+        '<th>Tanggal</th>',
+        '<th>Jam Mulai</th>',
+        '<th>Jam Selesai</th>',
+        '<th>Jumlah Peserta</th>',
+        '<th>Keperluan</th>',
+        '<th>Surat Pengantar</th>',
+        '<th>Status</th>',
+        '<th>Catatan / Alasan Admin</th>',
+        '<th>Waktu Pengajuan</th>',
+        '</tr>',
+        '</thead>',
+        '<tbody>',
+        tableRowsHtml,
+        '</tbody>',
+        '</table>',
+        '<' + '/body>',
+        '<' + '/html>'
+      ].join('');
+
+      const blob = new Blob(['\ufeff', excelHtml], {
+        type: 'application/vnd.ms-excel;charset=utf-8;'
+      });
+      const downloadUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = `${fileLabel}.xls`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(downloadUrl);
+    }
+
+    // ==================== KONTROL DROPDOWN & SIDEBAR ====================
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isClosed = sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden', isClosed);
+    }
+
+    function toggleUserDropdown() {
+      document.getElementById('notif-dropdown').classList.add('hidden');
+      document.getElementById('export-dropdown-menu').classList.add('hidden');
+      const dropdown = document.getElementById('user-dropdown');
+      const isHidden = dropdown.classList.toggle('hidden');
+      document.getElementById('user-chevron').classList.toggle('rotate-180', !isHidden);
+    }
+
+    function toggleNotifDropdown() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('export-dropdown-menu').classList.add('hidden');
+      document.getElementById('notif-dropdown').classList.toggle('hidden');
+    }
+
+    function openProfileModal() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('user-menu-wrapper').contains(e.target)) {
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('user-chevron').classList.remove('rotate-180');
+      }
+      if (!document.getElementById('notif-wrapper').contains(e.target)) {
+        document.getElementById('notif-dropdown').classList.add('hidden');
+      }
+      if (!document.getElementById('export-menu-wrapper').contains(e.target)) {
+        document.getElementById('export-dropdown-menu').classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeApprovedModal();
+        closeRejectModal();
+        closeProfileModal();
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('notif-dropdown').classList.add('hidden');
+        document.getElementById('export-dropdown-menu').classList.add('hidden');
+      }
+    });
+
+    initAdminHeader();
+    loadAdminQueue();
+  </script>
+</body>
+</html>

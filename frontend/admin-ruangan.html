@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Ruangan — LABkom Admin Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased flex">
+
+  <!-- ==================== SIDEBAR NAVIGASI KIRI ==================== -->
+  <aside
+    id="admin-sidebar"
+    class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200/90 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-200"
+  >
+    <div>
+      <!-- Logo Admin Pojok Kiri Atas -->
+      <div class="h-[72px] px-6 flex items-center justify-between border-b border-slate-100">
+        <a href="admin.html" class="inline-flex items-center gap-2.5">
+          <img
+            src="assets/labkom-admin.svg"
+            onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'assets/labkom.svg'; }"
+            alt="Logo LABkom Admin"
+            class="h-8 sm:h-9 w-auto object-contain select-none"
+          />
+        </a>
+
+        <button
+          type="button"
+          onclick="toggleMobileSidebar()"
+          aria-label="Tutup menu"
+          class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu Admin Workspace -->
+      <div class="px-4 py-6">
+        <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          ADMIN WORKSPACE
+        </p>
+
+     <nav class="mt-3 space-y-1 text-xs sm:text-[13px]">
+          <a
+            href="admin.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <a
+            href="admin-ruangan.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#EFF6FF] text-[#2563EB] font-semibold transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Kelola Ruangan</span>
+          </a>
+
+          <a
+            href="admin-jadwal.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Jadwal</span>
+          </a>
+
+          <a
+            href="admin-inventaris.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Inventaris &amp; PC Rusak</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Bagian Bawah Sidebar: Butuh Bantuan & Keluar -->
+    <div class="p-4 space-y-4">
+      <div class="rounded-2xl bg-[#EFF6FF]/85 p-4">
+        <div class="w-7 h-7 rounded-lg bg-white text-[#2563EB] flex items-center justify-center shadow-2xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-[#0F172A]">Butuh bantuan?</p>
+        <p class="mt-0.5 text-[11px] text-slate-500">Hubungi tim IT kampus</p>
+      </div>
+
+      <button
+        type="button"
+        onclick="clearAuthSession()"
+        class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#DC2626] hover:bg-red-50 transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Backdrop Sidebar Mobile -->
+  <div
+    id="sidebar-backdrop"
+    onclick="toggleMobileSidebar()"
+    class="hidden fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
+  ></div>
+
+  <!-- ==================== AREA KANAN (HEADER BIRU + KONTEN) ==================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Header Biru -->
+    <header class="sticky top-0 z-20 h-[72px] bg-[#0038B8] text-white px-4 sm:px-8 flex items-center justify-between gap-4 shadow-xs">
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="toggleMobileSidebar()"
+          aria-label="Buka navigasi"
+          class="lg:hidden p-2 rounded-lg text-white/90 hover:bg-white/10"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- Breadcrumb Workspace -->
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-white/75">Workspace</span>
+          <span class="text-white/50">/</span>
+          <span class="font-semibold text-white">Kelola Ruangan</span>
+        </div>
+      </div>
+
+      <!-- Notifikasi & Profil Admin Kanan -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- Lonceng Notifikasi -->
+        <div class="relative" id="notif-wrapper">
+          <button
+            type="button"
+            onclick="toggleNotifDropdown()"
+            aria-label="Notifikasi"
+            class="relative p-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+          </button>
+
+          <div
+            id="notif-dropdown"
+            class="hidden absolute right-0 mt-2 w-72 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#0F172A]">Notifikasi Admin</span>
+              <span class="text-[11px] font-semibold text-[#2563EB]">Terbaru</span>
+            </div>
+            <div class="divide-y divide-slate-100 text-xs">
+              <a href="admin.html" class="block px-4 py-3 hover:bg-slate-50">
+                <p class="font-semibold text-[#0F172A]">Antrean Verifikasi Peminjaman</p>
+                <p class="text-slate-500 mt-0.5">Klik untuk meninjau pengajuan booking masuk.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profil Admin -->
+        <div class="relative" id="user-menu-wrapper">
+          <button
+            type="button"
+            onclick="toggleUserDropdown()"
+            class="flex items-center gap-2.5 text-left rounded-full py-1 pl-1 pr-2 hover:bg-white/10 transition focus:outline-none"
+          >
+            <img
+              src="assets/user.png"
+              alt="Foto Profil Admin"
+              class="w-10 h-10 rounded-full object-cover border-2 border-white/85 bg-white shrink-0"
+            />
+            <div class="hidden sm:block leading-tight">
+              <p id="nav-user-name" class="text-sm font-bold text-white">Jum'atul Fitri</p>
+              <p class="text-[11px] text-white/80">Administrator</p>
+            </div>
+            <svg
+              id="user-chevron"
+              class="w-3.5 h-3.5 text-white/90 transition-transform duration-150"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div
+            id="user-dropdown"
+            class="hidden absolute right-0 mt-2 w-60 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-5 py-4 border-b border-slate-200/80">
+              <p id="dropdown-user-name" class="text-sm font-bold text-[#0F172A] truncate">Jum'atul Fitri</p>
+              <p id="dropdown-user-email" class="text-xs text-slate-400 mt-0.5 truncate">admin@kampus.ac.id</p>
+            </div>
+            <div class="p-3 space-y-1.5">
+              <button
+                type="button"
+                onclick="openProfileModal()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition"
+              >
+                Profil
+              </button>
+              <button
+                type="button"
+                onclick="clearAuthSession()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] transition"
+              >
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA KELOLA RUANGAN ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-7 sm:py-8">
+
+      <!-- Baris Judul & Tombol + Tambah Ruangan -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] tracking-tight">
+            Kelola ruangan
+          </h1>
+          <p class="mt-1 text-xs sm:text-sm text-slate-500">
+            Atur informasi, fasilitas, dan ketersediaan seluruh laboratorium.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="openRoomFormModal('create')"
+          class="self-start sm:self-auto inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+        >
+          <span class="text-base leading-none">+</span>
+          <span>Tambah Ruangan</span>
+        </button>
+      </div>
+
+      <!-- Notifikasi Aksi Ruangan -->
+      <div
+        id="room-toast"
+        class="hidden mt-5 rounded-xl px-4 py-3 text-xs sm:text-sm font-medium bg-[#ECFDF5] border border-[#6EE7B7] text-[#065F46] flex items-center justify-between gap-4"
+        role="status"
+      >
+        <span id="room-toast-text">Data ruangan berhasil disimpan.</span>
+        <button type="button" onclick="hideRoomToast()" class="text-xs font-bold opacity-75 hover:opacity-100">Tutup</button>
+      </div>
+
+      <!-- 3 Indikator Ringkasan Ruangan (Horizontal dengan Pembatas Vertikal) -->
+      <section class="mt-6 flex flex-wrap items-center gap-y-3">
+        <div class="flex items-baseline gap-2.5 pr-8 sm:pr-12 border-r border-slate-200">
+          <span id="stat-total-rooms" class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">2</span>
+          <span class="text-xs text-slate-500">Total ruangan</span>
+        </div>
+
+        <div class="flex items-baseline gap-2.5 px-8 sm:px-12 border-r border-slate-200">
+          <span id="stat-active-rooms" class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">2</span>
+          <span class="text-xs text-slate-500">Ruangan aktif</span>
+        </div>
+
+        <div class="flex items-baseline gap-2.5 pl-8 sm:pl-12">
+          <span id="stat-inactive-rooms" class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">0</span>
+          <span class="text-xs text-slate-500">Ruangan nonaktif</span>
+        </div>
+      </section>
+
+      <!-- KARTU DAFTAR SEMUA RUANGAN -->
+      <section class="mt-6 bg-[#ECEAE4]/85 rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col justify-between min-h-[460px]">
+        <div>
+          <!-- Header Kartu: Semua ruangan & Kolom Pencarian -->
+          <div class="px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <h2 class="text-base sm:text-lg font-bold text-[#0F172A]">
+              Semua ruangan
+            </h2>
+
+            <div class="relative w-full sm:w-64">
+              <input
+                type="text"
+                id="search-room-input"
+                oninput="handleSearchRoom()"
+                placeholder="Cari nama ruangan..."
+                class="w-full h-10 pl-4 pr-9 rounded-full bg-white border border-slate-200/90 focus:border-[#2563EB] text-xs text-[#0F172A] placeholder:text-slate-400 outline-none transition"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Tabel Daftar Ruangan -->
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[820px] text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-300/60 text-xs font-medium text-slate-500">
+                  <th class="py-3 px-6">Ruangan</th>
+                  <th class="py-3 px-4">Kapasitas</th>
+                  <th class="py-3 px-4">Jumlah PC</th>
+                  <th class="py-3 px-4">Fasilitas</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-6">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rooms-table-body" class="divide-y divide-slate-300/40 text-xs sm:text-[13px]">
+                <!-- Baris data ruangan dirender dinamis oleh JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Footer Paginasi Bawah -->
+        <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p id="rooms-pagination-info" class="text-xs text-slate-500">
+            Menampilkan 1–2 dari 2 data
+          </p>
+
+          <div class="inline-flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-prev-room-page"
+              onclick="changeRoomPage(-1)"
+              class="px-4 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-bold text-[#0F172A] transition"
+            >
+              Sebelumnya
+            </button>
+
+            <div id="room-page-numbers" class="inline-flex items-center gap-1">
+              <span class="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#2563EB] text-xs font-bold flex items-center justify-center">
+                1
+              </span>
+            </div>
+
+            <button
+              type="button"
+              id="btn-next-room-page"
+              onclick="changeRoomPage(1)"
+              class="px-4 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-bold text-[#0F172A] transition"
+            >
+              Berikutnya
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH / EDIT RUANGAN ==================== -->
+  <div
+    id="room-form-modal"
+    onclick="if (event.target === this) closeRoomFormModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[1px] px-4 py-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="room-form-modal-title"
+  >
+    <div class="w-full max-w-[520px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative my-auto">
+      <button
+        type="button"
+        onclick="closeRoomFormModal()"
+        aria-label="Tutup form ruangan"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="room-form-modal-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+        Edit ruangan
+      </h2>
+      <p id="room-form-modal-subtitle" class="mt-1 text-xs sm:text-sm text-slate-500">
+        Perbarui foto ruangan, nama, kapasitas, jumlah PC, dan daftar fasilitas.
+      </p>
+
+      <form id="room-crud-form" onsubmit="handleSaveRoom(event)" class="mt-5 space-y-4">
+        <input type="hidden" id="edit-room-id" value="" />
+
+        <!-- Foto Ruangan (Upload + Preview) -->
+        <div>
+          <label class="block text-xs font-bold text-[#0F172A] mb-2">
+            Foto ruangan
+          </label>
+          <div class="flex items-center gap-4">
+            <img
+              id="room-photo-preview"
+              src=""
+              alt="Preview Foto Ruangan"
+              class="w-24 h-16 rounded-xl object-cover border border-slate-200 bg-slate-100 shrink-0"
+            />
+            <div class="min-w-0 flex-1">
+              <input
+                type="file"
+                id="room-photo-input"
+                accept="image/*"
+                onchange="handleRoomPhotoSelect(this)"
+                class="hidden"
+              />
+              <label
+                for="room-photo-input"
+                class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-xs font-semibold text-[#0F172A] transition"
+              >
+                <svg class="w-4 h-4 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Pilih Foto Ruangan</span>
+              </label>
+              <p id="room-photo-filename" class="mt-1.5 text-[11px] text-slate-400 truncate">
+                Format JPG, PNG, atau WEBP.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nama Ruangan & Lokasi -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-room-name" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+              Nama ruangan <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="input-room-name"
+              placeholder="Contoh: Lab Komputer 3"
+              required
+              class="w-full h-10 px-3.5 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 text-xs sm:text-sm text-[#0F172A] outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label for="input-room-location" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+              Lokasi gedung
+            </label>
+            <input
+              type="text"
+              id="input-room-location"
+              placeholder="Gedung Teknik · Lt. 2"
+              value="Gedung Teknik · Lt. 2"
+              class="w-full h-10 px-3.5 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 text-xs sm:text-sm text-[#0F172A] outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Kapasitas & Jumlah PC -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-room-capacity" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+              Kapasitas (orang) <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              id="input-room-capacity"
+              min="1"
+              max="200"
+              placeholder="30"
+              required
+              class="w-full h-10 px-3.5 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 text-xs sm:text-sm text-[#0F172A] outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label for="input-room-pc" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+              Jumlah PC (unit) <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              id="input-room-pc"
+              min="0"
+              max="200"
+              placeholder="30"
+              required
+              class="w-full h-10 px-3.5 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 text-xs sm:text-sm text-[#0F172A] outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Fasilitas -->
+        <div>
+          <label for="input-room-facilities" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+            Fasilitas <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="input-room-facilities"
+            placeholder="AC, Proyektor, WiFi"
+            required
+            class="w-full h-10 px-3.5 rounded-xl border border-slate-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 text-xs sm:text-sm text-[#0F172A] outline-none transition"
+          />
+          <p class="mt-1 text-[11px] text-slate-400">
+            Pisahkan setiap fasilitas dengan tanda koma (contoh: AC, Proyektor, WiFi).
+          </p>
+        </div>
+
+        <!-- Status Ketersediaan Ruangan -->
+        <div>
+          <label for="input-room-status" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+            Status ruangan
+          </label>
+          <select
+            id="input-room-status"
+            class="w-full h-10 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm text-[#0F172A] outline-none transition"
+          >
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </div>
+
+        <!-- Tombol Simpan & Batal -->
+        <div class="pt-3 flex items-center gap-3">
+          <button
+            type="button"
+            onclick="closeRoomFormModal()"
+            class="flex-1 h-11 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            id="btn-save-room"
+            class="flex-1 h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-xs sm:text-sm font-semibold transition shadow-xs"
+          >
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI HAPUS RUANGAN ==================== -->
+  <div
+    id="delete-room-modal"
+    onclick="if (event.target === this) closeDeleteRoomModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[1px] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="delete-room-title"
+  >
+    <div class="w-full max-w-[420px] bg-white rounded-2xl p-6 sm:p-7 shadow-2xl">
+      <div class="w-11 h-11 rounded-xl bg-[#FEF2F2] text-[#DC2626] flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+
+      <h2 id="delete-room-title" class="mt-4 text-lg font-bold text-[#0F172A]">
+        Hapus ruangan ini?
+      </h2>
+      <p class="mt-1.5 text-xs sm:text-sm text-slate-500 leading-relaxed">
+        Ruangan <span id="delete-room-name" class="font-bold text-[#0F172A]">-</span> akan dihapus dari daftar laboratorium yang tersedia.
+      </p>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button
+          type="button"
+          onclick="closeDeleteRoomModal()"
+          class="flex-1 h-10 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 transition"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          onclick="confirmDeleteRoom()"
+          class="flex-1 h-10 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-semibold transition"
+        >
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PROFIL ADMIN ==================== -->
+  <div
+    id="profile-modal"
+    onclick="if (event.target === this) closeProfileModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profile-modal-title"
+  >
+    <div class="w-full max-w-[460px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        aria-label="Tutup modal profil"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="profile-modal-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+        Profil administrator
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-500">
+        Informasi akun pengelola laboratorium.
+      </p>
+
+      <div class="mt-6 space-y-4 text-sm">
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Nama lengkap</span>
+          <span id="modal-user-nama" class="col-span-7 font-medium text-[#0F172A]">Jum'atul Fitri</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">NIP / ID Admin</span>
+          <span id="modal-user-nim" class="col-span-7 font-medium text-[#0F172A]">720819310801</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Unit kerja</span>
+          <span id="modal-user-prodi" class="col-span-7 font-medium text-[#0F172A]">UPT Laboratorium Komputer</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Email</span>
+          <span id="modal-user-email" class="col-span-7 font-medium text-[#0F172A] break-all">admin@kampus.ac.id</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        class="mt-7 w-full h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-sm font-semibold transition shadow-xs"
+      >
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    const session = requireRole('admin');
+    const currentUser = (session && session.user) ? session.user : {
+      nama: "Jum'atul Fitri",
+      nim_nip: '720819310801',
+      prodi: 'UPT Laboratorium Komputer',
+      email: 'admin@kampus.ac.id',
+      role: 'admin'
+    };
+
+    // Fallback SVG thumbnail agar gambar ruangan tidak pernah rusak bila aset belum ada
+    const FALLBACK_ROOM_THUMB = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#DBEAFE"/>
+            <stop offset="100%" stop-color="#93C5FD"/>
+          </linearGradient>
+        </defs>
+        <rect width="160" height="100" fill="url(#g)"/>
+        <rect x="44" y="24" width="72" height="44" rx="6" fill="#1E40AF" opacity="0.85"/>
+        <rect x="50" y="30" width="60" height="30" rx="3" fill="#EFF6FF"/>
+        <rect x="68" y="71" width="24" height="5" rx="2" fill="#1E40AF" opacity="0.85"/>
+      </svg>`
+    );
+
+    const DEFAULT_ROOMS = [
+      {
+        id: 1,
+        nama_ruangan: 'Lab Komputer 1',
+        lokasi: 'Gedung Teknik · Lt. 2',
+        kapasitas: 30,
+        jumlah_pc: 30,
+        fasilitas: ['AC', 'Proyektor', 'WiFi'],
+        status: 'aktif',
+        foto_url: 'assets/lab1.jpg'
+      },
+      {
+        id: 2,
+        nama_ruangan: 'Lab Komputer 2',
+        lokasi: 'Gedung Teknik · Lt. 2',
+        kapasitas: 24,
+        jumlah_pc: 24,
+        fasilitas: ['AC', 'Proyektor', 'WiFi'],
+        status: 'aktif',
+        foto_url: 'assets/lab2.jpg'
+      }
+    ];
+
+    let allRooms = [];
+    let currentRoomPage = 1;
+    const ROOMS_PER_PAGE = 6;
+    let formMode = 'create'; // 'create' | 'edit'
+    let pendingPhotoDataUrl = '';
+    let pendingDeleteRoomId = null;
+
+    function initAdminHeader() {
+      const displayName = currentUser.nama || "Jum'atul Fitri";
+      document.getElementById('nav-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
+
+      document.getElementById('modal-user-nama').textContent = displayName;
+      document.getElementById('modal-user-nim').textContent = currentUser.nim_nip || '720819310801';
+      document.getElementById('modal-user-prodi').textContent = currentUser.prodi || 'UPT Laboratorium Komputer';
+      document.getElementById('modal-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
+    }
+
+    function normalizeFacilities(raw) {
+      if (Array.isArray(raw)) {
+        return raw.map((item) => String(item).trim()).filter(Boolean);
+      }
+      if (typeof raw === 'string') {
+        return raw.split(/[,·]/).map((item) => item.trim()).filter(Boolean);
+      }
+      return ['AC', 'Proyektor', 'WiFi'];
+    }
+
+    async function loadRoomsData() {
+      // 1. Cek data tersimpan di localStorage
+      let storedRooms = null;
+      try {
+        const raw = localStorage.getItem('labkom_rooms');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            storedRooms = parsed;
+          }
+        }
+      } catch (_) {}
+
+      allRooms = storedRooms || DEFAULT_ROOMS.map((r) => ({ ...r }));
+
+      // 2. Sinkronkan dengan Backend API jika tersedia
+      try {
+        const res = await apiRequest('/rooms');
+        const list = Array.isArray(res) ? res : (res.data || res.rooms || []);
+        if (list.length > 0) {
+          allRooms = list.map((item) => ({
+            id: item.id,
+            nama_ruangan: item.nama_ruangan || item.name || `Lab Komputer ${item.id}`,
+            lokasi: item.lokasi || 'Gedung Teknik · Lt. 2',
+            kapasitas: Number(item.kapasitas || item.capacity || 30),
+            jumlah_pc: Number(item.jumlah_pc ?? item.pc_total ?? item.kapasitas ?? 30),
+            fasilitas: normalizeFacilities(item.fasilitas || item.facilities),
+            status: String(item.status || 'aktif').toLowerCase() === 'nonaktif' ? 'nonaktif' : 'aktif',
+            foto_url: item.foto_url || item.photo_url || `assets/lab${item.id}.jpg`
+          }));
+          saveRoomsToLocal();
+        }
+      } catch (_) {
+        // Tetap gunakan data lokal bila backend belum aktif
+      }
+
+      renderRoomsTable();
+    }
+
+    function saveRoomsToLocal() {
+      try {
+        localStorage.setItem('labkom_rooms', JSON.stringify(allRooms));
+      } catch (_) {}
+    }
+
+    function handleSearchRoom() {
+      currentRoomPage = 1;
+      renderRoomsTable();
+    }
+
+    function changeRoomPage(delta) {
+      const filtered = getFilteredRooms();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ROOMS_PER_PAGE));
+      const next = currentRoomPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        currentRoomPage = next;
+        renderRoomsTable();
+      }
+    }
+
+    function goToRoomPage(pageNum) {
+      currentRoomPage = pageNum;
+      renderRoomsTable();
+    }
+
+    function getFilteredRooms() {
+      const keyword = document.getElementById('search-room-input').value.trim().toLowerCase();
+      if (!keyword) return allRooms;
+      return allRooms.filter((r) => {
+        const hay = `${r.nama_ruangan} ${r.lokasi} ${r.fasilitas.join(' ')}`.toLowerCase();
+        return hay.includes(keyword);
+      });
+    }
+
+    function renderRoomsTable() {
+      const activeCount = allRooms.filter((r) => r.status === 'aktif').length;
+      const inactiveCount = allRooms.filter((r) => r.status !== 'aktif').length;
+
+      document.getElementById('stat-total-rooms').textContent = allRooms.length;
+      document.getElementById('stat-active-rooms').textContent = activeCount;
+      document.getElementById('stat-inactive-rooms').textContent = inactiveCount;
+
+      const filtered = getFilteredRooms();
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / ROOMS_PER_PAGE));
+      if (currentRoomPage > totalPages) currentRoomPage = totalPages;
+
+      const startIdx = (currentRoomPage - 1) * ROOMS_PER_PAGE;
+      const endIdx = Math.min(startIdx + ROOMS_PER_PAGE, totalItems);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
+      const tbody = document.getElementById('rooms-table-body');
+      tbody.innerHTML = '';
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-12 px-6 text-center text-xs sm:text-sm text-slate-500">
+              Tidak ada data ruangan laboratorium yang ditemukan.
+            </td>
+          </tr>
+        `;
+      } else {
+        pageItems.forEach((room) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-white/40 transition';
+
+          const statusBadge = room.status === 'aktif'
+            ? `<span class="inline-flex items-center justify-center min-w-[72px] px-3 py-1 rounded-md bg-[#E6F4EA] text-[#15803D] text-xs font-semibold">Aktif</span>`
+            : `<span class="inline-flex items-center justify-center min-w-[72px] px-3 py-1 rounded-md bg-slate-200 text-slate-600 text-xs font-semibold">Nonaktif</span>`;
+
+          const facilitiesText = room.fasilitas.join(' &nbsp;&middot;&nbsp; ');
+
+          tr.innerHTML = `
+            <td class="py-4 px-6">
+              <div class="flex items-center gap-3.5">
+                <img
+                  src="${room.foto_url || FALLBACK_ROOM_THUMB}"
+                  onerror="this.onerror=null; this.src='${FALLBACK_ROOM_THUMB}';"
+                  alt="${room.nama_ruangan}"
+                  class="w-16 h-11 rounded-lg object-cover border border-slate-200/80 bg-white shrink-0"
+                />
+                <div>
+                  <p class="font-bold text-[#0F172A]">${room.nama_ruangan}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${room.lokasi || 'Gedung Teknik · Lt. 2'}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-4 px-4 text-slate-600 whitespace-nowrap">${room.kapasitas} orang</td>
+            <td class="py-4 px-4 text-slate-600 whitespace-nowrap">${room.jumlah_pc} unit</td>
+            <td class="py-4 px-4 text-slate-600">${facilitiesText}</td>
+            <td class="py-4 px-4 whitespace-nowrap">${statusBadge}</td>
+            <td class="py-4 px-6 whitespace-nowrap">
+              <button
+                type="button"
+                onclick="openRoomFormModal('edit', ${room.id})"
+                class="font-semibold text-[#2563EB] hover:underline"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                onclick="openDeleteRoomModal(${room.id})"
+                class="ml-4 font-semibold text-[#DC2626] hover:underline"
+              >
+                Hapus
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('rooms-pagination-info').textContent = totalItems === 0
+        ? 'Menampilkan 0 dari 0 data'
+        : `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} data`;
+
+      document.getElementById('btn-prev-room-page').disabled = currentRoomPage <= 1;
+      document.getElementById('btn-next-room-page').disabled = currentRoomPage >= totalPages;
+
+      const pageNumsEl = document.getElementById('room-page-numbers');
+      pageNumsEl.innerHTML = '';
+      for (let p = 1; p <= totalPages; p++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(p);
+        btn.onclick = () => goToRoomPage(p);
+        btn.className = p === currentRoomPage
+          ? 'w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#2563EB] text-xs font-bold flex items-center justify-center'
+          : 'w-8 h-8 rounded-lg bg-white hover:bg-slate-50 text-slate-600 text-xs font-medium flex items-center justify-center transition';
+        pageNumsEl.appendChild(btn);
+      }
+    }
+
+    // ==================== TAMBAH & EDIT RUANGAN ====================
+    function openRoomFormModal(mode, roomId = null) {
+      formMode = mode;
+      pendingPhotoDataUrl = '';
+      document.getElementById('room-photo-input').value = '';
+
+      const titleEl = document.getElementById('room-form-modal-title');
+      const subtitleEl = document.getElementById('room-form-modal-subtitle');
+      const submitBtn = document.getElementById('btn-save-room');
+      const previewImg = document.getElementById('room-photo-preview');
+      const fileLabel = document.getElementById('room-photo-filename');
+
+      if (mode === 'edit' && roomId !== null) {
+        const target = allRooms.find((r) => Number(r.id) === Number(roomId));
+        if (!target) return;
+
+        titleEl.textContent = 'Edit ruangan';
+        subtitleEl.textContent = 'Ubah foto ruangan, nama ruangan, kapasitas, jumlah PC, dan fasilitas.';
+        submitBtn.textContent = 'Simpan Perubahan';
+
+        document.getElementById('edit-room-id').value = String(target.id);
+        document.getElementById('input-room-name').value = target.nama_ruangan;
+        document.getElementById('input-room-location').value = target.lokasi || 'Gedung Teknik · Lt. 2';
+        document.getElementById('input-room-capacity').value = target.kapasitas;
+        document.getElementById('input-room-pc').value = target.jumlah_pc;
+        document.getElementById('input-room-facilities').value = target.fasilitas.join(', ');
+        document.getElementById('input-room-status').value = target.status || 'aktif';
+
+        previewImg.onerror = function () {
+          this.onerror = null;
+          this.src = FALLBACK_ROOM_THUMB;
+        };
+        previewImg.src = target.foto_url || FALLBACK_ROOM_THUMB;
+        fileLabel.textContent = 'Foto ruangan saat ini terpasang';
+      } else {
+        titleEl.textContent = 'Tambah ruangan';
+        subtitleEl.textContent = 'Tambahkan ruangan laboratorium baru beserta fasilitasnya.';
+        submitBtn.textContent = 'Tambah Ruangan';
+
+        document.getElementById('edit-room-id').value = '';
+        document.getElementById('input-room-name').value = '';
+        document.getElementById('input-room-location').value = 'Gedung Teknik · Lt. 2';
+        document.getElementById('input-room-capacity').value = '30';
+        document.getElementById('input-room-pc').value = '30';
+        document.getElementById('input-room-facilities').value = 'AC, Proyektor, WiFi';
+        document.getElementById('input-room-status').value = 'aktif';
+
+        previewImg.src = FALLBACK_ROOM_THUMB;
+        fileLabel.textContent = 'Format JPG, PNG, atau WEBP.';
+      }
+
+      document.getElementById('room-form-modal').classList.remove('hidden');
+    }
+
+    function closeRoomFormModal() {
+      document.getElementById('room-form-modal').classList.add('hidden');
+    }
+
+    function handleRoomPhotoSelect(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      document.getElementById('room-photo-filename').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        pendingPhotoDataUrl = e.target.result;
+        document.getElementById('room-photo-preview').src = pendingPhotoDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleSaveRoom(event) {
+      event.preventDefault();
+
+      const namaRuangan = document.getElementById('input-room-name').value.trim();
+      const lokasi = document.getElementById('input-room-location').value.trim() || 'Gedung Teknik · Lt. 2';
+      const kapasitas = Number(document.getElementById('input-room-capacity').value);
+      const jumlahPc = Number(document.getElementById('input-room-pc').value);
+      const fasilitasList = normalizeFacilities(document.getElementById('input-room-facilities').value);
+      const status = document.getElementById('input-room-status').value;
+
+      if (!namaRuangan) return;
+
+      const saveBtn = document.getElementById('btn-save-room');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Menyimpan...';
+
+      if (formMode === 'edit') {
+        const editId = Number(document.getElementById('edit-room-id').value);
+        const existingIndex = allRooms.findIndex((r) => Number(r.id) === editId);
+        if (existingIndex !== -1) {
+          const updatedRoom = {
+            ...allRooms[existingIndex],
+            nama_ruangan: namaRuangan,
+            lokasi,
+            kapasitas,
+            jumlah_pc: jumlahPc,
+            fasilitas: fasilitasList,
+            status,
+            foto_url: pendingPhotoDataUrl || allRooms[existingIndex].foto_url
+          };
+
+          allRooms[existingIndex] = updatedRoom;
+
+          try {
+            await apiRequest(`/rooms/${editId}`, {
+              method: 'PUT',
+              body: JSON.stringify(updatedRoom)
+            });
+          } catch (_) {}
+
+          saveRoomsToLocal();
+          showRoomToast(`Data "${namaRuangan}" berhasil diperbarui.`);
+        }
+      } else {
+        const nextId = allRooms.reduce((maxId, r) => Math.max(maxId, Number(r.id) || 0), 0) + 1;
+        const newRoom = {
+          id: nextId,
+          nama_ruangan: namaRuangan,
+          lokasi,
+          kapasitas,
+          jumlah_pc: jumlahPc,
+          fasilitas: fasilitasList,
+          status,
+          foto_url: pendingPhotoDataUrl || FALLBACK_ROOM_THUMB
+        };
+
+        try {
+          const res = await apiRequest('/rooms', {
+            method: 'POST',
+            body: JSON.stringify(newRoom)
+          });
+          const created = res.data || res.room || res;
+          if (created && created.id) {
+            newRoom.id = created.id;
+          }
+        } catch (_) {}
+
+        allRooms.push(newRoom);
+        saveRoomsToLocal();
+        showRoomToast(`Ruangan baru "${namaRuangan}" berhasil ditambahkan.`);
+      }
+
+      saveBtn.disabled = false;
+      closeRoomFormModal();
+      renderRoomsTable();
+    }
+
+    // ==================== HAPUS RUANGAN ====================
+    function openDeleteRoomModal(roomId) {
+      const target = allRooms.find((r) => Number(r.id) === Number(roomId));
+      if (!target) return;
+      pendingDeleteRoomId = Number(roomId);
+      document.getElementById('delete-room-name').textContent = target.nama_ruangan;
+      document.getElementById('delete-room-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteRoomModal() {
+      document.getElementById('delete-room-modal').classList.add('hidden');
+      pendingDeleteRoomId = null;
+    }
+
+    async function confirmDeleteRoom() {
+      if (pendingDeleteRoomId === null) return;
+      const target = allRooms.find((r) => Number(r.id) === pendingDeleteRoomId);
+
+      allRooms = allRooms.filter((r) => Number(r.id) !== pendingDeleteRoomId);
+
+      try {
+        await apiRequest(`/rooms/${pendingDeleteRoomId}`, { method: 'DELETE' });
+      } catch (_) {}
+
+      saveRoomsToLocal();
+      closeDeleteRoomModal();
+      renderRoomsTable();
+      if (target) {
+        showRoomToast(`Ruangan "${target.nama_ruangan}" berhasil dihapus.`);
+      }
+    }
+
+    function showRoomToast(message) {
+      const toast = document.getElementById('room-toast');
+      document.getElementById('room-toast-text').textContent = message;
+      toast.classList.remove('hidden');
+    }
+
+    function hideRoomToast() {
+      document.getElementById('room-toast').classList.add('hidden');
+    }
+
+    // ==================== DROPDOWN & SIDEBAR ====================
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isClosed = sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden', isClosed);
+    }
+
+    function toggleUserDropdown() {
+      document.getElementById('notif-dropdown').classList.add('hidden');
+      const dropdown = document.getElementById('user-dropdown');
+      const isHidden = dropdown.classList.toggle('hidden');
+      document.getElementById('user-chevron').classList.toggle('rotate-180', !isHidden);
+    }
+
+    function toggleNotifDropdown() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('notif-dropdown').classList.toggle('hidden');
+    }
+
+    function openProfileModal() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('user-menu-wrapper').contains(e.target)) {
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('user-chevron').classList.remove('rotate-180');
+      }
+      if (!document.getElementById('notif-wrapper').contains(e.target)) {
+        document.getElementById('notif-dropdown').classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeRoomFormModal();
+        closeDeleteRoomModal();
+        closeProfileModal();
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('notif-dropdown').classList.add('hidden');
+      }
+    });
+
+    initAdminHeader();
+    loadRoomsData();
+  </script>
+</body>
+</html>

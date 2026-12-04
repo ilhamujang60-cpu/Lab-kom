@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajukan Booking — LABkom Sistem Peminjaman Laboratorium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      overflow-y: scroll;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased flex flex-col">
+
+  <!-- ==================== TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-30 h-[72px] bg-[#0038B8] text-white shadow-sm">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-8 flex items-center justify-between gap-4">
+
+      <!-- Kiri: Logo LABkom -->
+      <a href="dashboard.html" class="inline-flex items-center shrink-0">
+        <img
+          src="assets/labkom_2.svg"
+          onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'assets/labkom.svg'; }"
+          alt="Logo LABkom"
+          class="h-9 sm:h-10 w-auto object-contain select-none"
+        />
+      </a>
+
+      <!-- Tengah: Menu Navigasi Desktop -->
+      <nav class="hidden md:flex items-center h-full gap-8 text-sm">
+        <a
+          href="dashboard.html"
+          class="relative h-full inline-flex items-center px-2 text-white/80 hover:text-white font-medium transition"
+        >
+          <span>Beranda</span>
+        </a>
+        <a
+          href="ruangan.html"
+          class="relative h-full inline-flex items-center px-2 text-white/80 hover:text-white font-medium transition"
+        >
+          <span>Ruangan</span>
+        </a>
+        <a
+          href="riwayat.html"
+          class="relative h-full inline-flex items-center px-2 text-white/80 hover:text-white font-medium transition"
+        >
+          <span>Riwayat Booking</span>
+        </a>
+      </nav>
+
+      <!-- Kanan: Lonceng Notifikasi & Profil Pengguna -->
+      <div class="flex items-center gap-3 sm:gap-5">
+
+        <!-- Lonceng Notifikasi Real-Time -->
+        <div class="relative" id="user-notif-wrapper">
+          <button
+            type="button"
+            onclick="toggleUserNotifDropdown()"
+            aria-label="Notifikasi Peminjaman"
+            class="relative p-2 rounded-full text-white/95 hover:text-white hover:bg-white/10 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span
+              id="user-notif-badge"
+              class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#38BDF8] ring-2 ring-[#0038B8]"
+            ></span>
+          </button>
+
+          <div
+            id="user-notif-dropdown"
+            class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-extrabold text-[#0F172A]">Notifikasi Peminjaman</p>
+                <p class="text-[11px] text-slate-400">Pembaruan status &amp; jadwal real-time</p>
+              </div>
+              <button
+                type="button"
+                onclick="handleMarkAllUserNotifsRead()"
+                class="text-[11px] font-semibold text-[#3867D6] hover:underline"
+              >
+                Tandai dibaca
+              </button>
+            </div>
+            <div id="user-notif-list" class="divide-y divide-slate-100 max-h-72 overflow-y-auto text-xs">
+              <div class="px-4 py-6 text-center text-xs text-slate-400">
+                Memuat notifikasi...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown Profil Pengguna -->
+        <div class="relative" id="user-menu-wrapper">
+          <button
+            type="button"
+            onclick="toggleUserDropdown()"
+            class="flex items-center gap-2.5 text-left rounded-full py-1 pl-1 pr-2 hover:bg-white/10 transition focus:outline-none"
+          >
+            <img
+              src="assets/user.png"
+              onerror="this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;40&quot; height=&quot;40&quot; viewBox=&quot;0 0 40 40&quot;><rect width=&quot;40&quot; height=&quot;40&quot; rx=&quot;20&quot; fill=&quot;#DBEAFE&quot;/><circle cx=&quot;20&quot; cy=&quot;15&quot; r=&quot;6&quot; fill=&quot;#1D4ED8&quot;/><path d=&quot;M9 34c2-6 7-9 11-9s9 3 11 9&quot; fill=&quot;#1D4ED8&quot;/></svg>');"
+              alt="Foto Profil"
+              class="w-10 h-10 rounded-full object-cover border-2 border-white/85 bg-white shrink-0"
+            />
+            <div class="hidden sm:block leading-tight">
+              <p id="nav-user-name" class="text-sm font-bold text-white">Mahasiswa</p>
+              <p id="nav-user-role" class="text-[11px] text-white/80 capitalize">Mahasiswa</p>
+            </div>
+            <svg
+              id="user-chevron"
+              class="w-3.5 h-3.5 text-white/90 transition-transform duration-150"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div
+            id="user-dropdown"
+            class="hidden absolute right-0 mt-2 w-64 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-5 py-4 border-b border-slate-200/80">
+              <p id="dropdown-user-name" class="text-sm font-bold text-[#0F172A] truncate">Mahasiswa</p>
+              <p id="dropdown-user-email" class="text-xs text-slate-400 mt-0.5 truncate">user@kampus.ac.id</p>
+            </div>
+            <div class="p-3 space-y-1.5">
+              <button
+                type="button"
+                onclick="openProfileModal()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition"
+              >
+                Profil
+              </button>
+              <button
+                type="button"
+                onclick="handleLogout()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] transition"
+              >
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Navigasi Mobile -->
+    <nav class="flex md:hidden border-t border-white/15 px-4 justify-around text-xs bg-[#0038B8]">
+      <a href="dashboard.html" class="py-2.5 font-medium text-white/80 hover:text-white">Beranda</a>
+      <a href="ruangan.html" class="py-2.5 font-medium text-white/80 hover:text-white">Ruangan</a>
+      <a href="riwayat.html" class="py-2.5 font-medium text-white/80 hover:text-white">Riwayat Booking</a>
+    </nav>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA FORM BOOKING ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-7 sm:py-9">
+
+    <!-- Breadcrumb & Header Halaman -->
+    <div>
+      <a
+        href="ruangan.html"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#0038B8] transition"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>Kembali ke Jadwal Ruangan</span>
+      </a>
+
+      <h1 class="mt-2 text-2xl sm:text-[28px] font-extrabold text-[#0F172A] tracking-tight">
+        Ajukan Peminjaman Laboratorium
+      </h1>
+      <p class="mt-1 text-xs sm:text-sm text-slate-500">
+        Pilih ruang laboratorium, tentukan tanggal serta sesi waktu, lalu unggah surat pengantar resmi.
+      </p>
+    </div>
+
+    <!-- Grid 2 Kolom: Formulir Kiri & Ringkasan Kanan -->
+    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- KOLOM KIRI: KARTU FORMULIR PENGAJUAN -->
+      <section class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-6 sm:p-8">
+        <div id="booking-alert" class="hidden mb-5 rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold border leading-relaxed"></div>
+
+        <form id="booking-form" class="space-y-5">
+
+          <!-- Pilih Ruang Laboratorium -->
+          <div>
+            <label for="booking-room" class="block text-xs font-bold text-[#0F172A] uppercase tracking-wide mb-1.5">
+              Ruang Laboratorium <span class="text-red-500">*</span>
+            </label>
+            <select
+              id="booking-room"
+              required
+              onchange="updateLiveSummary()"
+              class="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 text-sm text-[#0F172A] outline-none transition"
+            >
+              <option value="1">Lab Komputer 1 (Gedung Teknik · Lt. 2 · Kapasitas 31 orang)</option>
+              <option value="2">Lab Komputer 2 (Gedung Teknik · Lt. 2 · Kapasitas 24 orang)</option>
+            </select>
+          </div>
+
+          <!-- Tanggal & Jumlah Peserta -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="booking-date" class="block text-xs font-bold text-[#0F172A] uppercase tracking-wide mb-1.5">
+                Tanggal Penggunaan <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="date"
+                id="booking-date"
+                required
+                onchange="updateLiveSummary()"
+                class="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 text-sm text-[#0F172A] outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="booking-participants" class="block text-xs font-bold text-[#0F172A] uppercase tracking-wide mb-1.5">
+                Jumlah Peserta <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="number"
+                id="booking-participants"
+                min="1"
+                max="31"
+                value="20"
+                required
+                oninput="updateLiveSummary()"
+                placeholder="Contoh: 25"
+                class="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 text-sm text-[#0F172A] outline-none transition"
+              />
+              <p id="booking-capacity-hint" class="mt-1 text-[11px] text-slate-400">
+                Maksimal 31 peserta untuk Lab Komputer 1.
+              </p>
+            </div>
+          </div>
+
+          <!-- Jam Mulai & Jam Selesai -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="booking-start" class="block text-xs font-bold text-[#0F172A] uppercase tracking-wide mb-1.5">
+                Jam Mulai <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="time"
+                id="booking-start"
+                value="08:00"
+                min="07:00"
+                max="18:00"
+                required
+                onchange="updateLiveSummary()"
+                class="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 text-sm text-[#0F172A] outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="booking-end" class="block text-xs font-bold text-[#0F172A] uppercase tracking-wide mb-1.5">
+                Jam Selesai <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="time"
+                id="booking-end"
+                value="10:00"
+                min="08:00"
+                max="19:00"
+                required
+                onchange="updateLiveSummary()"
+                class="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 text-sm text-[#0F172A] outline-none transition"
+              />
+            </div>
+          </div>
+
+          <!-- Keperluan Peminjaman -->
+          <div>
+            <label for="booking-purpose" class="block text-xs font-bold text-[#0F172A] uppercase tracking-wide mb-1.5">
+              Keperluan / Nama Kegiatan <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="booking-purpose"
+              required
+              placeholder="Contoh: Praktikum Rekayasa Perangkat Lunak / Rapat UKM"
+              class="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 text-sm text-[#0F172A] placeholder:text-slate-400 outline-none transition"
+            />
+          </div>
+
+          <!-- Upload Surat Pengantar -->
+          <div>
+            <label for="booking-letter" class="block text-xs font-bold text-[#0F172A] uppercase tracking-wide mb-1.5">
+              Surat Pengantar / Dokumen Pendukung (PDF / JPG / PNG)
+            </label>
+            <label
+              for="booking-letter"
+              class="mt-1 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 hover:border-[#2563EB] bg-slate-50/70 hover:bg-[#EFF6FF]/40 px-4 py-5 cursor-pointer transition text-center"
+            >
+              <svg class="w-6 h-6 text-[#2563EB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span id="letter-file-label" class="mt-2 text-xs sm:text-sm font-semibold text-[#0F172A]">
+                Pilih berkas surat pengantar atau klik di sini
+              </span>
+              <span class="mt-0.5 text-[11px] text-slate-400">
+                Format PDF, JPG, atau PNG (Maksimal 5 MB)
+              </span>
+              <input
+                type="file"
+                id="booking-letter"
+                accept=".pdf,.jpg,.jpeg,.png"
+                onchange="handleFileChange(this)"
+                class="hidden"
+              />
+            </label>
+          </div>
+
+          <!-- Tombol Aksi Bawah -->
+          <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
+            <a
+              href="ruangan.html"
+              class="h-11 px-5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 inline-flex items-center justify-center transition"
+            >
+              Batal
+            </a>
+            <button
+              type="submit"
+              id="booking-submit-btn"
+              class="h-11 px-6 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-xs transition disabled:opacity-60"
+            >
+              <span>Kirim Pengajuan Booking</span>
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- KOLOM KANAN: RINGKASAN PEMINJAMAN & KETENTUAN -->
+      <aside class="lg:col-span-4 space-y-5">
+
+        <!-- Kartu Ringkasan -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-6">
+          <h2 class="text-sm sm:text-base font-bold text-[#0F172A]">
+            Ringkasan Peminjaman
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-400">
+            Pastikan data di bawah sudah sesuai sebelum dikirim.
+          </p>
+
+          <div class="mt-4 pt-4 border-t border-slate-100 space-y-3 text-xs sm:text-[13px]">
+            <div class="flex justify-between gap-3">
+              <span class="text-slate-500">Peminjam</span>
+              <span id="summary-user-name" class="font-bold text-[#0F172A] text-right">Mahasiswa</span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-slate-500">NIM / NIP</span>
+              <span id="summary-user-nim" class="font-medium text-[#0F172A] text-right">-</span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-slate-500">Ruang Lab</span>
+              <span id="summary-room" class="font-bold text-[#2563EB] text-right">Lab Komputer 1</span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-slate-500">Tanggal</span>
+              <span id="summary-date" class="font-medium text-[#0F172A] text-right">-</span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-slate-500">Sesi Waktu</span>
+              <span id="summary-time" class="font-medium text-[#0F172A] text-right">08.00–10.00 WIB</span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-slate-500">Jumlah Peserta</span>
+              <span id="summary-participants" class="font-medium text-[#0F172A] text-right">20 peserta</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Ketentuan -->
+        <div class="rounded-2xl bg-[#EFF6FF]/85 border border-[#DBEAFE] p-5">
+          <h3 class="text-xs sm:text-sm font-bold text-[#0038B8]">
+            Ketentuan Peminjaman Lab
+          </h3>
+          <ul class="mt-2.5 space-y-2 text-xs text-slate-600 leading-relaxed list-disc pl-4">
+            <li>Pengajuan akan diverifikasi oleh admin laboratorium sebelum jadwal dikunci.</li>
+            <li>Pastikan jumlah peserta tidak melebihi kapasitas maksimal ruangan.</li>
+            <li>Anda dapat membatalkan pengajuan selama status masih <strong>Menunggu</strong> di halaman Riwayat Booking.</li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200/80 bg-white py-5 px-4 sm:px-8 text-center text-xs text-slate-400">
+    &copy; 2026 LABkom &mdash; Sistem Informasi Reservasi Ruang Laboratorium Komputer.
+  </footer>
+
+  <!-- ==================== MODAL SUKSES PENGAJUAN BOOKING ==================== -->
+  <div
+    id="booking-success-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[1px] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="success-modal-title"
+  >
+    <div class="w-full max-w-[440px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-[#DCFCE7] text-[#15803D] flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      <h2 id="success-modal-title" class="mt-4 text-xl font-bold text-[#0F172A]">
+        Pengajuan Berhasil Dikirim
+      </h2>
+      <p class="mt-1.5 text-xs sm:text-sm text-slate-500 leading-relaxed">
+        Permintaan peminjaman Anda telah masuk ke antrean verifikasi admin laboratorium.
+      </p>
+
+      <div class="mt-5 rounded-xl bg-slate-50 border border-slate-200/80 p-4 text-left space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Kode Booking</span>
+          <span id="success-kode-booking" class="font-extrabold text-[#2563EB]">LB-01-001</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Ruangan</span>
+          <span id="success-room-name" class="font-bold text-[#0F172A]">Lab Komputer 1</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Jadwal</span>
+          <span id="success-datetime" class="font-medium text-[#0F172A]">-</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <a
+          href="dashboard.html"
+          class="flex-1 h-11 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 inline-flex items-center justify-center transition"
+        >
+          Ke Beranda
+        </a>
+        <a
+          href="riwayat.html"
+          class="flex-1 h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition shadow-xs"
+        >
+          Lihat Riwayat Booking
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL OVERLAY: PROFIL PENGGUNA ==================== -->
+  <div
+    id="profile-modal"
+    onclick="if (event.target === this) closeProfileModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profile-modal-title"
+  >
+    <div class="w-full max-w-[460px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        aria-label="Tutup modal profil"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="profile-modal-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+        Profil pengguna
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-500">
+        Informasi akun kampus Anda.
+      </p>
+
+      <div class="mt-6 space-y-4 text-sm">
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Nama lengkap</span>
+          <span id="modal-user-nama" class="col-span-7 font-medium text-[#0F172A]">Mahasiswa</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span id="modal-nim-label" class="col-span-5 text-slate-500">NIM</span>
+          <span id="modal-user-nim" class="col-span-7 font-medium text-[#0F172A]">-</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Program studi</span>
+          <span id="modal-user-prodi" class="col-span-7 font-medium text-[#0F172A]">Ilmu Komputer</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Email</span>
+          <span id="modal-user-email" class="col-span-7 font-medium text-[#0F172A] break-all">user@kampus.ac.id</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        class="mt-7 w-full h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-sm font-semibold transition shadow-xs"
+      >
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/realtime-notif.js"></script>
+  <script>
+    // 1. Validasi sesi pengguna aktif & redirect aman ke index.html jika belum login
+    function resolveCurrentUser() {
+      const storageKeys = ['labkom_user', 'labkom_session', 'user'];
+      for (const key of storageKeys) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(key) || 'null');
+          const u = raw && raw.user ? raw.user : raw;
+          if (u && (u.nama_lengkap || u.nama || u.email || u.nim_nip)) {
+            const rawRole = String(u.role || 'mahasiswa').toLowerCase();
+            if (rawRole === 'admin') {
+              if (!window.location.pathname.endsWith('admin.html')) {
+                window.location.replace('admin.html');
+              }
+              return null;
+            }
+            const resolvedName = u.nama_lengkap || u.nama || 'Mahasiswa';
+            return {
+              ...u,
+              nama: resolvedName,
+              nama_lengkap: resolvedName,
+              role: rawRole === 'member' ? 'mahasiswa' : rawRole
+            };
+          }
+        } catch (_) {}
+      }
+
+      if (!window.location.pathname.endsWith('index.html')) {
+        window.location.replace('index.html');
+      }
+      return null;
+    }
+
+    const currentUser = resolveCurrentUser() || {
+      nama: 'Mahasiswa',
+      nama_lengkap: 'Mahasiswa',
+      nim_nip: '-',
+      prodi: 'Ilmu Komputer',
+      email: 'user@kampus.ac.id',
+      role: 'mahasiswa'
+    };
+
+    const ROOM_META = {
+      '1': { id: 1, name: 'Lab Komputer 1', kapasitas: 31 },
+      '2': { id: 2, name: 'Lab Komputer 2', kapasitas: 24 }
+    };
+
+    function populateUserUI() {
+      const displayName = currentUser.nama_lengkap || currentUser.nama || 'Mahasiswa';
+      const roleLabel = currentUser.role === 'dosen' ? 'Dosen' : 'Mahasiswa';
+
+      document.getElementById('nav-user-name').textContent = displayName;
+      document.getElementById('nav-user-role').textContent = roleLabel;
+      document.getElementById('dropdown-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-email').textContent = currentUser.email || '-';
+
+      document.getElementById('modal-user-nama').textContent = displayName;
+      document.getElementById('modal-nim-label').textContent = currentUser.role === 'dosen' ? 'NIDN / NIP' : 'NIM';
+      document.getElementById('modal-user-nim').textContent = currentUser.nim_nip || '-';
+      document.getElementById('modal-user-prodi').textContent = currentUser.prodi || 'Ilmu Komputer';
+      document.getElementById('modal-user-email').textContent = currentUser.email || '-';
+
+      document.getElementById('summary-user-name').textContent = displayName;
+      document.getElementById('summary-user-nim').textContent = currentUser.nim_nip || '-';
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('labkom_token');
+      localStorage.removeItem('labkom_user');
+      localStorage.removeItem('labkom_session');
+      localStorage.removeItem('user');
+      window.location.replace('index.html');
+    }
+
+    // 2. Inisialisasi Nilai Awal dari Query URL (?room=...&tanggal=...&jam_mulai=...)
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addTwoHours(timeStr) {
+      const [h, m] = String(timeStr || '08:00').split(':').map(Number);
+      const endH = Math.min(20, (h || 8) + 2);
+      return `${String(endH).padStart(2, '0')}:${String(m || 0).padStart(2, '0')}`;
+    }
+
+    function formatLongDate(isoDate) {
+      if (!isoDate) return '-';
+      const parts = String(isoDate).slice(0, 10).split('-').map(Number);
+      if (parts.length !== 3) return isoDate;
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return new Intl.DateTimeFormat('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(dt);
+    }
+
+    function initFormDefaults() {
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get('room');
+      const dateParam = params.get('tanggal');
+      const startParam = params.get('jam_mulai');
+
+      const roomSelect = document.getElementById('booking-room');
+      if (roomParam && ROOM_META[roomParam]) {
+        roomSelect.value = roomParam;
+      }
+
+      const dateInput = document.getElementById('booking-date');
+      const todayIso = getTodayIso();
+      dateInput.min = todayIso;
+      dateInput.value = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : todayIso;
+
+      const startInput = document.getElementById('booking-start');
+      const endInput = document.getElementById('booking-end');
+      if (startParam && /^\d{2}:\d{2}$/.test(startParam)) {
+        startInput.value = startParam;
+        endInput.value = addTwoHours(startParam);
+      }
+
+      updateLiveSummary();
+    }
+
+    function updateLiveSummary() {
+      const roomId = document.getElementById('booking-room').value;
+      const meta = ROOM_META[roomId] || ROOM_META['1'];
+      const dateVal = document.getElementById('booking-date').value;
+      const startVal = document.getElementById('booking-start').value || '08:00';
+      const endVal = document.getElementById('booking-end').value || '10:00';
+      const participantsVal = Number(document.getElementById('booking-participants').value || 0);
+
+      const participantsInput = document.getElementById('booking-participants');
+      participantsInput.max = String(meta.kapasitas);
+      document.getElementById('booking-capacity-hint').textContent =
+        `Maksimal ${meta.kapasitas} peserta untuk ${meta.name}.`;
+
+      document.getElementById('summary-room').textContent = meta.name;
+      document.getElementById('summary-date').textContent = formatLongDate(dateVal);
+      document.getElementById('summary-time').textContent =
+        `${startVal.replace(':', '.')}–${endVal.replace(':', '.')} WIB`;
+      document.getElementById('summary-participants').textContent =
+        participantsVal > 0 ? `${participantsVal} peserta` : '-';
+    }
+
+    function handleFileChange(input) {
+      const label = document.getElementById('letter-file-label');
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          showBookingAlert('Ukuran file surat pengantar maksimal 5 MB.', 'error');
+          input.value = '';
+          label.textContent = 'Pilih berkas surat pengantar atau klik di sini';
+          return;
+        }
+        hideBookingAlert();
+        label.textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+      } else {
+        label.textContent = 'Pilih berkas surat pengantar atau klik di sini';
+      }
+    }
+
+    function showBookingAlert(message, type = 'error') {
+      const box = document.getElementById('booking-alert');
+      box.classList.remove(
+        'hidden',
+        'bg-red-50', 'text-red-800', 'border-red-200',
+        'bg-emerald-50', 'text-emerald-800', 'border-emerald-200'
+      );
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      } else {
+        box.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+      }
+      box.textContent = message;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideBookingAlert() {
+      document.getElementById('booking-alert').classList.add('hidden');
+    }
+
+    function timeToMinutes(t) {
+      const [h, m] = String(t || '00:00').split(':').map(Number);
+      return h * 60 + (m || 0);
+    }
+
+    // 3. Submit Pengajuan Peminjaman (API Backend + Sinkronisasi localStorage)
+    document.getElementById('booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideBookingAlert();
+
+      const roomId = document.getElementById('booking-room').value;
+      const meta = ROOM_META[roomId] || ROOM_META['1'];
+      const tanggal = document.getElementById('booking-date').value;
+      const jamMulai = document.getElementById('booking-start').value;
+      const jamSelesai = document.getElementById('booking-end').value;
+      const jumlahPeserta = Number(document.getElementById('booking-participants').value || 0);
+      const keperluan = document.getElementById('booking-purpose').value.trim();
+      const fileInput = document.getElementById('booking-letter');
+      const letterFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+      if (timeToMinutes(jamSelesai) <= timeToMinutes(jamMulai)) {
+        showBookingAlert('Jam selesai harus lebih akhir daripada jam mulai.');
+        return;
+      }
+
+      if (jumlahPeserta < 1 || jumlahPeserta > meta.kapasitas) {
+        showBookingAlert(`Jumlah peserta untuk ${meta.name} harus antara 1 hingga ${meta.kapasitas} orang.`);
+        return;
+      }
+
+      // Cek bentrok jadwal di localStorage
+      const existingBookings = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
+      const newStart = timeToMinutes(jamMulai);
+      const newEnd = timeToMinutes(jamSelesai);
+
+      const hasConflict = existingBookings.some((b) => {
+        if (String(b.room_id || b.lab_id) !== String(roomId)) return false;
+        if (String(b.tanggal || '').slice(0, 10) !== tanggal) return false;
+        const st = String(b.status || '').toLowerCase();
+        if (st === 'rejected' || st === 'ditolak' || st === 'cancelled' || st === 'dibatalkan') return false;
+        const bStart = timeToMinutes(b.jam_mulai);
+        const bEnd = timeToMinutes(b.jam_selesai);
+        return newStart < bEnd && newEnd > bStart;
+      });
+
+      if (hasConflict) {
+        showBookingAlert(`Jadwal pada ${meta.name} tanggal ${formatLongDate(tanggal)} pukul ${jamMulai}–${jamSelesai} sudah terisi. Silakan pilih sesi waktu lain.`);
+        return;
+      }
+
+      const btn = document.getElementById('booking-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim Pengajuan...';
+
+      const dateCompact = tanggal.replace(/-/g, '').slice(2);
+      const seqNum = String(existingBookings.length + 1).padStart(3, '0');
+      const generatedCode = `LB-${String(roomId).padStart(2, '0')}-${dateCompact}-${seqNum}`;
+      const displayName = currentUser.nama_lengkap || currentUser.nama || 'Mahasiswa';
+
+      const newBookingRecord = {
+        id: Date.now(),
+        kode_booking: generatedCode,
+        user_id: currentUser.id || null,
+        room_id: Number(roomId),
+        room_name: meta.name,
+        nama_peminjam: displayName,
+        nim_nip: currentUser.nim_nip || '-',
+        email: currentUser.email || '-',
+        tanggal,
+        jam_mulai: jamMulai,
+        jam_selesai: jamSelesai,
+        jumlah_peserta: jumlahPeserta,
+        keperluan,
+        surat_pengantar: letterFile ? letterFile.name : 'Surat_pengantar.pdf',
+        status: 'pending',
+        created_at: new Date().toISOString()
+      };
+
+      // Kirim ke Backend API jika server tersedia
+      if (typeof apiRequest === 'function') {
+        try {
+          if (letterFile) {
+            const formData = new FormData();
+            formData.append('room_id', roomId);
+            formData.append('tanggal', tanggal);
+            formData.append('jam_mulai', jamMulai);
+            formData.append('jam_selesai', jamSelesai);
+            formData.append('jumlah_peserta', String(jumlahPeserta));
+            formData.append('keperluan', keperluan);
+            formData.append('surat_pengantar', letterFile);
+
+            const apiRes = await apiRequest('/bookings', {
+              method: 'POST',
+              body: formData
+            });
+            const created = apiRes.data || apiRes.booking || apiRes;
+            if (created && created.id) newBookingRecord.id = created.id;
+            if (created && created.kode_booking) newBookingRecord.kode_booking = created.kode_booking;
+          } else {
+            const apiRes = await apiRequest('/bookings', {
+              method: 'POST',
+              body: JSON.stringify({
+                room_id: Number(roomId),
+                tanggal,
+                jam_mulai: jamMulai,
+                jam_selesai: jamSelesai,
+                jumlah_peserta: jumlahPeserta,
+                keperluan
+              })
+            });
+            const created = apiRes.data || apiRes.booking || apiRes;
+            if (created && created.id) newBookingRecord.id = created.id;
+            if (created && created.kode_booking) newBookingRecord.kode_booking = created.kode_booking;
+          }
+        } catch (err) {
+          if (err.status === 409) {
+            showBookingAlert(err.message || 'Jadwal bentrok dengan peminjaman lain.');
+            btn.disabled = false;
+            btn.textContent = 'Kirim Pengajuan Booking';
+            return;
+          }
+          // Tetap simpan ke localStorage jika server backend lokal tidak berjalan
+        }
+      }
+
+      existingBookings.unshift(newBookingRecord);
+      localStorage.setItem('labkom_saved_bookings', JSON.stringify(existingBookings));
+
+      btn.disabled = false;
+      btn.textContent = 'Kirim Pengajuan Booking';
+
+      document.getElementById('success-kode-booking').textContent = newBookingRecord.kode_booking;
+      document.getElementById('success-room-name').textContent = newBookingRecord.room_name;
+      document.getElementById('success-datetime').textContent =
+        `${formatLongDate(tanggal)} (${jamMulai.replace(':', '.')}–${jamSelesai.replace(':', '.')})`;
+      document.getElementById('booking-success-modal').classList.remove('hidden');
+    });
+
+    // 4. Kontrol Navbar & Modal Profil
+    function toggleUserNotifDropdown() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('user-notif-dropdown').classList.toggle('hidden');
+    }
+
+    function handleMarkAllUserNotifsRead() {
+      if (window.LabkomRealtime && typeof window.LabkomRealtime.markAllUserNotifsRead === 'function') {
+        window.LabkomRealtime.markAllUserNotifsRead();
+      }
+    }
+
+    function toggleUserDropdown() {
+      document.getElementById('user-notif-dropdown').classList.add('hidden');
+      const dropdown = document.getElementById('user-dropdown');
+      const isHidden = dropdown.classList.toggle('hidden');
+      document.getElementById('user-chevron').classList.toggle('rotate-180', !isHidden);
+    }
+
+    function openProfileModal() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('user-menu-wrapper').contains(e.target)) {
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('user-chevron').classList.remove('rotate-180');
+      }
+      if (!document.getElementById('user-notif-wrapper').contains(e.target)) {
+        document.getElementById('user-notif-dropdown').classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProfileModal();
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('user-notif-dropdown').classList.add('hidden');
+      }
+    });
+
+    populateUserUI();
+    initFormDefaults();
+  </script>
+</body>
+</html>

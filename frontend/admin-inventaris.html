@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventaris &amp; PC Rusak — LABkom Admin Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased flex">
+
+  <!-- ==================== SIDEBAR NAVIGASI KIRI ==================== -->
+  <aside
+    id="admin-sidebar"
+    class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200/90 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-200"
+  >
+    <div>
+      <!-- Logo Admin Pojok Kiri Atas -->
+      <div class="h-[72px] px-6 flex items-center justify-between border-b border-slate-100">
+        <a href="admin.html" class="inline-flex items-center gap-2.5">
+          <img
+            src="assets/labkom-admin.svg"
+            onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'assets/labkom.svg'; } else { this.style.display = 'none'; document.getElementById('logo-fallback').classList.remove('hidden'); }"
+            alt="Logo LABkom Admin"
+            class="h-8 sm:h-9 w-auto object-contain select-none"
+          />
+          <span id="logo-fallback" class="hidden inline-flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-[#0038B8] text-white flex items-center justify-center font-extrabold text-sm">L</span>
+            <span class="text-xl font-extrabold tracking-tight text-[#0038B8]">LAB<span class="font-semibold text-[#38BDF8]">kom</span></span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          onclick="toggleMobileSidebar()"
+          aria-label="Tutup menu"
+          class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu Admin Workspace -->
+      <div class="px-4 py-6">
+        <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          ADMIN WORKSPACE
+        </p>
+
+        <nav class="mt-3 space-y-1 text-xs sm:text-[13px]">
+          <a
+            href="admin.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <a
+            href="admin-ruangan.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Kelola Ruangan</span>
+          </a>
+
+          <a
+            href="admin-jadwal.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Jadwal</span>
+          </a>
+
+          <a
+            href="admin-inventaris.html"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#EFF6FF] text-[#2563EB] font-semibold transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Inventaris &amp; PC Rusak</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Bagian Bawah Sidebar: Butuh Bantuan & Keluar -->
+    <div class="p-4 space-y-4">
+      <div class="rounded-2xl bg-[#EFF6FF]/85 p-4">
+        <div class="w-7 h-7 rounded-lg bg-white text-[#2563EB] flex items-center justify-center shadow-2xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-[#0F172A]">Butuh bantuan?</p>
+        <p class="mt-0.5 text-[11px] text-slate-500">Hubungi tim IT kampus</p>
+      </div>
+
+      <button
+        type="button"
+        onclick="clearAuthSession()"
+        class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#DC2626] hover:bg-red-50 transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Backdrop Sidebar Mobile -->
+  <div
+    id="sidebar-backdrop"
+    onclick="toggleMobileSidebar()"
+    class="hidden fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
+  ></div>
+
+  <!-- ==================== AREA KANAN (HEADER BIRU + KONTEN) ==================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Header Biru -->
+    <header class="sticky top-0 z-20 h-[72px] bg-[#0038B8] text-white px-4 sm:px-8 flex items-center justify-between gap-4 shadow-xs">
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="toggleMobileSidebar()"
+          aria-label="Buka navigasi"
+          class="lg:hidden p-2 rounded-lg text-white/90 hover:bg-white/10"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- Breadcrumb Workspace -->
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-white/75">Workspace</span>
+          <span class="text-white/50">/</span>
+          <span class="font-semibold text-white">Inventaris &amp; PC Rusak</span>
+        </div>
+      </div>
+
+      <!-- Notifikasi & Profil Admin Kanan -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <div class="relative" id="notif-wrapper">
+          <button
+            type="button"
+            onclick="toggleNotifDropdown()"
+            aria-label="Notifikasi"
+            class="relative p-2 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+          </button>
+
+          <div
+            id="notif-dropdown"
+            class="hidden absolute right-0 mt-2 w-80 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#0F172A]">Status Perangkat</span>
+              <span id="notif-badge-count" class="text-[11px] font-semibold text-[#DC2626]">1 PC Rusak</span>
+            </div>
+            <div id="notif-list" class="divide-y divide-slate-100 max-h-60 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Profil Admin -->
+        <div class="relative" id="user-menu-wrapper">
+          <button
+            type="button"
+            onclick="toggleUserDropdown()"
+            class="flex items-center gap-2.5 text-left rounded-full py-1 pl-1 pr-2 hover:bg-white/10 transition focus:outline-none"
+          >
+            <img
+              src="assets/user.png"
+              alt="Foto Profil Admin"
+              class="w-10 h-10 rounded-full object-cover border-2 border-white/85 bg-white shrink-0"
+            />
+            <div class="hidden sm:block leading-tight">
+              <p id="nav-user-name" class="text-sm font-bold text-white">Jum'atul Fitri</p>
+              <p class="text-[11px] text-white/80">Administrator</p>
+            </div>
+            <svg
+              id="user-chevron"
+              class="w-3.5 h-3.5 text-white/90 transition-transform duration-150"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div
+            id="user-dropdown"
+            class="hidden absolute right-0 mt-2 w-60 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+          >
+            <div class="px-5 py-4 border-b border-slate-200/80">
+              <p id="dropdown-user-name" class="text-sm font-bold text-[#0F172A] truncate">Jum'atul Fitri</p>
+              <p id="dropdown-user-email" class="text-xs text-slate-400 mt-0.5 truncate">admin@kampus.ac.id</p>
+            </div>
+            <div class="p-3 space-y-1.5">
+              <button
+                type="button"
+                onclick="openProfileModal()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition"
+              >
+                Profil
+              </button>
+              <button
+                type="button"
+                onclick="clearAuthSession()"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] transition"
+              >
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA INVENTARIS & PC RUSAK ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-7 sm:py-8">
+
+      <!-- Baris Judul & Tombol Aksi -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] tracking-tight">
+            Inventaris &amp; PC Rusak
+          </h1>
+          <p class="mt-1 text-xs sm:text-sm text-slate-500">
+            Pantau aset laboratorium dan tindak lanjuti kerusakan PC.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 self-start sm:self-auto">
+          <button
+            type="button"
+            onclick="exportInventoryExcel()"
+            class="h-10 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200/90 text-xs sm:text-sm font-semibold text-[#0F172A] transition shadow-2xs"
+          >
+            Ekspor data
+          </button>
+          <button
+            type="button"
+            onclick="openAddAssetModal()"
+            class="h-10 px-4 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-xs transition"
+          >
+            <span class="text-base leading-none">+</span>
+            <span>Tambah aset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KARTU RINGKASAN STATISTIK -->
+      <section class="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+
+        <!-- Kartu 1: Total Aset -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+          <p class="text-xs font-medium text-slate-500">Total aset</p>
+          <div class="mt-2.5 flex items-center gap-3">
+            <p id="stat-total-assets" class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">55</p>
+            <span class="px-2.5 py-1 rounded-md bg-[#EFF6FF] text-[#2563EB] text-[11px] font-bold">
+              2 laboratorium
+            </span>
+          </div>
+          <p id="stat-total-assets-sub" class="mt-2.5 text-[11px] text-slate-400">
+            55 PC &middot; 0 perangkat pendukung
+          </p>
+        </div>
+
+        <!-- Kartu 2: PC Normal -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+          <p class="text-xs font-medium text-slate-500">PC normal</p>
+          <div class="mt-2.5 flex items-center gap-3">
+            <p id="stat-pc-normal" class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">54</p>
+            <span id="stat-pc-normal-pct" class="px-2.5 py-1 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">
+              98,2% dari 55 PC
+            </span>
+          </div>
+          <p class="mt-2.5 text-[11px] text-slate-400">
+            Siap digunakan untuk praktikum
+          </p>
+        </div>
+
+        <!-- Kartu 3: PC Rusak -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+          <p class="text-xs font-medium text-slate-500">PC rusak</p>
+          <div class="mt-2.5 flex items-center gap-3">
+            <p id="stat-pc-broken" class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">1</p>
+            <span id="stat-pc-broken-pill" class="px-2.5 py-1 rounded-md bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold">
+              Perlu tindakan
+            </span>
+          </div>
+          <p class="mt-2.5 text-[11px] text-slate-400">
+            Menunggu penanganan teknisi
+          </p>
+        </div>
+
+        <!-- Kartu 4: Dalam Perbaikan -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+          <p class="text-xs font-medium text-slate-500">Dalam perbaikan</p>
+          <div class="mt-2.5 flex items-center gap-3">
+            <p id="stat-pc-repair" class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">0</p>
+            <span class="px-2.5 py-1 rounded-md bg-[#FEF3C7] text-[#B45309] text-[11px] font-bold">
+              Dalam proses
+            </span>
+          </div>
+          <p class="mt-2.5 text-[11px] text-slate-400">
+            Sedang ditangani tim IT
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ==================== BARIS TENGAH: KONDISI PC PER LAB & PRIORITAS PERBAIKAN ==================== -->
+      <section class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Kiri: Kondisi PC per laboratorium -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-[#0F172A]">Kondisi PC per laboratorium</h2>
+              <p id="lab-pc-summary-sub" class="text-xs text-slate-400 mt-0.5">
+                55 PC terdaftar di 2 laboratorium
+              </p>
+            </div>
+
+            <div class="flex items-center gap-4 text-[11px] font-medium text-slate-500 pt-0.5">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-xs bg-[#16A34A]"></span>
+                <span>Normal</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-xs bg-[#F59E0B]"></span>
+                <span>Perbaikan</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-xs bg-[#EF4444]"></span>
+                <span>Rusak</span>
+              </span>
+            </div>
+          </div>
+
+          <div id="lab-condition-bars" class="mt-6 space-y-6">
+            <!-- Bar progres kondisi Lab 1 & Lab 2 dirender otomatis -->
+          </div>
+        </div>
+
+        <!-- Kanan: Prioritas perbaikan -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[#0F172A]">Prioritas perbaikan</h2>
+            <p id="priority-subtitle" class="text-xs text-slate-400 mt-0.5">
+              1 PC belum dapat digunakan
+            </p>
+
+            <div id="priority-repair-list" class="mt-4 divide-y divide-slate-100">
+              <!-- Daftar PC rusak/perbaikan dirender otomatis -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TABEL DAFTAR INVENTARIS ==================== -->
+      <section class="mt-6 bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+
+        <!-- Baris Judul Tabel & Waktu Update -->
+        <div class="px-6 pt-5 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-[#0F172A]">Daftar inventaris</h2>
+          <p id="inventory-last-updated" class="text-[11px] text-slate-400">
+            Terakhir diperbarui: 4 Des 2026, 07.26 WIB
+          </p>
+        </div>
+
+        <!-- Baris Tab & Filter Pencarian -->
+        <div class="px-6 pb-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+          <!-- Tab Semua aset / PC bermasalah -->
+          <div class="flex items-center gap-6 border-b border-transparent">
+            <button
+              type="button"
+              id="tab-all-assets"
+              onclick="setInventoryTab('all')"
+              class="pb-2 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-[#0F172A] border-b-2 border-transparent transition inline-flex items-center gap-1.5"
+            >
+              <span>Semua aset</span>
+              <span id="tab-all-count" class="text-slate-400 font-semibold">55</span>
+            </button>
+
+            <button
+              type="button"
+              id="tab-problem-pcs"
+              onclick="setInventoryTab('problem')"
+              class="pb-2 text-xs sm:text-[13px] font-bold text-[#2563EB] border-b-2 border-[#2563EB] transition inline-flex items-center gap-1.5"
+            >
+              <span>PC bermasalah</span>
+              <span id="tab-problem-count" class="px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] text-[11px] font-bold">1</span>
+            </button>
+          </div>
+
+          <!-- Kolom Cari & Dropdown Filter -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative w-full sm:w-60">
+              <input
+                type="text"
+                id="inventory-search-input"
+                oninput="handleFilterChange()"
+                placeholder="Cari kode PC, aset, atau keluhan..."
+                class="w-full h-9 pl-3.5 pr-8 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs text-[#0F172A] placeholder:text-slate-400 outline-none transition"
+              />
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute right-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+            </div>
+
+            <select
+              id="inventory-lab-filter"
+              onchange="handleFilterChange()"
+              aria-label="Filter laboratorium"
+              class="h-9 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs font-medium text-slate-700 outline-none transition"
+            >
+              <option value="all">Semua laboratorium</option>
+              <option value="Lab Komputer 1">Lab Komputer 1</option>
+              <option value="Lab Komputer 2">Lab Komputer 2</option>
+            </select>
+
+            <select
+              id="inventory-status-filter"
+              onchange="handleFilterChange()"
+              aria-label="Filter status aset"
+              class="h-9 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs font-medium text-slate-700 outline-none transition"
+            >
+              <option value="all">Semua status</option>
+              <option value="normal">Normal</option>
+              <option value="perbaikan">Dalam perbaikan</option>
+              <option value="rusak">Rusak</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabel Data Inventaris -->
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[820px] text-left border-collapse">
+            <thead>
+              <tr class="bg-[#F8FAFC] border-b border-slate-200/80 text-xs font-bold text-slate-500">
+                <th class="py-3.5 px-6">Kode Aset</th>
+                <th class="py-3.5 px-4">Ruangan</th>
+                <th class="py-3.5 px-4">Jenis / Keluhan</th>
+                <th class="py-3.5 px-4">Diperbarui</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4">Teknisi</th>
+                <th class="py-3.5 px-6 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody" class="divide-y divide-slate-100 text-xs sm:text-[13px]">
+              <!-- Baris aset dirender otomatis oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="px-6 py-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-400">
+          <p id="pagination-info-text">Menampilkan 1–1 dari 1 PC bermasalah</p>
+
+          <div class="flex items-center gap-3">
+            <select
+              id="page-size-select"
+              onchange="handlePageSizeChange()"
+              aria-label="Jumlah baris per halaman"
+              class="h-8 px-2.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-600 outline-none"
+            >
+              <option value="5">5 / halaman</option>
+              <option value="10" selected>10 / halaman</option>
+              <option value="25">25 / halaman</option>
+            </select>
+
+            <div id="pagination-buttons" class="inline-flex items-center gap-1">
+              <!-- Tombol halaman dirender oleh JavaScript -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL 1: DETAIL & UBAH STATUS PC / ASET ==================== -->
+  <div
+    id="asset-detail-modal"
+    onclick="if (event.target === this) closeAssetDetailModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-[1px] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="asset-detail-title"
+  >
+    <div class="w-full max-w-[480px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeAssetDetailModal()"
+        aria-label="Tutup modal detail aset"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2.5">
+        <span id="detail-asset-badge"></span>
+        <span id="detail-asset-lab-pill" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold">Lab Komputer 1</span>
+      </div>
+
+      <h2 id="asset-detail-title" class="mt-2 text-xl font-bold text-[#0F172A] tracking-tight">
+        PC-01-07
+      </h2>
+      <p id="detail-asset-category" class="mt-0.5 text-xs text-slate-500">
+        PC Desktop &middot; Intel Core i5 / RAM 8GB / SSD 256GB
+      </p>
+
+      <form onsubmit="saveAssetStatusUpdate(event)" class="mt-5 space-y-4">
+        <input type="hidden" id="edit-asset-code" />
+
+        <div>
+          <label for="edit-asset-status" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+            Ubah Status Kondisi Perangkat
+          </label>
+          <select
+            id="edit-asset-status"
+            onchange="toggleIssueFieldVisibility()"
+            class="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm font-semibold text-[#0F172A] outline-none transition"
+          >
+            <option value="normal">Normal (Aktif / Telah Diperbaiki)</option>
+            <option value="perbaikan">Dalam perbaikan</option>
+            <option value="rusak">Rusak</option>
+          </select>
+          <p class="mt-1 text-[11px] text-slate-400">
+            Pilih <strong class="text-slate-600">Normal</strong> jika PC sudah selesai diperbaiki dan siap digunakan kembali.
+          </p>
+        </div>
+
+        <div id="edit-issue-group">
+          <label for="edit-asset-issue" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+            Keluhan / Keterangan Kerusakan
+          </label>
+          <input
+            type="text"
+            id="edit-asset-issue"
+            placeholder="Contoh: Tidak menyala, PSU diganti"
+            class="w-full h-10 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm text-[#0F172A] outline-none transition"
+          />
+        </div>
+
+        <div>
+          <label for="edit-asset-technician" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+            Teknisi Penanggung Jawab
+          </label>
+          <input
+            type="text"
+            id="edit-asset-technician"
+            placeholder="Contoh: Andi Saputra (Tim IT)"
+            class="w-full h-10 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm text-[#0F172A] outline-none transition"
+          />
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button
+            type="button"
+            onclick="closeAssetDetailModal()"
+            class="flex-1 h-11 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-[#0F172A] transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="flex-1 h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-xs sm:text-sm font-semibold transition shadow-xs"
+          >
+            Simpan Status
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: TAMBAH ASET LABORATORIUM ==================== -->
+  <div
+    id="add-asset-modal"
+    onclick="if (event.target === this) closeAddAssetModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-[1px] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="add-asset-modal-title"
+  >
+    <div class="w-full max-w-[500px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeAddAssetModal()"
+        aria-label="Tutup form tambah aset"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="add-asset-modal-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+        Tambah aset laboratorium
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-500">
+        Daftarkan unit komputer maupun perangkat pendukung ke dalam inventaris lab.
+      </p>
+
+      <form onsubmit="handleAddNewAsset(event)" class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="new-asset-lab" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+              Ruang Laboratorium
+            </label>
+            <select
+              id="new-asset-lab"
+              onchange="autoSuggestNewAssetCode()"
+              class="w-full h-10 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm font-medium text-[#0F172A] outline-none transition"
+            >
+              <option value="Lab Komputer 1">Lab Komputer 1</option>
+              <option value="Lab Komputer 2">Lab Komputer 2</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="new-asset-category" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+              Kategori Aset
+            </label>
+            <select
+              id="new-asset-category"
+              onchange="autoSuggestNewAssetCode()"
+              class="w-full h-10 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm font-medium text-[#0F172A] outline-none transition"
+            >
+              <option value="PC Desktop">PC Desktop</option>
+              <option value="PC All-in-One">PC All-in-One</option>
+              <option value="Proyektor & Layar">Proyektor &amp; Layar</option>
+              <option value="AC / Pendingin Ruangan">AC / Pendingin Ruangan</option>
+              <option value="Perangkat Jaringan (Switch/Router)">Perangkat Jaringan (Switch/Router)</option>
+              <option value="Meja & Kursi Lab">Meja &amp; Kursi Lab</option>
+              <option value="Perangkat Pendukung Lainnya">Perangkat Pendukung Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="new-asset-code" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+              Kode Aset
+            </label>
+            <input
+              type="text"
+              id="new-asset-code"
+              required
+              placeholder="PC-01-32"
+              class="w-full h-10 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm font-semibold text-[#0F172A] outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label for="new-asset-status" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+              Kondisi / Status Awal
+            </label>
+            <select
+              id="new-asset-status"
+              class="w-full h-10 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm font-medium text-[#0F172A] outline-none transition"
+            >
+              <option value="normal">Normal (Aktif)</option>
+              <option value="perbaikan">Dalam perbaikan</option>
+              <option value="rusak">Rusak</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="new-asset-name" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+            Nama Perangkat &amp; Spesifikasi
+          </label>
+          <input
+            type="text"
+            id="new-asset-name"
+            required
+            placeholder="Contoh: PC Intel Core i5 Gen 13 / RAM 16GB atau Proyektor Epson EB-X500"
+            class="w-full h-10 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm text-[#0F172A] outline-none transition"
+          />
+        </div>
+
+        <div>
+          <label for="new-asset-note" class="block text-xs font-bold text-[#0F172A] mb-1.5">
+            Catatan / Keluhan Kerusakan (Opsional)
+          </label>
+          <input
+            type="text"
+            id="new-asset-note"
+            placeholder="Kosongkan jika perangkat dalam kondisi normal"
+            class="w-full h-10 px-3.5 rounded-xl bg-white border border-slate-200 focus:border-[#2563EB] text-xs sm:text-sm text-[#0F172A] outline-none transition"
+          />
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button
+            type="button"
+            onclick="closeAddAssetModal()"
+            class="flex-1 h-11 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-[#0F172A] transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="flex-1 h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-xs sm:text-sm font-semibold transition shadow-xs"
+          >
+            Simpan Aset
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PROFIL ADMIN ==================== -->
+  <div
+    id="profile-modal"
+    onclick="if (event.target === this) closeProfileModal()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profile-modal-title"
+  >
+    <div class="w-full max-w-[460px] bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        aria-label="Tutup modal profil"
+        class="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h2 id="profile-modal-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+        Profil administrator
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-500">
+        Informasi akun pengelola laboratorium.
+      </p>
+
+      <div class="mt-6 space-y-4 text-sm">
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Nama lengkap</span>
+          <span id="modal-user-nama" class="col-span-7 font-medium text-[#0F172A]">Jum'atul Fitri</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">NIP / ID Admin</span>
+          <span id="modal-user-nim" class="col-span-7 font-medium text-[#0F172A]">720819310801</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Unit kerja</span>
+          <span id="modal-user-prodi" class="col-span-7 font-medium text-[#0F172A]">UPT Laboratorium Komputer</span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-5 text-slate-500">Email</span>
+          <span id="modal-user-email" class="col-span-7 font-medium text-[#0F172A] break-all">admin@kampus.ac.id</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeProfileModal()"
+        class="mt-7 w-full h-11 rounded-xl bg-[#2563EB] hover:bg-[#0038B8] text-white text-sm font-semibold transition shadow-xs"
+      >
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/realtime-notif.js"></script>
+  <script>
+    const session = requireRole('admin');
+    const currentUser = (session && session.user) ? session.user : {
+      nama: "Jum'atul Fitri",
+      nim_nip: '720819310801',
+      prodi: 'UPT Laboratorium Komputer',
+      email: 'admin@kampus.ac.id',
+      role: 'admin'
+    };
+
+    const INVENTORY_STORAGE_KEY = 'labkom_inventory_assets_v2';
+
+    // Data bawaan sesuai spesifikasi:
+    // Lab Komputer 1: 31 PC (30 Aktif/Normal, 1 Rusak)
+    // Lab Komputer 2: 24 PC All-in-One (24 Aktif/Normal, 0 Rusak)
+    function createInitialInventorySeed() {
+      const assets = [];
+
+      for (let i = 1; i <= 31; i++) {
+        const num = String(i).padStart(2, '0');
+        const isBroken = i === 7; // PC-01-07 Rusak
+        assets.push({
+          kode: `PC-01-${num}`,
+          lab: 'Lab Komputer 1',
+          isPc: true,
+          kategori: 'PC Desktop',
+          nama_spesifikasi: 'PC Desktop Core i5 / RAM 8GB / SSD 256GB',
+          keluhan: isBroken ? 'Tidak menyala' : '',
+          status: isBroken ? 'rusak' : 'normal',
+          teknisi: 'Belum ditugaskan',
+          updated_at: '4 Des 2026'
+        });
+      }
+
+      for (let j = 1; j <= 24; j++) {
+        const num = String(j).padStart(2, '0');
+        assets.push({
+          kode: `PC-02-${num}`,
+          lab: 'Lab Komputer 2',
+          isPc: true,
+          kategori: 'PC All-in-One',
+          nama_spesifikasi: 'PC All-in-One Core i5 / RAM 16GB / SSD 512GB',
+          keluhan: '',
+          status: 'normal',
+          teknisi: '-',
+          updated_at: '4 Des 2026'
+        });
+      }
+
+      return assets;
+    }
+
+    let inventoryAssets = [];
+    let activeTab = 'problem'; // 'problem' (PC bermasalah) | 'all' (Semua aset)
+    let currentPage = 1;
+    let pageSize = 10;
+
+    function initAdminHeader() {
+      const displayName = currentUser.nama || "Jum'atul Fitri";
+      document.getElementById('nav-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
+
+      document.getElementById('modal-user-nama').textContent = displayName;
+      document.getElementById('modal-user-nim').textContent = currentUser.nim_nip || '720819310801';
+      document.getElementById('modal-user-prodi').textContent = currentUser.prodi || 'UPT Laboratorium Komputer';
+      document.getElementById('modal-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
+    }
+
+    function loadInventoryData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(INVENTORY_STORAGE_KEY) || 'null');
+        if (Array.isArray(saved) && saved.length > 0) {
+          inventoryAssets = saved;
+        } else {
+          inventoryAssets = createInitialInventorySeed();
+          saveInventoryData();
+        }
+      } catch (_) {
+        inventoryAssets = createInitialInventorySeed();
+      }
+      renderAllInventoryUI();
+    }
+
+    function saveInventoryData() {
+      try {
+        localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(inventoryAssets));
+      } catch (_) {}
+
+      // Sinkronkan jumlah PC aktif ke data ruangan (labkom_rooms)
+      try {
+        const rooms = JSON.parse(localStorage.getItem('labkom_rooms') || 'null');
+        if (Array.isArray(rooms) && rooms.length > 0) {
+          const lab1Active = inventoryAssets.filter((a) => a.lab === 'Lab Komputer 1' && a.isPc && a.status === 'normal').length;
+          const lab2Active = inventoryAssets.filter((a) => a.lab === 'Lab Komputer 2' && a.isPc && a.status === 'normal').length;
+          const updatedRooms = rooms.map((r) => {
+            if (Number(r.id) === 1) return { ...r, jumlah_pc: lab1Active };
+            if (Number(r.id) === 2) return { ...r, jumlah_pc: lab2Active };
+            return r;
+          });
+          localStorage.setItem('labkom_rooms', JSON.stringify(updatedRooms));
+        }
+      } catch (_) {}
+
+      const now = new Date();
+      const datePart = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(now);
+      const timePart = `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')}`;
+      document.getElementById('inventory-last-updated').textContent = `Terakhir diperbarui: ${datePart}, ${timePart} WIB`;
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== RENDER STATISTIK, BAR LAB & PRIORITAS ====================
+    function renderAllInventoryUI() {
+      const totalAssets = inventoryAssets.length;
+      const pcItems = inventoryAssets.filter((a) => a.isPc);
+      const nonPcCount = totalAssets - pcItems.length;
+
+      const totalPcs = pcItems.length;
+      const normalPcs = pcItems.filter((a) => a.status === 'normal').length;
+      const brokenPcs = pcItems.filter((a) => a.status === 'rusak').length;
+      const repairPcs = pcItems.filter((a) => a.status === 'perbaikan').length;
+
+      const normalPct = totalPcs > 0
+        ? ((normalPcs / totalPcs) * 100).toFixed(1).replace('.', ',')
+        : '0,0';
+
+      // 1. Update 4 Kartu Atas
+      document.getElementById('stat-total-assets').textContent = totalAssets;
+      document.getElementById('stat-total-assets-sub').textContent = `${totalPcs} PC · ${nonPcCount} perangkat pendukung`;
+
+      document.getElementById('stat-pc-normal').textContent = normalPcs;
+      document.getElementById('stat-pc-normal-pct').textContent = `${normalPct}% dari ${totalPcs} PC`;
+
+      document.getElementById('stat-pc-broken').textContent = brokenPcs;
+      const brokenPill = document.getElementById('stat-pc-broken-pill');
+      if (brokenPcs > 0) {
+        brokenPill.textContent = 'Perlu tindakan';
+        brokenPill.className = 'px-2.5 py-1 rounded-md bg-[#FEE2E2] text-[#DC2626] text-[11px] font-bold';
+      } else {
+        brokenPill.textContent = 'Semua normal';
+        brokenPill.className = 'px-2.5 py-1 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold';
+      }
+
+      document.getElementById('stat-pc-repair').textContent = repairPcs;
+
+      // 2. Update Lonceng Header
+      const problemPcsList = pcItems.filter((a) => a.status === 'rusak' || a.status === 'perbaikan');
+      document.getElementById('notif-badge-count').textContent = `${brokenPcs} PC Rusak`;
+      document.getElementById('notif-dot').classList.toggle('hidden', problemPcsList.length === 0);
+
+      const notifListEl = document.getElementById('notif-list');
+      if (problemPcsList.length === 0) {
+        notifListEl.innerHTML = '<div class="px-4 py-4 text-center text-slate-400">Semua PC dalam kondisi normal.</div>';
+      } else {
+        notifListEl.innerHTML = problemPcsList.map((item) => `
+          <button
+            type="button"
+            onclick="openAssetDetailModal('${escapeHtml(item.kode)}')"
+            class="w-full text-left px-4 py-3 hover:bg-slate-50 transition"
+          >
+            <p class="font-bold text-[#0F172A]">${escapeHtml(item.kode)} &middot; ${escapeHtml(item.lab)}</p>
+            <p class="text-slate-500 mt-0.5">${escapeHtml(item.keluhan || 'Perlu pengecekan')}</p>
+          </button>
+        `).join('');
+      }
+
+      // 3. Render Bar Kondisi PC per Laboratorium
+      document.getElementById('lab-pc-summary-sub').textContent = `${totalPcs} PC terdaftar di 2 laboratorium`;
+
+      const labConfigs = [
+        { key: 'Lab Komputer 1', label: 'Lab Komputer 1 (31 PC Desktop)' },
+        { key: 'Lab Komputer 2', label: 'Lab Komputer 2 (24 PC All-in-One)' }
+      ];
+
+      document.getElementById('lab-condition-bars').innerHTML = labConfigs.map((cfg) => {
+        const list = pcItems.filter((a) => a.lab === cfg.key);
+        const total = list.length || 1;
+        const nCount = list.filter((a) => a.status === 'normal').length;
+        const pCount = list.filter((a) => a.status === 'perbaikan').length;
+        const rCount = list.filter((a) => a.status === 'rusak').length;
+
+        const nPct = (nCount / total) * 100;
+        const pPct = (pCount / total) * 100;
+        const rPct = (rCount / total) * 100;
+
+        return `
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[#0F172A]">${cfg.label}</span>
+              <span class="text-slate-500 font-medium">
+                ${nCount} normal &middot; ${pCount} perbaikan &middot; ${rCount} rusak
+              </span>
+            </div>
+            <div class="mt-2.5 h-2.5 w-full rounded-full bg-slate-100 overflow-hidden flex gap-0.5">
+              ${nCount > 0 ? `<div style="width: ${nPct}%" class="h-full bg-[#16A34A] rounded-l-full transition-all duration-300"></div>` : ''}
+              ${pCount > 0 ? `<div style="width: ${pPct}%" class="h-full bg-[#F59E0B] transition-all duration-300"></div>` : ''}
+              ${rCount > 0 ? `<div style="width: ${rPct}%" class="h-full bg-[#EF4444] rounded-r-full transition-all duration-300"></div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 4. Render Kartu Prioritas Perbaikan
+      document.getElementById('priority-subtitle').textContent = problemPcsList.length > 0
+        ? `${problemPcsList.length} PC belum dapat digunakan`
+        : 'Semua PC siap digunakan';
+
+      const priorityContainer = document.getElementById('priority-repair-list');
+      if (problemPcsList.length === 0) {
+        priorityContainer.innerHTML = `
+          <div class="py-8 text-center">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#DCFCE7] text-[#15803D] mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <p class="text-xs font-semibold text-[#0F172A]">Tidak ada antrean kerusakan</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Seluruh komputer beroperasi normal.</p>
+          </div>
+        `;
+      } else {
+        priorityContainer.innerHTML = problemPcsList.slice(0, 4).map((item) => {
+          const shortLab = item.lab === 'Lab Komputer 1' ? 'Lab 1' : 'Lab 2';
+          const pillClass = item.status === 'rusak'
+            ? 'bg-[#FEE2E2] text-[#DC2626]'
+            : 'bg-[#FEF3C7] text-[#B45309]';
+
+          return `
+            <div
+              onclick="openAssetDetailModal('${escapeHtml(item.kode)}')"
+              class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/80 px-2 -mx-2 rounded-xl transition"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-xs font-bold text-[#0F172A] shrink-0">${escapeHtml(item.kode)}</span>
+                <span class="text-xs text-slate-500 truncate">${escapeHtml(item.keluhan || 'Perlu pengecekan')}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-md ${pillClass} text-[11px] font-bold shrink-0">
+                ${shortLab}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 5. Update Hitungan Tab & Render Tabel
+      const allProblemsCount = inventoryAssets.filter((a) => a.status === 'rusak' || a.status === 'perbaikan').length;
+      document.getElementById('tab-all-count').textContent = totalAssets;
+      document.getElementById('tab-problem-count').textContent = allProblemsCount;
+
+      renderInventoryTable();
+    }
+
+    function setInventoryTab(tabKey) {
+      activeTab = tabKey;
+      currentPage = 1;
+
+      const tabAll = document.getElementById('tab-all-assets');
+      const tabProb = document.getElementById('tab-problem-pcs');
+
+      if (tabKey === 'all') {
+        tabAll.className = 'pb-2 text-xs sm:text-[13px] font-bold text-[#2563EB] border-b-2 border-[#2563EB] transition inline-flex items-center gap-1.5';
+        tabProb.className = 'pb-2 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-[#0F172A] border-b-2 border-transparent transition inline-flex items-center gap-1.5';
+      } else {
+        tabProb.className = 'pb-2 text-xs sm:text-[13px] font-bold text-[#2563EB] border-b-2 border-[#2563EB] transition inline-flex items-center gap-1.5';
+        tabAll.className = 'pb-2 text-xs sm:text-[13px] font-medium text-slate-500 hover:text-[#0F172A] border-b-2 border-transparent transition inline-flex items-center gap-1.5';
+      }
+
+      renderInventoryTable();
+    }
+
+    function handleFilterChange() {
+      currentPage = 1;
+      renderInventoryTable();
+    }
+
+    function handlePageSizeChange() {
+      pageSize = Number(document.getElementById('page-size-select').value) || 10;
+      currentPage = 1;
+      renderInventoryTable();
+    }
+
+    function getStatusBadgeHtml(status) {
+      if (status === 'rusak') {
+        return '<span class="inline-flex items-center px-3 py-1 rounded-md bg-[#FEE2E2] text-[#DC2626] text-xs font-semibold">Rusak</span>';
+      }
+      if (status === 'perbaikan') {
+        return '<span class="inline-flex items-center px-3 py-1 rounded-md bg-[#FEF3C7] text-[#B45309] text-xs font-semibold">Dalam perbaikan</span>';
+      }
+      return '<span class="inline-flex items-center px-3 py-1 rounded-md bg-[#DCFCE7] text-[#15803D] text-xs font-semibold">Normal</span>';
+    }
+
+    function renderInventoryTable() {
+      const keyword = document.getElementById('inventory-search-input').value.trim().toLowerCase();
+      const labFilter = document.getElementById('inventory-lab-filter').value;
+      const statusFilter = document.getElementById('inventory-status-filter').value;
+
+      const filtered = inventoryAssets.filter((item) => {
+        if (activeTab === 'problem' && item.status === 'normal') return false;
+        if (labFilter !== 'all' && item.lab !== labFilter) return false;
+        if (statusFilter !== 'all' && item.status !== statusFilter) return false;
+        if (keyword) {
+          const hay = `${item.kode} ${item.lab} ${item.kategori} ${item.nama_spesifikasi} ${item.keluhan} ${item.teknisi}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      const totalFiltered = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+
+      const tbody = document.getElementById('inventory-tbody');
+      tbody.innerHTML = '';
+
+      if (pageRows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-12 px-6 text-center text-xs sm:text-sm text-slate-400">
+              Tidak ada data aset yang sesuai dengan filter saat ini.
+            </td>
+          </tr>
+        `;
+      } else {
+        pageRows.forEach((item) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50/75 transition';
+
+          const descText = (item.status === 'rusak' || item.status === 'perbaikan') && item.keluhan
+            ? `<span class="font-medium text-[#0F172A]">${escapeHtml(item.keluhan)}</span>`
+            : `<span class="text-slate-600">${escapeHtml(item.nama_spesifikasi || item.kategori)}</span>`;
+
+          const techText = item.teknisi && item.teknisi !== '-' && item.teknisi !== 'Belum ditugaskan'
+            ? `<span class="font-medium text-[#0F172A]">${escapeHtml(item.teknisi)}</span>`
+            : `<span class="text-slate-400">${escapeHtml(item.teknisi || 'Belum ditugaskan')}</span>`;
+
+          tr.innerHTML = `
+            <td class="py-4 px-6">
+              <p class="font-bold text-[#0F172A]">${escapeHtml(item.kode)}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(item.kategori)}</p>
+            </td>
+            <td class="py-4 px-4 text-slate-600 whitespace-nowrap">${escapeHtml(item.lab)}</td>
+            <td class="py-4 px-4">${descText}</td>
+            <td class="py-4 px-4 text-slate-500 whitespace-nowrap">${escapeHtml(item.updated_at || '4 Des 2026')}</td>
+            <td class="py-4 px-4 whitespace-nowrap">${getStatusBadgeHtml(item.status)}</td>
+            <td class="py-4 px-4 whitespace-nowrap">${techText}</td>
+            <td class="py-4 px-6 text-right whitespace-nowrap">
+              <button
+                type="button"
+                onclick="openAssetDetailModal('${escapeHtml(item.kode)}')"
+                class="text-xs font-bold text-[#2563EB] hover:text-[#0038B8] hover:underline transition"
+              >
+                Detail
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Info Pagination
+      const labelType = activeTab === 'problem' ? 'PC bermasalah' : 'aset';
+      if (totalFiltered === 0) {
+        document.getElementById('pagination-info-text').textContent = `Menampilkan 0 dari 0 ${labelType}`;
+      } else {
+        document.getElementById('pagination-info-text').textContent =
+          `Menampilkan ${startIdx + 1}–${startIdx + pageRows.length} dari ${totalFiltered} ${labelType}`;
+      }
+
+      // Render Tombol Pagination
+      const pagContainer = document.getElementById('pagination-buttons');
+      let buttonsHtml = `
+        <button
+          type="button"
+          onclick="goToPage(${currentPage - 1})"
+          ${currentPage <= 1 ? 'disabled' : ''}
+          class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 transition"
+        >&lsaquo;</button>
+      `;
+
+      const maxPagesToShow = Math.min(totalPages, 5);
+      let startPage = Math.max(1, currentPage - 2);
+      let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+      if (endPage - startPage + 1 < maxPagesToShow) {
+        startPage = Math.max(1, endPage - maxPagesToShow + 1);
+      }
+
+      for (let p = startPage; p <= endPage; p++) {
+        const isCurrent = p === currentPage;
+        buttonsHtml += `
+          <button
+            type="button"
+            onclick="goToPage(${p})"
+            class="w-8 h-8 rounded-lg text-xs font-bold transition ${
+              isCurrent
+                ? 'bg-[#2563EB] text-white shadow-2xs'
+                : 'border border-slate-200 text-slate-600 hover:bg-slate-50'
+            }"
+          >${p}</button>
+        `;
+      }
+
+      buttonsHtml += `
+        <button
+          type="button"
+          onclick="goToPage(${currentPage + 1})"
+          ${currentPage >= totalPages ? 'disabled' : ''}
+          class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 transition"
+        >&rsaquo;</button>
+      `;
+
+      pagContainer.innerHTML = buttonsHtml;
+    }
+
+    function goToPage(pageNum) {
+      currentPage = Math.max(1, pageNum);
+      renderInventoryTable();
+    }
+
+    // ==================== 1. MODAL DETAIL & UBAH STATUS PC ====================
+    function openAssetDetailModal(assetCode) {
+      const target = inventoryAssets.find((a) => a.kode === assetCode);
+      if (!target) return;
+
+      document.getElementById('edit-asset-code').value = target.kode;
+      document.getElementById('detail-asset-badge').innerHTML = getStatusBadgeHtml(target.status);
+      document.getElementById('detail-asset-lab-pill').textContent = target.lab;
+      document.getElementById('asset-detail-title').textContent = target.kode;
+      document.getElementById('detail-asset-category').textContent = `${target.kategori} · ${target.nama_spesifikasi}`;
+
+      document.getElementById('edit-asset-status').value = target.status;
+      document.getElementById('edit-asset-issue').value = target.keluhan || '';
+      document.getElementById('edit-asset-technician').value =
+        target.teknisi && target.teknisi !== 'Belum ditugaskan' && target.teknisi !== '-' ? target.teknisi : '';
+
+      toggleIssueFieldVisibility();
+      document.getElementById('asset-detail-modal').classList.remove('hidden');
+    }
+
+    function toggleIssueFieldVisibility() {
+      const selectedStatus = document.getElementById('edit-asset-status').value;
+      const issueGroup = document.getElementById('edit-issue-group');
+      issueGroup.classList.toggle('opacity-60', selectedStatus === 'normal');
+    }
+
+    function closeAssetDetailModal() {
+      document.getElementById('asset-detail-modal').classList.add('hidden');
+    }
+
+    function saveAssetStatusUpdate(event) {
+      event.preventDefault();
+      const code = document.getElementById('edit-asset-code').value;
+      const newStatus = document.getElementById('edit-asset-status').value;
+      const issueInput = document.getElementById('edit-asset-issue').value.trim();
+      const techInput = document.getElementById('edit-asset-technician').value.trim();
+
+      const target = inventoryAssets.find((a) => a.kode === code);
+      if (!target) return;
+
+      const todayLabel = new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).format(new Date());
+
+      target.status = newStatus;
+      target.updated_at = todayLabel;
+
+      if (newStatus === 'normal') {
+        target.keluhan = '';
+        target.teknisi = techInput ? `${techInput} (Selesai)` : '-';
+      } else {
+        target.keluhan = issueInput || 'Perlu pengecekan teknis';
+        target.teknisi = techInput || 'Belum ditugaskan';
+      }
+
+      saveInventoryData();
+      closeAssetDetailModal();
+      renderAllInventoryUI();
+
+      if (window.LabkomRealtime && typeof window.LabkomRealtime.showToast === 'function') {
+        window.LabkomRealtime.showToast({
+          phase: newStatus === 'normal' ? 'done' : 'rejected',
+          title: `Status ${target.kode} Diperbarui`,
+          message: newStatus === 'normal'
+            ? `${target.kode} (${target.lab}) kini berstatus Normal dan siap digunakan.`
+            : `${target.kode} ditandai ${newStatus === 'rusak' ? 'Rusak' : 'Dalam perbaikan'}.`
+        });
+      }
+    }
+
+    // ==================== 2. MODAL + TAMBAH ASET ====================
+    function openAddAssetModal() {
+      document.getElementById('new-asset-lab').value = 'Lab Komputer 1';
+      document.getElementById('new-asset-category').value = 'PC Desktop';
+      document.getElementById('new-asset-status').value = 'normal';
+      document.getElementById('new-asset-name').value = '';
+      document.getElementById('new-asset-note').value = '';
+      autoSuggestNewAssetCode();
+      document.getElementById('add-asset-modal').classList.remove('hidden');
+    }
+
+    function closeAddAssetModal() {
+      document.getElementById('add-asset-modal').classList.add('hidden');
+    }
+
+    function autoSuggestNewAssetCode() {
+      const lab = document.getElementById('new-asset-lab').value;
+      const cat = document.getElementById('new-asset-category').value;
+      const labNum = lab === 'Lab Komputer 1' ? '01' : '02';
+      const isPcCat = cat === 'PC Desktop' || cat === 'PC All-in-One';
+
+      if (isPcCat) {
+        const pcCountInLab = inventoryAssets.filter((a) => a.lab === lab && a.isPc).length;
+        document.getElementById('new-asset-code').value = `PC-${labNum}-${String(pcCountInLab + 1).padStart(2, '0')}`;
+      } else {
+        const nonPcCountInLab = inventoryAssets.filter((a) => a.lab === lab && !a.isPc).length;
+        document.getElementById('new-asset-code').value = `AST-${labNum}-${String(nonPcCountInLab + 1).padStart(2, '0')}`;
+      }
+    }
+
+    function handleAddNewAsset(event) {
+      event.preventDefault();
+      const lab = document.getElementById('new-asset-lab').value;
+      const kategori = document.getElementById('new-asset-category').value;
+      const kode = document.getElementById('new-asset-code').value.trim().toUpperCase();
+      const status = document.getElementById('new-asset-status').value;
+      const nama_spesifikasi = document.getElementById('new-asset-name').value.trim();
+      const keluhan = document.getElementById('new-asset-note').value.trim();
+
+      if (inventoryAssets.some((a) => a.kode.toLowerCase() === kode.toLowerCase())) {
+        alert(`Kode aset "${kode}" sudah terdaftar. Gunakan kode lain.`);
+        return;
+      }
+
+      const isPc = kategori === 'PC Desktop' || kategori === 'PC All-in-One';
+      const todayLabel = new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).format(new Date());
+
+      inventoryAssets.unshift({
+        kode,
+        lab,
+        isPc,
+        kategori,
+        nama_spesifikasi,
+        keluhan: status === 'normal' ? '' : (keluhan || 'Perlu pengecekan teknis'),
+        status,
+        teknisi: status === 'normal' ? '-' : 'Belum ditugaskan',
+        updated_at: todayLabel
+      });
+
+      saveInventoryData();
+      closeAddAssetModal();
+
+      // Pindah ke tab "Semua aset" agar aset baru langsung terlihat
+      setInventoryTab('all');
+      renderAllInventoryUI();
+
+      if (window.LabkomRealtime && typeof window.LabkomRealtime.showToast === 'function') {
+        window.LabkomRealtime.showToast({
+          phase: 'done',
+          title: 'Aset Baru Ditambahkan',
+          message: `${kode} (${kategori}) berhasil ditambahkan ke ${lab}.`
+        });
+      }
+    }
+
+    // ==================== 3. EKSPOR DATA INVENTARIS EXCEL ====================
+    function exportInventoryExcel() {
+      const statusMap = {
+        normal: 'Normal',
+        perbaikan: 'Dalam perbaikan',
+        rusak: 'Rusak'
+      };
+
+      const rowsHtml = inventoryAssets.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(item.kode)}</td>
+          <td>${escapeHtml(item.lab)}</td>
+          <td>${escapeHtml(item.kategori)}</td>
+          <td>${escapeHtml(item.nama_spesifikasi)}</td>
+          <td>${escapeHtml(statusMap[item.status] || item.status)}</td>
+          <td>${escapeHtml(item.keluhan || '-')}</td>
+          <td>${escapeHtml(item.teknisi || '-')}</td>
+          <td>${escapeHtml(item.updated_at || '-')}</td>
+        </tr>
+      `).join('');
+
+      const excelDoc = [
+        '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">',
+        '<head><meta charset="UTF-8" /><style>',
+        'table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 11pt; }',
+        'th { background-color: #0038B8; color: #FFFFFF; font-weight: bold; border: 1px solid #CBD5E1; padding: 8px; }',
+        'td { border: 1px solid #CBD5E1; padding: 6px 8px; }',
+        '</style><' + '/head><' + 'body><table><thead><tr>',
+        '<th>No</th><th>Kode Aset</th><th>Laboratorium</th><th>Kategori</th><th>Spesifikasi</th><th>Status</th><th>Keluhan</th><th>Teknisi</th><th>Diperbarui</th>',
+        '</tr></thead><tbody>',
+        rowsHtml,
+        '</tbody></table><' + '/body><' + '/html>'
+      ].join('');
+
+      const blob = new Blob(['\ufeff', excelDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Inventaris_Laboratorium_LABkom.xls';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ==================== KONTROL DROPDOWN & SIDEBAR ====================
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isClosed = sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden', isClosed);
+    }
+
+    function toggleUserDropdown() {
+      document.getElementById('notif-dropdown').classList.add('hidden');
+      const dropdown = document.getElementById('user-dropdown');
+      const isHidden = dropdown.classList.toggle('hidden');
+      document.getElementById('user-chevron').classList.toggle('rotate-180', !isHidden);
+    }
+
+    function toggleNotifDropdown() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('notif-dropdown').classList.toggle('hidden');
+    }
+
+    function openProfileModal() {
+      document.getElementById('user-dropdown').classList.add('hidden');
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('user-menu-wrapper').contains(e.target)) {
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('user-chevron').classList.remove('rotate-180');
+      }
+      if (!document.getElementById('notif-wrapper').contains(e.target)) {
+        document.getElementById('notif-dropdown').classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAssetDetailModal();
+        closeAddAssetModal();
+        closeProfileModal();
+        document.getElementById('user-dropdown').classList.add('hidden');
+        document.getElementById('notif-dropdown').classList.add('hidden');
+      }
+    });
+
+    initAdminHeader();
+    loadInventoryData();
+  </script>
+</body>
+</html>
