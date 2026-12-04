@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     html {
       scrollbar-gutter: stable;
@@ -711,9 +712,81 @@
       }
     });
 
-    function handleGoogleAuth() {
-      showAlert('Konfigurasi Google OAuth Client ID belum aktif. Gunakan login NIM/NIDN atau Email untuk pengujian lokal.', 'info');
+    // ==================== GOOGLE SIGN-IN (IDENTITY SERVICES) ====================
+    const GOOGLE_CLIENT_ID = '961096108219-vmubecno58qcdmue64bri7n5dfnvc1dk.apps.googleusercontent.com';
+    let googleBtnTrigger = null;
+
+    function initGoogleIdentity() {
+      if (!window.google || !google.accounts || !google.accounts.id || googleBtnTrigger) return;
+
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleCredentialResponse,
+        auto_select: false,
+        cancel_on_tap_outside: true
+      });
+
+      const hiddenWrapper = document.createElement('div');
+      hiddenWrapper.style.display = 'none';
+      document.body.appendChild(hiddenWrapper);
+
+      google.accounts.id.renderButton(hiddenWrapper, {
+        type: 'standard',
+        size: 'large'
+      });
+
+      googleBtnTrigger = hiddenWrapper.querySelector('[role="button"]') || hiddenWrapper.firstElementChild;
     }
+
+    async function handleGoogleCredentialResponse(response) {
+      hideAlert();
+      if (!response || !response.credential) {
+        showAlert('Token autentikasi Google tidak diterima. Silakan coba lagi.', 'error');
+        return;
+      }
+
+      const selectedRole = document.getElementById('selected-role').value;
+      showAlert('Memverifikasi akun Google...', 'info');
+
+      try {
+        const res = await apiRequest('/auth/google', {
+          method: 'POST',
+          body: JSON.stringify({
+            credential: response.credential,
+            idToken: response.credential,
+            token: response.credential,
+            selectedRole
+          })
+        });
+
+        const savedUser = persistUnifiedSession(res.token, res.user || {
+          nama_lengkap: 'Pengguna Google',
+          role: selectedRole === 'admin' ? 'admin' : 'mahasiswa'
+        });
+
+        showAlert('Login Google berhasil. Mengalihkan halaman...', 'success');
+        setTimeout(() => {
+          window.location.replace(savedUser.role === 'admin' ? 'admin.html' : 'dashboard.html');
+        }, 400);
+      } catch (err) {
+        showAlert(err.message || 'Gagal masuk menggunakan akun Google.', 'error');
+      }
+    }
+
+    function handleGoogleAuth() {
+      hideAlert();
+      initGoogleIdentity();
+
+      if (googleBtnTrigger) {
+        googleBtnTrigger.click();
+      } else if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.prompt();
+      } else {
+        showAlert('Layanan Google Sign-In sedang dimuat. Tunggu beberapa detik lalu klik kembali.', 'info');
+      }
+    }
+
+    window.addEventListener('load', initGoogleIdentity);
 
     // ==================== KONTROL MODAL LUPA PASSWORD ====================
     const forgotModal = document.getElementById('forgot-password-modal');
