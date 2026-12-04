@@ -846,8 +846,8 @@
 
       if (typeof apiRequest === 'function') {
         try {
-          const res = await apiRequest(`/bookings?room_id=${roomId}`);
-          const list = Array.isArray(res) ? res : (res.data || res.bookings || []);
+          const res = await apiRequest(`/schedules/calendar?lab_id=${roomId}`);
+          const list = res?.data?.reservasi_aktif || [];
           mergeBookingsIntoRoom(roomId, list);
         } catch (_) {}
       }

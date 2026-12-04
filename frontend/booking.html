@@ -792,52 +792,68 @@
       // Kirim ke Backend API jika server tersedia
       if (typeof apiRequest === 'function') {
         try {
+          let apiRes;
           if (letterFile) {
             const formData = new FormData();
             formData.append('room_id', roomId);
+            formData.append('lab_id', roomId);
             formData.append('tanggal', tanggal);
+            formData.append('tanggal_pinjam', tanggal);
             formData.append('jam_mulai', jamMulai);
             formData.append('jam_selesai', jamSelesai);
             formData.append('jumlah_peserta', String(jumlahPeserta));
             formData.append('keperluan', keperluan);
+            formData.append('setuju_tata_tertib', 'true');
             formData.append('surat_pengantar', letterFile);
 
-            const apiRes = await apiRequest('/bookings', {
+            apiRes = await apiRequest('/bookings', {
               method: 'POST',
               body: formData
             });
-            const created = apiRes.data || apiRes.booking || apiRes;
-            if (created && created.id) newBookingRecord.id = created.id;
-            if (created && created.kode_booking) newBookingRecord.kode_booking = created.kode_booking;
           } else {
-            const apiRes = await apiRequest('/bookings', {
+            apiRes = await apiRequest('/bookings', {
               method: 'POST',
               body: JSON.stringify({
                 room_id: Number(roomId),
+                lab_id: Number(roomId),
                 tanggal,
+                tanggal_pinjam: tanggal,
                 jam_mulai: jamMulai,
                 jam_selesai: jamSelesai,
                 jumlah_peserta: jumlahPeserta,
-                keperluan
+                keperluan,
+                setuju_tata_tertib: true
               })
             });
-            const created = apiRes.data || apiRes.booking || apiRes;
-            if (created && created.id) newBookingRecord.id = created.id;
-            if (created && created.kode_booking) newBookingRecord.kode_booking = created.kode_booking;
+          }
+
+          const created = apiRes.data || apiRes.booking || apiRes;
+          if (created && created.id) {
+            newBookingRecord.id = created.id;
+            newBookingRecord.kode_booking =
+              created.kode_booking ||
+              `LB-${String(roomId).padStart(2, '0')}-${dateCompact}-${String(created.id).padStart(3, '0')}`;
+          }
+          if (created && created.file_surat_pengantar) {
+            newBookingRecord.surat_pengantar = created.file_surat_pengantar;
           }
         } catch (err) {
-          if (err.status === 409) {
-            showBookingAlert(err.message || 'Jadwal bentrok dengan peminjaman lain.');
+          if (err && err.status) {
+            showBookingAlert(err.message || 'Gagal mengirim pengajuan booking ke server.');
             btn.disabled = false;
             btn.textContent = 'Kirim Pengajuan Booking';
             return;
           }
-          // Tetap simpan ke localStorage jika server backend lokal tidak berjalan
+          // Hanya fallback ke localStorage jika benar-benar tidak dapat terhubung ke server
         }
       }
 
       existingBookings.unshift(newBookingRecord);
       localStorage.setItem('labkom_saved_bookings', JSON.stringify(existingBookings));
+
+      if (window.LabkomRealtime && typeof window.LabkomRealtime.notifyChange === 'function') {
+        window.LabkomRealtime.notifyChange({ type: 'BOOKING_CREATED', kode_booking: newBookingRecord.kode_booking });
+      }
 
       btn.disabled = false;
       btn.textContent = 'Kirim Pengajuan Booking';

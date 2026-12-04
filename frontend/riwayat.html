@@ -862,7 +862,7 @@
       if (Array.isArray(apiList)) {
         apiList.filter(isBookingOwnedByCurrentUser).forEach((item) => {
           const labId = item.room_id || item.lab_id || 1;
-          const isoDate = String(item.tanggal || '2026-12-04').slice(0, 10);
+          const isoDate = String(item.tanggal || item.tanggal_pinjam || '2026-12-04').slice(0, 10);
           const dateParts = isoDate.split('-');
           const fallbackCode = `LB-${String(labId).padStart(2, '0')}-${(dateParts[0] || '2026').slice(-2)}${dateParts[1] || '12'}${dateParts[2] || '04'}-${String(item.id || 1).padStart(3, '0')}`;
           const code = item.kode_booking || fallbackCode;
@@ -870,15 +870,17 @@
           mapByCode.set(code, {
             id: item.id,
             kode_booking: code,
+            user_id: item.user_id,
             room_id: labId,
-            room_name: item.room_name || item.nama_ruangan || ROOM_NAMES[String(labId)] || `Lab Komputer ${labId}`,
+            room_name: item.room_name || item.nama_ruangan || item.nama_lab || ROOM_NAMES[String(labId)] || `Lab Komputer ${labId}`,
             tanggal: isoDate,
             jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
             jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
             jumlah_peserta: item.jumlah_peserta || 20,
             keperluan: item.keperluan || 'Peminjaman Lab',
-            surat_pengantar: item.surat_pengantar || 'Surat_pengantar.pdf',
-            status: normalizeStatus(item.status)
+            surat_pengantar: item.surat_pengantar || item.file_surat_pengantar || 'Surat_pengantar.pdf',
+            status: normalizeStatus(item.status),
+            catatan_admin: item.catatan_admin || item.alasan_penolakan || ''
           });
         });
       }
@@ -894,9 +896,9 @@
     async function loadAllBookings() {
       mergeAndRenderBookings([]);
 
-      if (typeof apiRequest === 'function') {
+      if (typeof apiRequest === 'function' && localStorage.getItem('labkom_token')) {
         try {
-          const res = await apiRequest('/bookings');
+          const res = await apiRequest('/bookings/my');
           const list = Array.isArray(res) ? res : (res.data || res.bookings || []);
           mergeAndRenderBookings(list);
         } catch (_) {
@@ -1169,6 +1171,10 @@
           );
           localStorage.setItem('labkom_saved_bookings', JSON.stringify(updatedLocal));
         } catch (_) {}
+
+        if (window.LabkomRealtime && typeof window.LabkomRealtime.notifyChange === 'function') {
+          window.LabkomRealtime.notifyChange({ type: 'BOOKING_CANCELLED', kode_booking: targetCode });
+        }
       }
 
       closeCancelModal();

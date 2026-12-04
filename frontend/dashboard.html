@@ -829,21 +829,28 @@
         });
       } catch (_) {}
 
-      if (typeof apiRequest === 'function') {
+      let apiLoaded = false;
+      const token = localStorage.getItem('labkom_token');
+
+      if (typeof apiRequest === 'function' && token) {
         try {
-          const res = await apiRequest('/bookings');
+          const res = await apiRequest('/bookings/my');
           const apiList = Array.isArray(res) ? res : (res.data || res.bookings || []);
+          mergedMap.clear();
           apiList.forEach((item) => {
             const labId = String(item.room_id || item.lab_id || '1');
-            const code = item.kode_booking || `LB-${labId.padStart(2, '0')}-${String(item.id).padStart(3, '0')}`;
+            const isoDate = String(item.tanggal || item.tanggal_pinjam || '').slice(0, 10);
+            const dateCompact = isoDate.replace(/-/g, '').slice(2) || '261205';
+            const code = item.kode_booking || `LB-${labId.padStart(2, '0')}-${dateCompact}-${String(item.id).padStart(3, '0')}`;
             mergedMap.set(code, {
               id: item.id,
               kode_booking: code,
+              user_id: item.user_id,
               room_id: Number(labId),
               room_name: item.room_name || item.nama_ruangan || item.nama_lab || ROOM_NAMES[labId] || `Lab Komputer ${labId}`,
-              nama_peminjam: item.nama_peminjam || item.nama_lengkap || item.user_nama || 'Mahasiswa',
-              nim_nip: item.nim_nip || '-',
-              tanggal: String(item.tanggal || item.tanggal_pinjam || '').slice(0, 10),
+              nama_peminjam: item.nama_peminjam || item.nama_lengkap || item.user_nama || currentUser.nama_lengkap || 'Mahasiswa',
+              nim_nip: item.nim_nip || currentUser.nim_nip || '-',
+              tanggal: isoDate,
               jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
               jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
               jumlah_peserta: item.jumlah_peserta || 20,
@@ -854,14 +861,21 @@
               created_at: item.created_at || new Date().toISOString()
             });
           });
+          apiLoaded = true;
         } catch (_) {}
+      }
+
+      if (apiLoaded) {
+        renderUserBookings(Array.from(mergedMap.values()));
+        return;
       }
 
       const activeName = String(currentUser.nama_lengkap || currentUser.nama || '').toLowerCase();
       const mine = Array.from(mergedMap.values()).filter((item) => {
+        const matchId = currentUser.id != null && item.user_id != null && String(item.user_id) === String(currentUser.id);
         const matchNim = currentUser.nim_nip && String(item.nim_nip || '') === String(currentUser.nim_nip);
         const matchName = activeName && String(item.nama_peminjam || '').toLowerCase() === activeName;
-        return Boolean(matchNim || matchName);
+        return Boolean(matchId || matchNim || matchName);
       });
 
       renderUserBookings(mine);

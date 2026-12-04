@@ -784,16 +784,18 @@
             const status = normalizeRawStatus(item.status);
             if (status === 'rejected') return;
 
-            const labId = String(item.room_id || '1');
-            const code = item.kode_booking || `LB-${labId.padStart(2, '0')}-${String(item.id).padStart(3, '0')}`;
+            const labId = String(item.room_id || item.lab_id || '1');
+            const rawDate = String(item.tanggal || item.tanggal_pinjam || '').slice(0, 10);
+            const dateCompact = rawDate.replace(/-/g, '').slice(2) || '261205';
+            const code = item.kode_booking || `LB-${labId.padStart(2, '0')}-${dateCompact}-${String(item.id).padStart(3, '0')}`;
             mergedMap.set(code, {
               id: item.id,
               kode_booking: code,
               room_id: Number(labId),
-              room_name: item.room_name || item.nama_ruangan || roomNameById.get(labId) || `Lab Komputer ${labId}`,
-              nama_peminjam: item.nama_peminjam || item.user_nama || 'Mahasiswa',
+              room_name: item.room_name || item.nama_ruangan || item.nama_lab || roomNameById.get(labId) || `Lab Komputer ${labId}`,
+              nama_peminjam: item.nama_peminjam || item.nama_lengkap || item.user_nama || 'Mahasiswa',
               nim_nip: item.nim_nip || '-',
-              tanggal: String(item.tanggal || '').slice(0, 10),
+              tanggal: rawDate,
               jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
               jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
               jumlah_peserta: item.jumlah_peserta || 20,

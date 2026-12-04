@@ -29,6 +29,8 @@
   let cachedAllBookings = [];
   let cachedRooms = [];
   let previousPendingIds = null;
+  let previousUserDecisionIds = null;
+  let latestUserNotifs = [];
 
   function getActiveSessionUser() {
     const keys = ['labkom_user', 'labkom_session', 'user'];
@@ -99,7 +101,7 @@
       room_name: raw.room_name || raw.nama_ruangan || raw.nama_lab || (roomObj && roomObj.nama_ruangan) || `Lab Komputer ${labId}`,
       nama_peminjam: raw.nama_peminjam || raw.nama_lengkap || raw.user_nama || raw.nim_nip || `User #${raw.user_id || idx + 1}`,
       nim_nip: String(raw.nim_nip || '-'),
-      email: raw.email || '',
+      email: raw.email || raw.email_peminjam || '',
       tanggal,
       jam_mulai: String(raw.jam_mulai || '08:00').slice(0, 5),
       jam_selesai: String(raw.jam_selesai || '10:00').slice(0, 5),
@@ -133,6 +135,12 @@
   }
 
   async function fetchAndSyncAll() {
+    const user = getActiveSessionUser();
+    const token = localStorage.getItem('labkom_token');
+    const isAdminSession =
+      window.location.pathname.includes('admin') ||
+      (user && String(user.role).toLowerCase() === 'admin');
+
     // 1. Sinkronkan Data Ruangan (/api/rooms + localStorage)
     let roomList = [];
     try {
@@ -159,52 +167,64 @@
     cachedRooms = roomList;
     const roomMap = new Map(roomList.map((r) => [r.id, r]));
 
-    // 2. Sinkronkan Data Peminjaman (/api/bookings + localStorage)
-    const mergedBookings = new Map();
-    try {
-      const localSaved = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
-      if (Array.isArray(localSaved)) {
-        localSaved.forEach((raw, idx) => {
-          const norm = normalizeBooking(raw, idx, roomMap);
-          mergedBookings.set(norm.kode_booking, norm);
-        });
-      }
-    } catch (_) {}
+    // 2. Sinkronkan Data Peminjaman dari API (/bookings untuk Admin, /bookings/my untuk Member)
+    let syncedList = [];
+    let apiSucceeded = false;
 
-    if (typeof apiRequest === 'function') {
+    if (typeof apiRequest === 'function' && token) {
       try {
-        const resBookings = await apiRequest('/bookings');
+        const endpoint = isAdminSession ? '/bookings' : '/bookings/my';
+        const resBookings = await apiRequest(endpoint);
         const apiBookings = Array.isArray(resBookings)
           ? resBookings
           : (Array.isArray(resBookings?.data) ? resBookings.data : (Array.isArray(resBookings?.bookings) ? resBookings.bookings : []));
 
-        apiBookings.forEach((raw, idx) => {
-          const norm = normalizeBooking(raw, idx, roomMap);
-          const sameIdKey = Array.from(mergedBookings.entries()).find(
-            ([, item]) => String(item.id) === String(norm.id)
-          )?.[0];
-          if (sameIdKey && sameIdKey !== norm.kode_booking) {
-            mergedBookings.delete(sameIdKey);
-          }
-          mergedBookings.set(norm.kode_booking, norm);
-        });
+        syncedList = apiBookings.map((raw, idx) => normalizeBooking(raw, idx, roomMap));
+        apiSucceeded = true;
 
-        if (apiBookings.length > 0) {
-          localStorage.setItem('labkom_saved_bookings', JSON.stringify(Array.from(mergedBookings.values())));
+        if (isAdminSession) {
+          localStorage.setItem('labkom_saved_bookings', JSON.stringify(syncedList));
+        } else {
+          // Perbarui cache lokal milik user aktif tanpa menghapus milik akun lain di browser yang sama
+          let existingLocal = [];
+          try {
+            existingLocal = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
+            if (!Array.isArray(existingLocal)) existingLocal = [];
+          } catch (_) {
+            existingLocal = [];
+          }
+          const othersLocal = existingLocal.filter((entry) => !isBookingOwnedByUser(entry, user));
+          const merged = [...syncedList, ...othersLocal];
+          localStorage.setItem('labkom_saved_bookings', JSON.stringify(merged));
         }
       } catch (_) {}
     }
 
-    cachedAllBookings = Array.from(mergedBookings.values());
+    if (!apiSucceeded) {
+      const mergedBookings = new Map();
+      try {
+        const localSaved = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
+        if (Array.isArray(localSaved)) {
+          localSaved.forEach((raw, idx) => {
+            const norm = normalizeBooking(raw, idx, roomMap);
+            mergedBookings.set(norm.kode_booking, norm);
+          });
+        }
+      } catch (_) {}
+      syncedList = Array.from(mergedBookings.values());
+    }
+
+    cachedAllBookings = syncedList;
 
     // 3. Perbarui UI sesuai peran halaman aktif (Admin vs User/Member)
-    const user = getActiveSessionUser();
     const isAdminPage = window.location.pathname.includes('admin');
 
-    if (isAdminPage || (user && String(user.role).toLowerCase() === 'admin')) {
+    if (isAdminSession) {
       updateAdminGlobalUI(cachedAllBookings, cachedRooms);
     } else {
-      const userBookings = filterBookingsForCurrentUser(cachedAllBookings, user);
+      const userBookings = apiSucceeded
+        ? cachedAllBookings
+        : filterBookingsForCurrentUser(cachedAllBookings, user);
       updateUserGlobalUI(userBookings);
       if (typeof window.onLabkomRealtimeSync === 'function') {
         window.onLabkomRealtimeSync(userBookings, cachedAllBookings, cachedRooms);
@@ -216,22 +236,28 @@
     }
   }
 
-  function filterBookingsForCurrentUser(bookings, user) {
-    if (!user) return [];
+  function isBookingOwnedByUser(b, user) {
+    if (!b || !user) return false;
     const activeName = String(user.nama_lengkap || user.nama || '').toLowerCase().trim();
     const activeNim = String(user.nim_nip || '').trim();
+    const activeEmail = String(user.email || '').toLowerCase().trim();
     const activeId = user.id != null ? String(user.id) : '';
 
-    return bookings.filter((b) => {
-      if (activeId && b.user_id != null && String(b.user_id) === activeId) return true;
-      if (activeNim && activeNim !== '-' && b.nim_nip === activeNim) return true;
-      if (activeName && String(b.nama_peminjam || '').toLowerCase().trim() === activeName) return true;
-      return false;
-    });
+    if (activeId && b.user_id != null && String(b.user_id) === activeId) return true;
+    if (activeNim && activeNim !== '-' && String(b.nim_nip || '').trim() === activeNim) return true;
+    if (activeEmail && String(b.email || '').toLowerCase().trim() === activeEmail) return true;
+    if (activeName && String(b.nama_peminjam || '').toLowerCase().trim() === activeName) return true;
+    return false;
+  }
+
+  function filterBookingsForCurrentUser(bookings, user) {
+    if (!user) return [];
+    return bookings.filter((b) => isBookingOwnedByUser(b, user));
   }
 
   function updateAdminGlobalUI(bookings, rooms) {
     const pending = bookings.filter((b) => b.status === 'pending');
+    const isInventoryPage = window.location.pathname.includes('admin-inventaris');
 
     const pillEl = document.getElementById('sidebar-pending-pill');
     if (pillEl) pillEl.textContent = String(pending.length);
@@ -239,28 +265,30 @@
     const statPendingEl = document.getElementById('stat-pending-count');
     if (statPendingEl) statPendingEl.textContent = String(pending.length);
 
-    const badgeCountEl = document.getElementById('notif-badge-count');
-    if (badgeCountEl) badgeCountEl.textContent = `${pending.length} Menunggu`;
+    if (!isInventoryPage) {
+      const badgeCountEl = document.getElementById('notif-badge-count');
+      if (badgeCountEl) badgeCountEl.textContent = `${pending.length} Menunggu`;
 
-    const notifDotEl = document.getElementById('notif-dot');
-    if (notifDotEl) notifDotEl.classList.toggle('hidden', pending.length === 0);
+      const notifDotEl = document.getElementById('notif-dot');
+      if (notifDotEl) notifDotEl.classList.toggle('hidden', pending.length === 0);
 
-    const notifListEl = document.getElementById('notif-list');
-    if (notifListEl) {
-      if (pending.length === 0) {
-        notifListEl.innerHTML = '<div class="px-4 py-4 text-center text-slate-400">Tidak ada pengajuan menunggu.</div>';
-      } else {
-        notifListEl.innerHTML = pending.slice(0, 6).map((item) => `
-          <a href="admin.html" class="block px-4 py-3 hover:bg-slate-50 transition">
-            <p class="font-bold text-[#0F172A]">${escapeHtml(item.nama_peminjam)} &middot; ${escapeHtml(item.room_name)}</p>
-            <p class="text-slate-500 mt-0.5">${formatShortDate(item.tanggal)}, ${escapeHtml(item.jam_mulai)} - ${escapeHtml(item.jam_selesai)}</p>
-            <p class="text-[11px] text-[#2563EB] mt-0.5 truncate">${escapeHtml(item.keperluan)}</p>
-          </a>
-        `).join('');
+      const notifListEl = document.getElementById('notif-list');
+      if (notifListEl) {
+        if (pending.length === 0) {
+          notifListEl.innerHTML = '<div class="px-4 py-4 text-center text-slate-400">Tidak ada pengajuan menunggu.</div>';
+        } else {
+          notifListEl.innerHTML = pending.slice(0, 6).map((item) => `
+            <a href="admin.html" class="block px-4 py-3 hover:bg-slate-50 transition">
+              <p class="font-bold text-[#0F172A]">${escapeHtml(item.nama_peminjam)} &middot; ${escapeHtml(item.room_name)}</p>
+              <p class="text-slate-500 mt-0.5">${formatShortDate(item.tanggal)}, ${escapeHtml(item.jam_mulai)} - ${escapeHtml(item.jam_selesai)}</p>
+              <p class="text-[11px] text-[#2563EB] mt-0.5 truncate">${escapeHtml(item.keperluan)}</p>
+            </a>
+          `).join('');
+        }
       }
     }
 
-    const activeRoomsCount = rooms.filter((r) => r.status === 'aktif').length;
+    const activeRoomsCount = rooms.filter((r) => r.status === 'aktif' || r.status === 'tersedia').length;
     const roomSummaryEl = document.getElementById('stat-rooms-available');
     if (roomSummaryEl) {
       roomSummaryEl.textContent = `${activeRoomsCount} / ${rooms.length}`;
@@ -276,33 +304,67 @@
     previousPendingIds = currentIds;
   }
 
+  function getReadUserNotifSet() {
+    const readIds = new Set();
+    try {
+      const list = JSON.parse(localStorage.getItem('labkom_user_read_notifs') || '[]');
+      if (Array.isArray(list)) {
+        list.forEach((id) => readIds.add(String(id)));
+      }
+    } catch (_) {}
+    try {
+      const legacy = JSON.parse(localStorage.getItem('labkom_user_notifications') || '[]');
+      if (Array.isArray(legacy)) {
+        legacy.forEach((n) => {
+          if (n && n.read === true) {
+            if (n.id) readIds.add(String(n.id));
+            if (n.kode_booking && n.status) readIds.add(`booking_${n.kode_booking}_${n.status}`);
+          }
+        });
+      }
+    } catch (_) {}
+    return readIds;
+  }
+
   function updateUserGlobalUI(userBookings) {
     const listEl = document.getElementById('user-notif-list');
     const badgeEl = document.getElementById('user-notif-badge');
-    if (!listEl) return;
-
-    let storedNotifs = [];
-    try {
-      storedNotifs = JSON.parse(localStorage.getItem('labkom_user_notifications') || '[]');
-    } catch (_) {}
+    const readSet = getReadUserNotifSet();
 
     const statusNotifs = userBookings
       .filter((b) => b.status === 'approved' || b.status === 'rejected')
-      .map((b) => ({
-        id: `booking_${b.kode_booking}_${b.status}`,
-        title: b.status === 'approved'
-          ? `Booking ${b.room_name} Disetujui`
-          : `Booking ${b.room_name} Ditolak`,
-        message: b.status === 'approved'
-          ? `Jadwal ${formatShortDate(b.tanggal)} (${b.jam_mulai}-${b.jam_selesai}) siap digunakan.`
-          : (b.catatan_admin ? `Alasan: ${b.catatan_admin}` : 'Pengajuan ditolak oleh admin.'),
-        status: b.status,
-        read: storedNotifs.some((n) => n.kode_booking === b.kode_booking && n.read === true),
-        created_at: b.created_at
-      }));
+      .map((b) => {
+        const notifId = `booking_${b.kode_booking}_${b.status}`;
+        return {
+          id: notifId,
+          kode_booking: b.kode_booking,
+          title: b.status === 'approved'
+            ? `Booking ${b.room_name} Disetujui`
+            : `Booking ${b.room_name} Ditolak`,
+          message: b.status === 'approved'
+            ? `Jadwal ${formatShortDate(b.tanggal)} (${b.jam_mulai}-${b.jam_selesai}) siap digunakan.`
+            : (b.catatan_admin ? `Alasan: ${b.catatan_admin}` : 'Pengajuan ditolak oleh admin.'),
+          status: b.status,
+          read: readSet.has(notifId),
+          created_at: b.created_at
+        };
+      });
+
+    latestUserNotifs = statusNotifs;
+
+    const currentDecisionIds = new Set(statusNotifs.map((n) => n.id));
+    if (previousUserDecisionIds !== null) {
+      const newlyUpdated = statusNotifs.find((n) => !previousUserDecisionIds.has(n.id));
+      if (newlyUpdated) {
+        showRealtimeToast(`${newlyUpdated.title}: ${newlyUpdated.message}`);
+      }
+    }
+    previousUserDecisionIds = currentDecisionIds;
 
     const unreadCount = statusNotifs.filter((n) => !n.read).length;
     if (badgeEl) badgeEl.classList.toggle('hidden', unreadCount === 0);
+
+    if (!listEl) return;
 
     if (statusNotifs.length === 0) {
       listEl.innerHTML = '<div class="px-4 py-6 text-center text-xs text-slate-400">Belum ada pembaruan status peminjaman.</div>';
@@ -317,7 +379,12 @@
     `).join('');
   }
 
-  function showRealtimeToast(text) {
+  function showRealtimeToast(input) {
+    const text = typeof input === 'string'
+      ? input
+      : [input?.title, input?.message].filter(Boolean).join(' — ');
+    if (!text) return;
+
     let toast = document.getElementById('labkom-live-toast');
     if (!toast) {
       toast = document.createElement('div');
@@ -337,23 +404,32 @@
     refreshAll: fetchAndSyncAll,
     getAllBookings: () => cachedAllBookings,
     getRooms: () => cachedRooms,
+    showToast: showRealtimeToast,
     notifyChange: (payload) => {
       if (syncChannel) syncChannel.postMessage(payload || { type: 'SYNC_NOW' });
       fetchAndSyncAll();
     },
     markAllUserNotifsRead: () => {
       try {
+        const readSet = getReadUserNotifSet();
+        latestUserNotifs.forEach((n) => readSet.add(n.id));
+        localStorage.setItem('labkom_user_read_notifs', JSON.stringify(Array.from(readSet)));
+
         const list = JSON.parse(localStorage.getItem('labkom_user_notifications') || '[]');
-        const updated = list.map((n) => ({ ...n, read: true }));
-        localStorage.setItem('labkom_user_notifications', JSON.stringify(updated));
+        if (Array.isArray(list) && list.length > 0) {
+          const updated = list.map((n) => ({ ...n, read: true }));
+          localStorage.setItem('labkom_user_notifications', JSON.stringify(updated));
+        }
+
         const badgeEl = document.getElementById('user-notif-badge');
         if (badgeEl) badgeEl.classList.add('hidden');
+        updateUserGlobalUI(cachedAllBookings);
       } catch (_) {}
     }
   };
 
   window.addEventListener('storage', (e) => {
-    if (['labkom_saved_bookings', 'labkom_rooms', 'labkom_user_notifications'].includes(e.key)) {
+    if (['labkom_saved_bookings', 'labkom_rooms', 'labkom_user_notifications', 'labkom_user_read_notifs'].includes(e.key)) {
       fetchAndSyncAll();
     }
   });

@@ -550,14 +550,14 @@
         });
       } catch (_) {}
 
-      // Sinkronkan dengan database melalui API backend
+      // Sinkronkan dengan database melalui endpoint kalender publik (/api/schedules/calendar)
       try {
-        const res = await apiRequest(`/bookings?room_id=${roomId}`);
-        const list = Array.isArray(res) ? res : (res.data || res.bookings || []);
+        const res = await apiRequest(`/schedules/calendar?lab_id=${roomId}`);
+        const list = res?.data?.reservasi_aktif || [];
         list.forEach((item) => {
-          const itemDate = String(item.tanggal || '').slice(0, 10);
+          const itemDate = String(item.tanggal_pinjam || item.tanggal || '').slice(0, 10);
           const statusRaw = String(item.status || 'pending').toLowerCase();
-          if (itemDate === isoDate && statusRaw !== 'rejected' && statusRaw !== 'ditolak') {
+          if (itemDate === isoDate && !['rejected', 'ditolak', 'cancelled', 'dibatalkan'].includes(statusRaw)) {
             collected.push({
               room_id: String(roomId),
               date: itemDate,
@@ -758,14 +758,17 @@
 
       const payload = {
         room_id: resolvedLabId,
+        lab_id: resolvedLabId,
         nama_peminjam: draftBooking.nama_peminjam,
         nim_nip: draftBooking.nim_peminjam,
         tanggal: draftBooking.tanggal,
+        tanggal_pinjam: draftBooking.tanggal,
         jam_mulai: draftBooking.waktu_mulai,
         jam_selesai: draftBooking.waktu_selesai,
         jumlah_peserta: Number(draftBooking.jumlah_peserta),
         keperluan: draftBooking.keperluan,
-        surat_pengantar: draftBooking.surat_pengantar_nama
+        surat_pengantar: draftBooking.surat_pengantar_nama,
+        setuju_tata_tertib: true
       };
 
       // 2. Simpan pengajuan ke database backend
@@ -776,11 +779,17 @@
         });
         const created = res.data || res.booking || res;
         if (created) {
-          if (created.room_id) resolvedLabId = created.room_id;
+          if (created.lab_id || created.room_id) resolvedLabId = created.lab_id || created.room_id;
           if (created.id) dbRecordId = created.id;
           if (created.kode_booking) serverBookingCode = created.kode_booking;
         }
-      } catch (_) {
+      } catch (err) {
+        if (err && err.status) {
+          alert(err.message || 'Gagal mengirim pengajuan peminjaman ke server.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Ajukan peminjaman';
+          return;
+        }
         // Tetap proses penyimpanan lokal & overlay kode booking apabila server offline
       }
 
@@ -793,6 +802,7 @@
         existing.unshift({
           id: dbRecordId || Date.now(),
           kode_booking: finalBookingCode,
+          user_id: currentUser.id || null,
           room_id: resolvedLabId,
           room_name: ROOM_NAMES[String(resolvedLabId)] || draftBooking.room_name,
           nama_peminjam: draftBooking.nama_peminjam,
@@ -808,6 +818,10 @@
         });
         localStorage.setItem('labkom_saved_bookings', JSON.stringify(existing));
       } catch (_) {}
+
+      if (window.LabkomRealtime && typeof window.LabkomRealtime.notifyChange === 'function') {
+        window.LabkomRealtime.notifyChange({ type: 'BOOKING_CREATED', kode_booking: finalBookingCode });
+      }
 
       sessionStorage.removeItem('labkom_draft_booking');
 

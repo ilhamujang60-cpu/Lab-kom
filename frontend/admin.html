@@ -758,25 +758,20 @@
           }
         } catch (_) {}
 
-        // 2. Muat data terbaru dari API backend
-        if (typeof apiRequest === 'function') {
+        // 2. Muat data terbaru dari API backend (otoritatif jika berhasil)
+        if (typeof apiRequest === 'function' && localStorage.getItem('labkom_token')) {
           try {
             const res = await apiRequest('/bookings');
             const rawList = Array.isArray(res)
               ? res
               : (Array.isArray(res?.data) ? res.data : (Array.isArray(res?.bookings) ? res.bookings : []));
 
+            mergedMap.clear();
             rawList.forEach((raw, idx) => {
               const norm = normalizeBookingRecord(raw, idx + 1);
-              // Cocokkan juga jika record lokal memakai id yang sama dengan record API
-              const matchedLocalKey = Array.from(mergedMap.entries()).find(
-                ([, existing]) => String(existing.id) === String(norm.id)
-              )?.[0];
-              if (matchedLocalKey && matchedLocalKey !== norm.kode_booking) {
-                mergedMap.delete(matchedLocalKey);
-              }
               mergedMap.set(norm.kode_booking, norm);
             });
+            localStorage.setItem('labkom_saved_bookings', JSON.stringify(Array.from(mergedMap.values())));
           } catch (_) {}
         }
 
@@ -909,19 +904,26 @@
     }
 
    async function updateBookingStatusOnServer(bookingItem, newStatus, reasonText) {
-      if (typeof apiRequest !== 'function' || !bookingItem.id) return;
+      if (typeof apiRequest !== 'function' || !bookingItem.id) return true;
 
+      const apiStatus = newStatus === 'approved' ? 'disetujui' : 'ditolak';
       try {
         await apiRequest(`/bookings/${bookingItem.id}/verify`, {
           method: 'PATCH',
           body: JSON.stringify({
-            status: newStatus,
+            status: apiStatus,
+            alasan_penolakan: reasonText || '',
             catatan_admin: reasonText || ''
           })
         });
+        return true;
       } catch (err) {
         console.error('Gagal memverifikasi booking di server:', err);
-        alert('Gagal menyimpan verifikasi ke server: ' + (err.message || 'Cek koneksi backend'));
+        if (err && err.status) {
+          alert('Gagal menyimpan verifikasi ke server: ' + (err.message || 'Cek koneksi backend'));
+          return false;
+        }
+        return true;
       }
     }
 
@@ -930,13 +932,17 @@
       const target = allBookings.find((b) => b.kode_booking === bookingCode);
       if (!target) return;
 
+      const ok = await updateBookingStatusOnServer(target, 'approved', '');
+      if (!ok) return;
+
       target.status = 'approved';
       target.catatan_admin = '';
 
-      await updateBookingStatusOnServer(target, 'approved', '');
       syncBookingDecisionToStorage(target, 'approved', '');
 
-      if (syncChannel) {
+      if (window.LabkomRealtime && typeof window.LabkomRealtime.notifyChange === 'function') {
+        window.LabkomRealtime.notifyChange({ type: 'BOOKING_UPDATED', kode_booking: bookingCode, status: 'approved' });
+      } else if (syncChannel) {
         syncChannel.postMessage({ type: 'BOOKING_UPDATED', kode_booking: bookingCode, status: 'approved' });
       }
 
@@ -974,13 +980,21 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Mengirim...';
 
+      const ok = await updateBookingStatusOnServer(target, 'rejected', reasonText);
+      if (!ok) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Tolak Booking';
+        return;
+      }
+
       target.status = 'rejected';
       target.catatan_admin = reasonText;
 
-      await updateBookingStatusOnServer(target, 'rejected', reasonText);
       syncBookingDecisionToStorage(target, 'rejected', reasonText);
 
-      if (syncChannel) {
+      if (window.LabkomRealtime && typeof window.LabkomRealtime.notifyChange === 'function') {
+        window.LabkomRealtime.notifyChange({ type: 'BOOKING_UPDATED', kode_booking: target.kode_booking, status: 'rejected' });
+      } else if (syncChannel) {
         syncChannel.postMessage({ type: 'BOOKING_UPDATED', kode_booking: target.kode_booking, status: 'rejected' });
       }
 

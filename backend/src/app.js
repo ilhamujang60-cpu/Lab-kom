@@ -5,6 +5,7 @@ const fs = require('fs');
 require('dotenv').config();
 
 const { testConnection } = require('./config/database');
+const { getLabs } = require('./controllers/scheduleController');
 const authRoutes = require('./routes/authRoutes');
 const scheduleRoutes = require('./routes/scheduleRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
@@ -40,6 +41,7 @@ app.get('/api', healthCheck);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/schedules', scheduleRoutes);
+app.get('/api/rooms', getLabs);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/reports', reportRoutes);
 
