@@ -27,10 +27,14 @@
         <a href="admin.html" class="inline-flex items-center gap-2.5">
           <img
             src="assets/labkom-admin.svg"
-            onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'assets/labkom.svg'; }"
+            onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'assets/labkom.svg'; } else { this.style.display = 'none'; document.getElementById('logo-fallback').classList.remove('hidden'); }"
             alt="Logo LABkom Admin"
             class="h-8 sm:h-9 w-auto object-contain select-none"
           />
+          <span id="logo-fallback" class="hidden inline-flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-[#0038B8] text-white flex items-center justify-center font-extrabold text-sm">L</span>
+            <span class="text-xl font-extrabold tracking-tight text-[#0038B8]">LAB<span class="font-semibold text-[#38BDF8]">kom</span></span>
+          </span>
         </a>
 
         <button
@@ -51,15 +55,20 @@
           ADMIN WORKSPACE
         </p>
 
-     <nav class="mt-3 space-y-1 text-xs sm:text-[13px]">
+        <nav class="mt-3 space-y-1 text-xs sm:text-[13px]">
           <a
             href="admin.html"
-            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
+            class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition"
           >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-            </svg>
-            <span>Dashboard</span>
+            <span class="flex items-center gap-3">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              <span>Dashboard</span>
+            </span>
+            <span id="sidebar-pending-pill" class="px-2 py-0.5 rounded-full bg-[#2563EB] text-white text-[10px] font-bold">
+              0
+            </span>
           </a>
 
           <a
@@ -154,7 +163,7 @@
 
       <!-- Notifikasi & Profil Admin Kanan -->
       <div class="flex items-center gap-3 sm:gap-5">
-        <!-- Lonceng Notifikasi -->
+        <!-- Lonceng Notifikasi (Tersinkronisasi Real-Time) -->
         <div class="relative" id="notif-wrapper">
           <button
             type="button"
@@ -165,22 +174,19 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
-            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+            <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#38BDF8]"></span>
           </button>
 
           <div
             id="notif-dropdown"
-            class="hidden absolute right-0 mt-2 w-72 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
+            class="hidden absolute right-0 mt-2 w-80 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
           >
             <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-              <span class="text-xs font-bold text-[#0F172A]">Notifikasi Admin</span>
-              <span class="text-[11px] font-semibold text-[#2563EB]">Terbaru</span>
+              <span class="text-xs font-bold text-[#0F172A]">Antrean Masuk</span>
+              <span id="notif-badge-count" class="text-[11px] font-semibold text-[#2563EB]">0 Menunggu</span>
             </div>
-            <div class="divide-y divide-slate-100 text-xs">
-              <a href="admin.html" class="block px-4 py-3 hover:bg-slate-50">
-                <p class="font-semibold text-[#0F172A]">Antrean Verifikasi Peminjaman</p>
-                <p class="text-slate-500 mt-0.5">Klik untuk meninjau pengajuan booking masuk.</p>
-              </a>
+            <div id="notif-list" class="divide-y divide-slate-100 max-h-60 overflow-y-auto text-xs">
+              <div class="px-4 py-4 text-center text-slate-400">Memuat antrean...</div>
             </div>
           </div>
         </div>
@@ -194,11 +200,12 @@
           >
             <img
               src="assets/user.png"
+              onerror="this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;40&quot; height=&quot;40&quot; viewBox=&quot;0 0 40 40&quot;><rect width=&quot;40&quot; height=&quot;40&quot; rx=&quot;20&quot; fill=&quot;#DBEAFE&quot;/><circle cx=&quot;20&quot; cy=&quot;15&quot; r=&quot;6&quot; fill=&quot;#1D4ED8&quot;/><path d=&quot;M9 34c2-6 7-9 11-9s9 3 11 9&quot; fill=&quot;#1D4ED8&quot;/></svg>');"
               alt="Foto Profil Admin"
               class="w-10 h-10 rounded-full object-cover border-2 border-white/85 bg-white shrink-0"
             />
             <div class="hidden sm:block leading-tight">
-              <p id="nav-user-name" class="text-sm font-bold text-white">Jum'atul Fitri</p>
+              <p id="nav-user-name" class="text-sm font-bold text-white">Admin</p>
               <p class="text-[11px] text-white/80">Administrator</p>
             </div>
             <svg
@@ -218,7 +225,7 @@
             class="hidden absolute right-0 mt-2 w-60 bg-white text-[#0F172A] rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-40"
           >
             <div class="px-5 py-4 border-b border-slate-200/80">
-              <p id="dropdown-user-name" class="text-sm font-bold text-[#0F172A] truncate">Jum'atul Fitri</p>
+              <p id="dropdown-user-name" class="text-sm font-bold text-[#0F172A] truncate">Admin</p>
               <p id="dropdown-user-email" class="text-xs text-slate-400 mt-0.5 truncate">admin@kampus.ac.id</p>
             </div>
             <div class="p-3 space-y-1.5">
@@ -248,11 +255,17 @@
       <!-- Baris Judul & Tombol + Tambah Ruangan -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] tracking-tight">
-            Kelola ruangan
-          </h1>
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#0F172A] tracking-tight">
+              Kelola ruangan
+            </h1>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-emerald-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Live Sync</span>
+            </span>
+          </div>
           <p class="mt-1 text-xs sm:text-sm text-slate-500">
-            Atur informasi, fasilitas, dan ketersediaan seluruh laboratorium.
+            Atur informasi, fasilitas, dan ketersediaan seluruh laboratorium secara langsung ke halaman pengguna.
           </p>
         </div>
 
@@ -276,15 +289,15 @@
         <button type="button" onclick="hideRoomToast()" class="text-xs font-bold opacity-75 hover:opacity-100">Tutup</button>
       </div>
 
-      <!-- 3 Indikator Ringkasan Ruangan (Horizontal dengan Pembatas Vertikal) -->
+      <!-- 3 Indikator Ringkasan Ruangan -->
       <section class="mt-6 flex flex-wrap items-center gap-y-3">
         <div class="flex items-baseline gap-2.5 pr-8 sm:pr-12 border-r border-slate-200">
-          <span id="stat-total-rooms" class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">2</span>
+          <span id="stat-total-rooms" class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">0</span>
           <span class="text-xs text-slate-500">Total ruangan</span>
         </div>
 
         <div class="flex items-baseline gap-2.5 px-8 sm:px-12 border-r border-slate-200">
-          <span id="stat-active-rooms" class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">2</span>
+          <span id="stat-active-rooms" class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">0</span>
           <span class="text-xs text-slate-500">Ruangan aktif</span>
         </div>
 
@@ -340,7 +353,7 @@
         <!-- Footer Paginasi Bawah -->
         <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <p id="rooms-pagination-info" class="text-xs text-slate-500">
-            Menampilkan 1–2 dari 2 data
+            Menampilkan 0 dari 0 data
           </p>
 
           <div class="inline-flex items-center gap-2">
@@ -628,7 +641,7 @@
       <div class="mt-6 space-y-4 text-sm">
         <div class="grid grid-cols-12 gap-2 items-center">
           <span class="col-span-5 text-slate-500">Nama lengkap</span>
-          <span id="modal-user-nama" class="col-span-7 font-medium text-[#0F172A]">Jum'atul Fitri</span>
+          <span id="modal-user-nama" class="col-span-7 font-medium text-[#0F172A]">Admin</span>
         </div>
         <div class="grid grid-cols-12 gap-2 items-center">
           <span class="col-span-5 text-slate-500">NIP / ID Admin</span>
@@ -655,8 +668,9 @@
   </div>
 
   <script src="js/api.js"></script>
+  <script src="js/realtime-notif.js"></script>
   <script>
-    const session = requireRole('admin');
+    const session = typeof requireRole === 'function' ? requireRole('admin') : null;
     const currentUser = (session && session.user) ? session.user : {
       nama: "Jum'atul Fitri",
       nim_nip: '720819310801',
@@ -665,7 +679,10 @@
       role: 'admin'
     };
 
-    // Fallback SVG thumbnail agar gambar ruangan tidak pernah rusak bila aset belum ada
+    const syncChannel = ('BroadcastChannel' in window)
+      ? new BroadcastChannel('labkom_realtime_sync')
+      : null;
+
     const FALLBACK_ROOM_THUMB = "data:image/svg+xml;utf8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100">
         <defs>
@@ -686,7 +703,7 @@
         id: 1,
         nama_ruangan: 'Lab Komputer 1',
         lokasi: 'Gedung Teknik · Lt. 2',
-        kapasitas: 30,
+        kapasitas: 31,
         jumlah_pc: 30,
         fasilitas: ['AC', 'Proyektor', 'WiFi'],
         status: 'aktif',
@@ -707,12 +724,12 @@
     let allRooms = [];
     let currentRoomPage = 1;
     const ROOMS_PER_PAGE = 6;
-    let formMode = 'create'; // 'create' | 'edit'
+    let formMode = 'create';
     let pendingPhotoDataUrl = '';
     let pendingDeleteRoomId = null;
 
     function initAdminHeader() {
-      const displayName = currentUser.nama || "Jum'atul Fitri";
+      const displayName = currentUser.nama_lengkap || currentUser.nama || "Jum'atul Fitri";
       document.getElementById('nav-user-name').textContent = displayName;
       document.getElementById('dropdown-user-name').textContent = displayName;
       document.getElementById('dropdown-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
@@ -721,6 +738,14 @@
       document.getElementById('modal-user-nim').textContent = currentUser.nim_nip || '720819310801';
       document.getElementById('modal-user-prodi').textContent = currentUser.prodi || 'UPT Laboratorium Komputer';
       document.getElementById('modal-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function normalizeFacilities(raw) {
@@ -733,43 +758,51 @@
       return ['AC', 'Proyektor', 'WiFi'];
     }
 
+    function normalizeRoomItem(item, index = 0) {
+      const id = Number(item.id ?? index + 1) || index + 1;
+      const rawStatus = item.status ?? item.status_lab ?? (item.is_active === false ? 'nonaktif' : 'aktif');
+      const normalizedStatus = ['nonaktif', 'inactive', 'maintenance', 'false', '0'].includes(String(rawStatus).toLowerCase())
+        ? 'nonaktif'
+        : 'aktif';
+
+      return {
+        id,
+        nama_ruangan: item.nama_ruangan || item.nama_lab || item.name || `Lab Komputer ${id}`,
+        lokasi: item.lokasi || 'Gedung Teknik · Lt. 2',
+        kapasitas: Number(item.kapasitas ?? item.kapasitas_total ?? item.capacity ?? 30),
+        jumlah_pc: Number(item.jumlah_pc ?? item.pc_aktif ?? item.pc_total ?? item.kapasitas ?? 30),
+        fasilitas: normalizeFacilities(item.fasilitas || item.facilities),
+        status: normalizedStatus,
+        foto_url: item.foto_url || item.photo_url || `assets/lab${id}.jpg`
+      };
+    }
+
     async function loadRoomsData() {
-      // 1. Cek data tersimpan di localStorage
       let storedRooms = null;
       try {
         const raw = localStorage.getItem('labkom_rooms');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            storedRooms = parsed;
+            storedRooms = parsed.map((r, i) => normalizeRoomItem(r, i));
           }
         }
       } catch (_) {}
 
-      allRooms = storedRooms || DEFAULT_ROOMS.map((r) => ({ ...r }));
-
-      // 2. Sinkronkan dengan Backend API jika tersedia
-      try {
-        const res = await apiRequest('/rooms');
-        const list = Array.isArray(res) ? res : (res.data || res.rooms || []);
-        if (list.length > 0) {
-          allRooms = list.map((item) => ({
-            id: item.id,
-            nama_ruangan: item.nama_ruangan || item.name || `Lab Komputer ${item.id}`,
-            lokasi: item.lokasi || 'Gedung Teknik · Lt. 2',
-            kapasitas: Number(item.kapasitas || item.capacity || 30),
-            jumlah_pc: Number(item.jumlah_pc ?? item.pc_total ?? item.kapasitas ?? 30),
-            fasilitas: normalizeFacilities(item.fasilitas || item.facilities),
-            status: String(item.status || 'aktif').toLowerCase() === 'nonaktif' ? 'nonaktif' : 'aktif',
-            foto_url: item.foto_url || item.photo_url || `assets/lab${item.id}.jpg`
-          }));
-          saveRoomsToLocal();
-        }
-      } catch (_) {
-        // Tetap gunakan data lokal bila backend belum aktif
-      }
-
+      allRooms = storedRooms || DEFAULT_ROOMS.map((r, i) => normalizeRoomItem(r, i));
       renderRoomsTable();
+
+      if (typeof apiRequest === 'function') {
+        try {
+          const res = await apiRequest('/rooms');
+          const list = Array.isArray(res) ? res : (res?.data || res?.rooms || []);
+          if (list.length > 0) {
+            allRooms = list.map((item, idx) => normalizeRoomItem(item, idx));
+            saveRoomsToLocal();
+            renderRoomsTable();
+          }
+        } catch (_) {}
+      }
     }
 
     function saveRoomsToLocal() {
@@ -777,6 +810,27 @@
         localStorage.setItem('labkom_rooms', JSON.stringify(allRooms));
       } catch (_) {}
     }
+
+    function broadcastRoomsChanged() {
+      if (window.LabkomRealtime && typeof window.LabkomRealtime.notifyChange === 'function') {
+        window.LabkomRealtime.notifyChange({ type: 'ROOMS_UPDATED' });
+      } else if (syncChannel) {
+        syncChannel.postMessage({ type: 'ROOMS_UPDATED' });
+      }
+    }
+
+    window.onLabkomRealtimeSync = function (_bookings, syncedRooms) {
+      if (Array.isArray(syncedRooms) && syncedRooms.length > 0) {
+        allRooms = syncedRooms.map((r, i) => normalizeRoomItem(r, i));
+        renderRoomsTable();
+      }
+    };
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'labkom_rooms') {
+        loadRoomsData();
+      }
+    });
 
     function handleSearchRoom() {
       currentRoomPage = 1;
@@ -811,9 +865,9 @@
       const activeCount = allRooms.filter((r) => r.status === 'aktif').length;
       const inactiveCount = allRooms.filter((r) => r.status !== 'aktif').length;
 
-      document.getElementById('stat-total-rooms').textContent = allRooms.length;
-      document.getElementById('stat-active-rooms').textContent = activeCount;
-      document.getElementById('stat-inactive-rooms').textContent = inactiveCount;
+      document.getElementById('stat-total-rooms').textContent = String(allRooms.length);
+      document.getElementById('stat-active-rooms').textContent = String(activeCount);
+      document.getElementById('stat-inactive-rooms').textContent = String(inactiveCount);
 
       const filtered = getFilteredRooms();
       const totalItems = filtered.length;
@@ -844,20 +898,20 @@
             ? `<span class="inline-flex items-center justify-center min-w-[72px] px-3 py-1 rounded-md bg-[#E6F4EA] text-[#15803D] text-xs font-semibold">Aktif</span>`
             : `<span class="inline-flex items-center justify-center min-w-[72px] px-3 py-1 rounded-md bg-slate-200 text-slate-600 text-xs font-semibold">Nonaktif</span>`;
 
-          const facilitiesText = room.fasilitas.join(' &nbsp;&middot;&nbsp; ');
+          const facilitiesText = room.fasilitas.map(escapeHtml).join(' &nbsp;&middot;&nbsp; ');
 
           tr.innerHTML = `
             <td class="py-4 px-6">
               <div class="flex items-center gap-3.5">
                 <img
-                  src="${room.foto_url || FALLBACK_ROOM_THUMB}"
+                  src="${escapeHtml(room.foto_url || FALLBACK_ROOM_THUMB)}"
                   onerror="this.onerror=null; this.src='${FALLBACK_ROOM_THUMB}';"
-                  alt="${room.nama_ruangan}"
+                  alt="${escapeHtml(room.nama_ruangan)}"
                   class="w-16 h-11 rounded-lg object-cover border border-slate-200/80 bg-white shrink-0"
                 />
                 <div>
-                  <p class="font-bold text-[#0F172A]">${room.nama_ruangan}</p>
-                  <p class="text-[11px] text-slate-500 mt-0.5">${room.lokasi || 'Gedung Teknik · Lt. 2'}</p>
+                  <p class="font-bold text-[#0F172A]">${escapeHtml(room.nama_ruangan)}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(room.lokasi || 'Gedung Teknik · Lt. 2')}</p>
                 </div>
               </div>
             </td>
@@ -972,10 +1026,59 @@
       document.getElementById('room-photo-filename').textContent = file.name;
       const reader = new FileReader();
       reader.onload = function (e) {
-        pendingPhotoDataUrl = e.target.result;
-        document.getElementById('room-photo-preview').src = pendingPhotoDataUrl;
+        const img = new Image();
+        img.onload = function () {
+          const maxWidth = 640;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('room-photo-preview').src = pendingPhotoDataUrl;
+        };
+        img.onerror = function () {
+          pendingPhotoDataUrl = e.target.result;
+          document.getElementById('room-photo-preview').src = pendingPhotoDataUrl;
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    async function persistRoomToBackend(method, url, roomData) {
+      if (typeof apiRequest !== 'function') return null;
+
+      const payload = {
+        nama_ruangan: roomData.nama_ruangan,
+        lokasi: roomData.lokasi,
+        kapasitas: roomData.kapasitas,
+        kapasitas_total: roomData.kapasitas,
+        jumlah_pc: roomData.jumlah_pc,
+        pc_aktif: roomData.jumlah_pc,
+        fasilitas: roomData.fasilitas.join(', '),
+        status: roomData.status,
+        status_lab: roomData.status,
+        foto_url: roomData.foto_url
+      };
+
+      try {
+        return await apiRequest(url, {
+          method,
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        if (method === 'PUT') {
+          try {
+            return await apiRequest(url, {
+              method: 'PATCH',
+              body: JSON.stringify(payload)
+            });
+          } catch (_) {}
+        }
+        return null;
+      }
     }
 
     async function handleSaveRoom(event) {
@@ -1010,16 +1113,10 @@
           };
 
           allRooms[existingIndex] = updatedRoom;
-
-          try {
-            await apiRequest(`/rooms/${editId}`, {
-              method: 'PUT',
-              body: JSON.stringify(updatedRoom)
-            });
-          } catch (_) {}
-
+          await persistRoomToBackend('PUT', `/rooms/${editId}`, updatedRoom);
           saveRoomsToLocal();
-          showRoomToast(`Data "${namaRuangan}" berhasil diperbarui.`);
+          broadcastRoomsChanged();
+          showRoomToast(`Data "${namaRuangan}" berhasil diperbarui dan disinkronkan.`);
         }
       } else {
         const nextId = allRooms.reduce((maxId, r) => Math.max(maxId, Number(r.id) || 0), 0) + 1;
@@ -1034,20 +1131,16 @@
           foto_url: pendingPhotoDataUrl || FALLBACK_ROOM_THUMB
         };
 
-        try {
-          const res = await apiRequest('/rooms', {
-            method: 'POST',
-            body: JSON.stringify(newRoom)
-          });
-          const created = res.data || res.room || res;
-          if (created && created.id) {
-            newRoom.id = created.id;
-          }
-        } catch (_) {}
+        const res = await persistRoomToBackend('POST', '/rooms', newRoom);
+        const created = res && (res.data || res.room || res);
+        if (created && created.id) {
+          newRoom.id = Number(created.id);
+        }
 
         allRooms.push(newRoom);
         saveRoomsToLocal();
-        showRoomToast(`Ruangan baru "${namaRuangan}" berhasil ditambahkan.`);
+        broadcastRoomsChanged();
+        showRoomToast(`Ruangan baru "${namaRuangan}" berhasil ditambahkan dan disinkronkan.`);
       }
 
       saveBtn.disabled = false;
@@ -1075,11 +1168,14 @@
 
       allRooms = allRooms.filter((r) => Number(r.id) !== pendingDeleteRoomId);
 
-      try {
-        await apiRequest(`/rooms/${pendingDeleteRoomId}`, { method: 'DELETE' });
-      } catch (_) {}
+      if (typeof apiRequest === 'function') {
+        try {
+          await apiRequest(`/rooms/${pendingDeleteRoomId}`, { method: 'DELETE' });
+        } catch (_) {}
+      }
 
       saveRoomsToLocal();
+      broadcastRoomsChanged();
       closeDeleteRoomModal();
       renderRoomsTable();
       if (target) {
