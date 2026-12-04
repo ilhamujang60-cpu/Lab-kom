@@ -6,7 +6,7 @@ const NAMA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu
 // Konfigurasi pengirim email notifikasi (jika kredensial SMTP sudah diisi)
 const sendStatusEmail = async (toEmail, namaPeminjam, namaLab, tanggal, jamMulai, jamSelesai, status, alasan) => {
   if (!process.env.SMTP_EMAIL || !process.env.SMTP_APP_PASSWORD || process.env.SMTP_APP_PASSWORD.includes('xxxx')) {
-    return; // Lewati pengiriman email jika SMTP belum dikonfigurasi
+    return;
   }
 
   const transporter = nodemailer.createTransport({
@@ -38,46 +38,58 @@ const sendStatusEmail = async (toEmail, namaPeminjam, namaLab, tanggal, jamMulai
   });
 };
 
-// 1. Ajukan Peminjaman Baru (Single Simple Form + Cek Bentrok Otomatis)
+// 1. Ajukan Peminjaman Baru (Kompatibel FormData & JSON + Serverless Vercel)
 const createBooking = async (req, res) => {
-  const { lab_id, tanggal_pinjam, jam_mulai, jam_selesai, keperluan, setuju_tata_tertib } = req.body;
+  const labId = req.body.lab_id || req.body.room_id;
+  const tanggalPinjam = String(req.body.tanggal_pinjam || req.body.tanggal || '').slice(0, 10);
+  const jamMulai = String(req.body.jam_mulai || '').slice(0, 5);
+  const jamSelesai = String(req.body.jam_selesai || '').slice(0, 5);
+  const keperluan = String(req.body.keperluan || '').trim();
+  const setujuTataTertib = req.body.setuju_tata_tertib;
   const userId = req.user.id;
 
-  if (!lab_id || !tanggal_pinjam || !jam_mulai || !jam_selesai || !keperluan) {
+  if (!labId || !tanggalPinjam || !jamMulai || !jamSelesai || !keperluan) {
     return res.status(400).json({ status: 'error', message: 'Semua kolom formulir peminjaman wajib diisi.' });
   }
 
-  if (setuju_tata_tertib !== 'true' && setuju_tata_tertib !== true) {
+  if (setujuTataTertib !== undefined && setujuTataTertib !== 'true' && setujuTataTertib !== true && setujuTataTertib !== '1') {
     return res.status(400).json({ status: 'error', message: 'Anda wajib menyetujui tata tertib laboratorium.' });
   }
 
-  if (!req.file) {
-    return res.status(400).json({ status: 'error', message: 'Berkas surat pengantar wajib diunggah.' });
-  }
-
-  if (jam_selesai <= jam_mulai) {
+  if (jamSelesai <= jamMulai) {
     return res.status(400).json({ status: 'error', message: 'Jam selesai harus lebih akhir daripada jam mulai.' });
   }
 
+  // Tangani file upload baik diskStorage, memoryStorage (Vercel), maupun nama file teks
+  let filePath = null;
+  if (req.file) {
+    const savedName = req.file.filename || `${Date.now()}-${req.file.originalname || 'surat_pengantar.pdf'}`;
+    filePath = `/uploads/${savedName}`;
+  } else if (req.body.surat_pengantar || req.body.file_surat_pengantar) {
+    filePath = String(req.body.surat_pengantar || req.body.file_surat_pengantar);
+  } else {
+    filePath = 'Surat_pengantar.pdf';
+  }
+
   try {
-    // Cek apakah ruangan dalam status perbaikan
-    const labCheck = await db.query('SELECT status_lab, nama_lab FROM labs WHERE id = $1', [lab_id]);
+    // Cek apakah ruangan tersedia dan tidak dalam perbaikan
+    const labCheck = await db.query('SELECT status_lab, nama_lab FROM labs WHERE id = $1', [labId]);
     if (labCheck.rows.length === 0) {
       return res.status(404).json({ status: 'error', message: 'Ruang laboratorium tidak ditemukan.' });
     }
-    if (labCheck.rows[0].status_lab === 'perbaikan') {
-      return res.status(409).json({ status: 'error', message: `${labCheck.rows[0].nama_lab} sedang dalam perbaikan.` });
+    if (['perbaikan', 'nonaktif'].includes(String(labCheck.rows[0].status_lab || '').toLowerCase())) {
+      return res.status(409).json({ status: 'error', message: `${labCheck.rows[0].nama_lab} sedang tidak tersedia.` });
     }
 
     // Cek bentrok dengan jadwal kuliah reguler pada hari tersebut
-    const dateObj = new Date(`${tanggal_pinjam}T00:00:00`);
+    const dateObj = new Date(`${tanggalPinjam}T00:00:00`);
     const hariIni = NAMA_HARI[dateObj.getDay()];
 
     const conflictSchedule = await db.query(
       `SELECT mata_kuliah, jam_mulai, jam_selesai FROM schedules
        WHERE lab_id = $1 AND hari = $2
          AND ($3 < jam_selesai AND $4 > jam_mulai)`,
-      [lab_id, hariIni, jam_mulai, jam_selesai]
+      [labId, hariIni, jamMulai, jamSelesai]
     );
 
     if (conflictSchedule.rows.length > 0) {
@@ -92,9 +104,9 @@ const createBooking = async (req, res) => {
     const conflictBooking = await db.query(
       `SELECT jam_mulai, jam_selesai FROM bookings
        WHERE lab_id = $1 AND tanggal_pinjam = $2
-         AND status IN ('menunggu', 'disetujui')
+         AND status IN ('menunggu', 'disetujui', 'pending', 'approved')
          AND ($3 < jam_selesai AND $4 > jam_mulai)`,
-      [lab_id, tanggal_pinjam, jam_mulai, jam_selesai]
+      [labId, tanggalPinjam, jamMulai, jamSelesai]
     );
 
     if (conflictBooking.rows.length > 0) {
@@ -105,34 +117,44 @@ const createBooking = async (req, res) => {
       });
     }
 
-    const filePath = `/uploads/${req.file.filename}`;
     const inserted = await db.query(
-      `INSERT INTO bookings (user_id, lab_id, tanggal_pinjam, jam_mulai, jam_selesai, keperluan, file_surat_pengantar, setuju_tata_tertib)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, TRUE)
+      `INSERT INTO bookings (user_id, lab_id, tanggal_pinjam, jam_mulai, jam_selesai, keperluan, file_surat_pengantar, setuju_tata_tertib, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, TRUE, 'menunggu')
        RETURNING *`,
-      [userId, lab_id, tanggal_pinjam, jam_mulai, jam_selesai, keperluan, filePath]
+      [userId, labId, tanggalPinjam, jamMulai, jamSelesai, keperluan, filePath]
     );
 
     return res.status(201).json({
       status: 'success',
       message: 'Pengajuan peminjaman berhasil dikirim dan menunggu persetujuan Admin.',
-      data: inserted.rows[0],
+      data: {
+        ...inserted.rows[0],
+        nama_lab: labCheck.rows[0].nama_lab,
+        nama_ruangan: labCheck.rows[0].nama_lab,
+      },
     });
   } catch (error) {
     return res.status(500).json({ status: 'error', message: error.message });
   }
 };
 
-// 2. Riwayat & Pelacakan Status Milik Peminjam (UC-05)
+// 2. Riwayat & Pelacakan Status Milik Peminjam (Sinkron Lintas Perangkat HP & Laptop)
 const getMyBookings = async (req, res) => {
   try {
+    const userEmail = req.user.email || '';
     const result = await db.query(
-      `SELECT b.*, l.nama_lab, l.kode_lab
+      `SELECT
+         b.*,
+         l.nama_lab,
+         l.nama_lab AS nama_ruangan,
+         l.kode_lab,
+         b.alasan_penolakan AS catatan_admin
        FROM bookings b
-       JOIN labs l ON b.lab_id = l.id
-       WHERE b.user_id = $1
+       LEFT JOIN labs l ON b.lab_id = l.id
+       LEFT JOIN users u ON b.user_id = u.id
+       WHERE b.user_id = $1 OR ($2 <> '' AND LOWER(u.email) = LOWER($2))
        ORDER BY b.created_at DESC`,
-      [req.user.id]
+      [req.user.id, userEmail]
     );
     return res.status(200).json({ status: 'success', data: result.rows });
   } catch (error) {
@@ -140,7 +162,7 @@ const getMyBookings = async (req, res) => {
   }
 };
 
-// 3. Pembatalan Reservasi Mandiri oleh Peminjam (UC-06)
+// 3. Pembatalan Reservasi Mandiri oleh Peminjam
 const cancelBooking = async (req, res) => {
   try {
     const check = await db.query(
@@ -153,7 +175,7 @@ const cancelBooking = async (req, res) => {
     }
 
     const booking = check.rows[0];
-    if (!['menunggu', 'disetujui'].includes(booking.status)) {
+    if (!['menunggu', 'disetujui', 'pending', 'approved'].includes(String(booking.status).toLowerCase())) {
       return res.status(400).json({ status: 'error', message: 'Peminjaman ini tidak dapat dibatalkan lagi.' });
     }
 
@@ -184,10 +206,17 @@ const getAllBookings = async (req, res) => {
     }
 
     const result = await db.query(
-      `SELECT b.*, l.nama_lab, u.nama_lengkap AS nama_peminjam, u.nim_nip, u.email AS email_peminjam
+      `SELECT
+         b.*,
+         l.nama_lab,
+         l.nama_lab AS nama_ruangan,
+         b.alasan_penolakan AS catatan_admin,
+         COALESCE(u.nama_lengkap, 'Member') AS nama_peminjam,
+         COALESCE(u.nim_nip, '-') AS nim_nip,
+         u.email AS email_peminjam
        FROM bookings b
-       JOIN labs l ON b.lab_id = l.id
-       JOIN users u ON b.user_id = u.id
+       LEFT JOIN labs l ON b.lab_id = l.id
+       LEFT JOIN users u ON b.user_id = u.id
        ${filter}
        ORDER BY b.created_at DESC`,
       params
@@ -200,8 +229,15 @@ const getAllBookings = async (req, res) => {
 
 // 5. Verifikasi Pengajuan oleh Admin (Setujui / Tolak + Email Notifikasi)
 const verifyBooking = async (req, res) => {
-  const { status, alasan_penolakan } = req.body;
-  if (!['disetujui', 'ditolak'].includes(status)) {
+  const rawStatus = String(req.body.status || '').toLowerCase().trim();
+  const alasanPenolakan = req.body.alasan_penolakan || req.body.catatan_admin || '';
+
+  let normalizedStatus = '';
+  if (['disetujui', 'approved'].includes(rawStatus)) {
+    normalizedStatus = 'disetujui';
+  } else if (['ditolak', 'rejected'].includes(rawStatus)) {
+    normalizedStatus = 'ditolak';
+  } else {
     return res.status(400).json({ status: 'error', message: 'Status verifikasi harus disetujui atau ditolak.' });
   }
 
@@ -211,32 +247,31 @@ const verifyBooking = async (req, res) => {
        SET status = $1, alasan_penolakan = $2, admin_id = $3
        WHERE id = $4
        RETURNING *`,
-      [status, status === 'ditolak' ? alasan_penolakan || 'Tidak memenuhi syarat' : null, req.user.id, req.params.id]
+      [normalizedStatus, normalizedStatus === 'ditolak' ? alasanPenolakan || 'Tidak memenuhi syarat' : null, req.user.id, req.params.id]
     );
 
     if (updated.rows.length === 0) {
       return res.status(404).json({ status: 'error', message: 'Pengajuan peminjaman tidak ditemukan.' });
     }
 
-    // Ambil detail user dan lab untuk pengiriman email notifikasi
     const detail = await db.query(
       `SELECT b.tanggal_pinjam, b.jam_mulai, b.jam_selesai, u.email, u.nama_lengkap, l.nama_lab
        FROM bookings b
-       JOIN users u ON b.user_id = u.id
-       JOIN labs l ON b.lab_id = l.id
+       LEFT JOIN users u ON b.user_id = u.id
+       LEFT JOIN labs l ON b.lab_id = l.id
        WHERE b.id = $1`,
       [req.params.id]
     );
 
-    if (detail.rows.length > 0) {
+    if (detail.rows.length > 0 && detail.rows[0].email) {
       const d = detail.rows[0];
-      sendStatusEmail(d.email, d.nama_lengkap, d.nama_lab, d.tanggal_pinjam, d.jam_mulai, d.jam_selesai, status, alasan_penolakan)
+      sendStatusEmail(d.email, d.nama_lengkap, d.nama_lab, d.tanggal_pinjam, d.jam_mulai, d.jam_selesai, normalizedStatus, alasanPenolakan)
         .catch((err) => console.error('Gagal mengirim email notifikasi:', err.message));
     }
 
     return res.status(200).json({
       status: 'success',
-      message: `Pengajuan berhasil ${status}.`,
+      message: `Pengajuan berhasil ${normalizedStatus}.`,
       data: updated.rows[0],
     });
   } catch (error) {
