@@ -174,7 +174,7 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
-            <span id="notif-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+            <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#38BDF8]"></span>
           </button>
 
           <div
@@ -198,6 +198,7 @@
           >
             <img
               src="assets/user.png"
+              onerror="this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;40&quot; height=&quot;40&quot; viewBox=&quot;0 0 40 40&quot;><rect width=&quot;40&quot; height=&quot;40&quot; rx=&quot;20&quot; fill=&quot;#DBEAFE&quot;/><circle cx=&quot;20&quot; cy=&quot;15&quot; r=&quot;6&quot; fill=&quot;#1D4ED8&quot;/><path d=&quot;M9 34c2-6 7-9 11-9s9 3 11 9&quot; fill=&quot;#1D4ED8&quot;/></svg>');"
               alt="Foto Profil Admin"
               class="w-10 h-10 rounded-full object-cover border-2 border-white/85 bg-white shrink-0"
             />
@@ -270,7 +271,7 @@
           <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <span id="current-date-pill">Rabu, 25 November 2026</span>
+          <span id="current-date-pill">-</span>
         </div>
       </div>
 
@@ -281,8 +282,8 @@
         <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs flex items-start justify-between gap-3">
           <div>
             <p class="text-xs font-medium text-slate-500">Total Booking Hari Ini</p>
-            <p id="stat-total-today" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">24</p>
-            <p class="mt-2 text-[11px] font-semibold text-emerald-600">&uarr; 12% dari kemarin</p>
+            <p id="stat-total-today" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">0</p>
+            <p id="stat-today-sub" class="mt-2 text-[11px] font-semibold text-slate-400">Pengajuan pada hari ini</p>
           </div>
           <div class="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -319,16 +320,16 @@
           </div>
         </div>
 
-        <!-- Kartu 4: Total Pengguna -->
+        <!-- Kartu 4: Total Booking Terdaftar -->
         <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs flex items-start justify-between gap-3">
           <div>
-            <p class="text-xs font-medium text-slate-500">Total Pengguna</p>
-            <p class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">1.284</p>
-            <p class="mt-2 text-[11px] text-slate-400">Mahasiswa &amp; dosen</p>
+            <p class="text-xs font-medium text-slate-500">Total Riwayat Booking</p>
+            <p id="stat-total-bookings" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-[#0F172A] leading-none">0</p>
+            <p class="mt-2 text-[11px] text-slate-400">Seluruh pengajuan sistem</p>
           </div>
           <div class="w-9 h-9 rounded-xl bg-[#F3E8FF] text-[#7E22CE] flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
           </div>
         </div>
@@ -606,7 +607,7 @@
   <script src="js/api.js"></script>
   <script src="js/realtime-notif.js"></script>
   <script>
-    const session = requireRole('admin');
+    const session = typeof requireRole === 'function' ? requireRole('admin') : null;
     const currentUser = (session && session.user) ? session.user : {
       nama: "Jum'atul Fitri",
       nim_nip: '720819310801',
@@ -624,65 +625,20 @@
       '2': 'Lab Komputer 2'
     };
 
-    const DEFAULT_ADMIN_QUEUE = [
-      {
-        id: 1,
-        kode_booking: 'LB-01-261130-001',
-        room_id: 1,
-        room_name: 'Lab Komputer 1',
-        nama_peminjam: 'User',
-        nim_nip: '2401111335',
-        tanggal: '2026-11-30',
-        jam_mulai: '08:00',
-        jam_selesai: '10:00',
-        jumlah_peserta: 25,
-        keperluan: 'Praktikum Pemrograman Web',
-        surat_pengantar: 'Surat_pengantar_web.pdf',
-        status: 'pending',
-        catatan_admin: '',
-        created_at: '2026-11-25T08:15:00'
-      },
-      {
-        id: 2,
-        kode_booking: 'LB-02-261125-014',
-        room_id: 2,
-        room_name: 'Lab Komputer 2',
-        nama_peminjam: 'User',
-        nim_nip: '2401111335',
-        tanggal: '2026-11-25',
-        jam_mulai: '10:00',
-        jam_selesai: '12:00',
-        jumlah_peserta: 25,
-        keperluan: 'Praktikum Web',
-        surat_pengantar: 'Surat_pengantar_web.pdf',
-        status: 'pending',
-        catatan_admin: '',
-        created_at: '2026-11-24T14:20:00'
-      },
-      {
-        id: 3,
-        kode_booking: 'LB-01-261126-008',
-        room_id: 1,
-        room_name: 'Lab Komputer 1',
-        nama_peminjam: 'Siti Rahmawati',
-        nim_nip: '2401111340',
-        tanggal: '2026-11-26',
-        jam_mulai: '08:00',
-        jam_selesai: '10:00',
-        jumlah_peserta: 18,
-        keperluan: 'Diskusi tugas akhir',
-        surat_pengantar: 'Surat_tugas_akhir.pdf',
-        status: 'approved',
-        catatan_admin: '',
-        created_at: '2026-11-23T09:10:00'
-      }
-    ];
-
     let allBookings = [];
     let targetRejectCode = null;
+    let isLoadingQueue = false;
+
+    function getLocalTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     function initAdminHeader() {
-      const displayName = currentUser.nama || "Jum'atul Fitri";
+      const displayName = currentUser.nama_lengkap || currentUser.nama || "Jum'atul Fitri";
       document.getElementById('nav-user-name').textContent = displayName;
       document.getElementById('dropdown-user-name').textContent = displayName;
       document.getElementById('dropdown-user-email').textContent = currentUser.email || 'admin@kampus.ac.id';
@@ -700,15 +656,68 @@
         year: 'numeric'
       }).format(now);
 
-      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-      document.getElementById('export-month-picker').value = ym;
+      const monthInput = document.getElementById('export-month-picker');
+      if (!monthInput.value) {
+        monthInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      }
     }
 
     function normalizeStatus(raw) {
-      const s = String(raw || 'pending').toLowerCase();
-      if (s === 'approved' || s === 'disetujui' || s === 'completed' || s === 'selesai') return 'approved';
-      if (s === 'rejected' || s === 'ditolak' || s === 'cancelled' || s === 'dibatalkan') return 'rejected';
+      const s = String(raw || 'pending').toLowerCase().trim();
+      if (['approved', 'disetujui', 'completed', 'selesai'].includes(s)) return 'approved';
+      if (['rejected', 'ditolak', 'cancelled', 'dibatalkan'].includes(s)) return 'rejected';
       return 'pending';
+    }
+
+    function normalizeDateOnly(rawDate) {
+      if (!rawDate) return getLocalTodayIso();
+      const str = String(rawDate).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(str)) {
+        const dt = new Date(str);
+        if (!Number.isNaN(dt.getTime())) {
+          const y = dt.getFullYear();
+          const m = String(dt.getMonth() + 1).padStart(2, '0');
+          const d = String(dt.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        }
+        return str.slice(0, 10);
+      }
+      return str.slice(0, 10);
+    }
+
+    function normalizeBookingRecord(item, fallbackIndex = 1) {
+      const labId = Number(item.room_id ?? item.lab_id ?? 1) || 1;
+      const isoDate = normalizeDateOnly(item.tanggal ?? item.tanggal_pinjam);
+      const dateCompact = isoDate.replace(/-/g, '').slice(2) || '261204';
+      const idPart = String(item.id ?? fallbackIndex).padStart(3, '0');
+      const code = item.kode_booking || `LB-${String(labId).padStart(2, '0')}-${dateCompact}-${idPart}`;
+
+      const borrowerName =
+        item.nama_peminjam ||
+        item.nama_lengkap ||
+        item.user_nama ||
+        item.peminjam ||
+        item.nim_nip ||
+        `User #${item.user_id || fallbackIndex}`;
+
+      return {
+        id: item.id ?? Date.now() + fallbackIndex,
+        kode_booking: code,
+        user_id: item.user_id ?? null,
+        room_id: labId,
+        room_name: item.room_name || item.nama_ruangan || item.nama_lab || ROOM_NAMES[String(labId)] || `Lab Komputer ${labId}`,
+        nama_peminjam: borrowerName,
+        nim_nip: item.nim_nip || '-',
+        tanggal: isoDate,
+        jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
+        jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
+        jumlah_peserta: Number(item.jumlah_peserta ?? item.peserta ?? 20),
+        keperluan: item.keperluan || 'Peminjaman Lab',
+        surat_pengantar: item.surat_pengantar || item.file_surat_pengantar || 'Surat_pengantar.pdf',
+        status: normalizeStatus(item.status),
+        catatan_admin: item.catatan_admin || item.alasan_penolakan || '',
+        created_at: item.created_at || `${isoDate}T08:00:00`
+      };
     }
 
     function formatShortDate(isoDate) {
@@ -732,75 +741,67 @@
     }
 
     async function loadAdminQueue() {
-      const mapByCode = new Map();
-
-      DEFAULT_ADMIN_QUEUE.forEach((item) => {
-        mapByCode.set(item.kode_booking, { ...item });
-      });
+      if (isLoadingQueue) return;
+      isLoadingQueue = true;
 
       try {
-        const localList = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
-        localList.forEach((item) => {
-          const labId = item.room_id || 1;
-          const code = item.kode_booking || `LB-${String(labId).padStart(2, '0')}-${String(item.id || Date.now()).slice(-3)}`;
-          mapByCode.set(code, {
-            id: item.id || Date.now(),
-            kode_booking: code,
-            room_id: labId,
-            room_name: item.room_name || ROOM_NAMES[String(labId)] || `Lab Komputer ${labId}`,
-            nama_peminjam: item.nama_peminjam || 'User',
-            nim_nip: item.nim_nip || '-',
-            tanggal: String(item.tanggal || '').slice(0, 10),
-            jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
-            jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
-            jumlah_peserta: item.jumlah_peserta || 20,
-            keperluan: item.keperluan || 'Peminjaman Lab',
-            surat_pengantar: item.surat_pengantar || 'Surat_pengantar.pdf',
-            status: normalizeStatus(item.status),
-            catatan_admin: item.catatan_admin || '',
-            created_at: item.created_at || new Date().toISOString()
-          });
-        });
-      } catch (_) {}
+        const mergedMap = new Map();
 
-      try {
-        const res = await apiRequest('/bookings');
-        const list = Array.isArray(res) ? res : (res.data || res.bookings || []);
-        list.forEach((item) => {
-          const labId = item.room_id || 1;
-          const isoDate = String(item.tanggal || '2026-11-30').slice(0, 10);
-          const dateParts = isoDate.split('-');
-          const fallbackCode = `LB-${String(labId).padStart(2, '0')}-${(dateParts[0] || '2026').slice(-2)}${dateParts[1] || '11'}${dateParts[2] || '30'}-${String(item.id || 1).padStart(3, '0')}`;
-          const code = item.kode_booking || fallbackCode;
+        // 1. Muat data tersimpan lokal terlebih dahulu
+        try {
+          const localList = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
+          if (Array.isArray(localList)) {
+            localList.forEach((raw, idx) => {
+              const norm = normalizeBookingRecord(raw, idx + 1);
+              mergedMap.set(norm.kode_booking, norm);
+            });
+          }
+        } catch (_) {}
 
-          mapByCode.set(code, {
-            id: item.id,
-            kode_booking: code,
-            room_id: labId,
-            room_name: item.room_name || item.nama_ruangan || ROOM_NAMES[String(labId)] || `Lab Komputer ${labId}`,
-            nama_peminjam: item.nama_peminjam || item.user_nama || 'User',
-            nim_nip: item.nim_nip || '-',
-            tanggal: isoDate,
-            jam_mulai: String(item.jam_mulai || '08:00').slice(0, 5),
-            jam_selesai: String(item.jam_selesai || '10:00').slice(0, 5),
-            jumlah_peserta: item.jumlah_peserta || 20,
-            keperluan: item.keperluan || 'Peminjaman Lab',
-            surat_pengantar: item.surat_pengantar || 'Surat_pengantar.pdf',
-            status: normalizeStatus(item.status),
-            catatan_admin: item.catatan_admin || '',
-            created_at: item.created_at || new Date().toISOString()
-          });
-        });
-      } catch (_) {}
+        // 2. Muat data terbaru dari API backend
+        if (typeof apiRequest === 'function') {
+          try {
+            const res = await apiRequest('/bookings');
+            const rawList = Array.isArray(res)
+              ? res
+              : (Array.isArray(res?.data) ? res.data : (Array.isArray(res?.bookings) ? res.bookings : []));
 
-      allBookings = Array.from(mapByCode.values());
-      renderAdminView();
+            rawList.forEach((raw, idx) => {
+              const norm = normalizeBookingRecord(raw, idx + 1);
+              // Cocokkan juga jika record lokal memakai id yang sama dengan record API
+              const matchedLocalKey = Array.from(mergedMap.entries()).find(
+                ([, existing]) => String(existing.id) === String(norm.id)
+              )?.[0];
+              if (matchedLocalKey && matchedLocalKey !== norm.kode_booking) {
+                mergedMap.delete(matchedLocalKey);
+              }
+              mergedMap.set(norm.kode_booking, norm);
+            });
+          } catch (_) {}
+        }
+
+        allBookings = Array.from(mergedMap.values());
+        renderAdminView();
+      } finally {
+        isLoadingQueue = false;
+      }
     }
 
-    // Hook otomatis dari js/realtime-notif.js saat ada booking baru masuk
     window.onLabkomRealtimeSync = function () {
       loadAdminQueue();
     };
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'labkom_saved_bookings' || e.key === 'labkom_user_notifications') {
+        loadAdminQueue();
+      }
+    });
+
+    if (syncChannel) {
+      syncChannel.onmessage = () => {
+        loadAdminQueue();
+      };
+    }
 
     function getStatusBadgeHtml(status) {
       if (status === 'pending') {
@@ -813,9 +814,13 @@
     }
 
     function renderAdminView() {
+      const todayIso = getLocalTodayIso();
       const pendingItems = allBookings.filter((b) => b.status === 'pending');
+      const todayItems = allBookings.filter((b) => b.tanggal === todayIso);
 
-      document.getElementById('stat-pending-count').textContent = pendingItems.length;
+      document.getElementById('stat-total-today').textContent = String(todayItems.length);
+      document.getElementById('stat-pending-count').textContent = String(pendingItems.length);
+      document.getElementById('stat-total-bookings').textContent = String(allBookings.length);
       document.getElementById('sidebar-pending-pill').textContent = String(pendingItems.length);
       document.getElementById('notif-badge-count').textContent = `${pendingItems.length} Menunggu`;
       document.getElementById('notif-dot').classList.toggle('hidden', pendingItems.length === 0);
@@ -827,7 +832,8 @@
         notifListEl.innerHTML = pendingItems.slice(0, 5).map((item) => `
           <div class="px-4 py-3 hover:bg-slate-50">
             <p class="font-bold text-[#0F172A]">${escapeHtml(item.nama_peminjam)} &middot; ${escapeHtml(item.room_name)}</p>
-            <p class="text-slate-500 mt-0.5">${formatShortDate(item.tanggal)}, ${item.jam_mulai} - ${item.jam_selesai}</p>
+            <p class="text-slate-500 mt-0.5">${formatShortDate(item.tanggal)}, ${escapeHtml(item.jam_mulai)} - ${escapeHtml(item.jam_selesai)}</p>
+            <p class="text-[11px] text-[#2563EB] mt-0.5 truncate">${escapeHtml(item.keperluan)}</p>
           </div>
         `).join('');
       }
@@ -892,7 +898,7 @@
           <td class="py-5 px-4 font-medium text-[#0F172A]">${escapeHtml(item.room_name)}</td>
           <td class="py-5 px-4 text-[#0F172A] leading-snug">
             <span class="block">${formatShortDate(item.tanggal)},</span>
-            <span class="block">${item.jam_mulai} - ${item.jam_selesai}</span>
+            <span class="block">${escapeHtml(item.jam_mulai)} - ${escapeHtml(item.jam_selesai)}</span>
           </td>
           <td class="py-5 px-4 text-slate-600">${escapeHtml(item.keperluan)}</td>
           <td class="py-5 px-4">${getStatusBadgeHtml(item.status)}</td>
@@ -900,6 +906,30 @@
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    async function updateBookingStatusOnServer(bookingItem, newStatus, reasonText) {
+      if (typeof apiRequest !== 'function' || !bookingItem.id) return;
+
+      const endpoints = [
+        { url: `/bookings/${bookingItem.id}/${newStatus === 'approved' ? 'approve' : 'reject'}`, method: 'PATCH', body: newStatus === 'rejected' ? { catatan_admin: reasonText, alasan_penolakan: reasonText } : undefined },
+        { url: `/bookings/${bookingItem.id}/status`, method: 'PATCH', body: { status: newStatus, catatan_admin: reasonText } },
+        { url: `/bookings/${bookingItem.id}`, method: 'PATCH', body: { status: newStatus, catatan_admin: reasonText } }
+      ];
+
+      for (const reqCfg of endpoints) {
+        try {
+          await apiRequest(reqCfg.url, {
+            method: reqCfg.method,
+            ...(reqCfg.body ? { body: JSON.stringify(reqCfg.body) } : {})
+          });
+          return;
+        } catch (err) {
+          if (err.status && err.status !== 404 && err.status !== 405) {
+            break;
+          }
+        }
+      }
     }
 
     // ==================== 1. SETUJUI PENGAJUAN & BROADCAST REAL-TIME ====================
@@ -910,11 +940,9 @@
       target.status = 'approved';
       target.catatan_admin = '';
 
-      try {
-        await apiRequest(`/bookings/${target.id}/approve`, { method: 'PATCH' });
-      } catch (_) {}
-
+      await updateBookingStatusOnServer(target, 'approved', '');
       syncBookingDecisionToStorage(target, 'approved', '');
+
       if (syncChannel) {
         syncChannel.postMessage({ type: 'BOOKING_UPDATED', kode_booking: bookingCode, status: 'approved' });
       }
@@ -956,14 +984,9 @@
       target.status = 'rejected';
       target.catatan_admin = reasonText;
 
-      try {
-        await apiRequest(`/bookings/${target.id}/reject`, {
-          method: 'PATCH',
-          body: JSON.stringify({ catatan_admin: reasonText })
-        });
-      } catch (_) {}
-
+      await updateBookingStatusOnServer(target, 'rejected', reasonText);
       syncBookingDecisionToStorage(target, 'rejected', reasonText);
+
       if (syncChannel) {
         syncChannel.postMessage({ type: 'BOOKING_UPDATED', kode_booking: target.kode_booking, status: 'rejected' });
       }
@@ -977,10 +1000,10 @@
     function syncBookingDecisionToStorage(bookingItem, newStatus, reasonText) {
       try {
         const localList = JSON.parse(localStorage.getItem('labkom_saved_bookings') || '[]');
-        const exists = localList.some((entry) => entry.kode_booking === bookingItem.kode_booking);
+        const exists = localList.some((entry) => entry.kode_booking === bookingItem.kode_booking || String(entry.id) === String(bookingItem.id));
         if (exists) {
           const updated = localList.map((entry) =>
-            entry.kode_booking === bookingItem.kode_booking
+            (entry.kode_booking === bookingItem.kode_booking || String(entry.id) === String(bookingItem.id))
               ? { ...entry, status: newStatus, catatan_admin: reasonText }
               : entry
           );
@@ -1170,6 +1193,7 @@
 
     initAdminHeader();
     loadAdminQueue();
+    setInterval(loadAdminQueue, 10000);
   </script>
 </body>
 </html>
