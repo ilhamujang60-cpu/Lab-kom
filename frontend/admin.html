@@ -908,27 +908,20 @@
       });
     }
 
-    async function updateBookingStatusOnServer(bookingItem, newStatus, reasonText) {
+   async function updateBookingStatusOnServer(bookingItem, newStatus, reasonText) {
       if (typeof apiRequest !== 'function' || !bookingItem.id) return;
 
-      const endpoints = [
-        { url: `/bookings/${bookingItem.id}/${newStatus === 'approved' ? 'approve' : 'reject'}`, method: 'PATCH', body: newStatus === 'rejected' ? { catatan_admin: reasonText, alasan_penolakan: reasonText } : undefined },
-        { url: `/bookings/${bookingItem.id}/status`, method: 'PATCH', body: { status: newStatus, catatan_admin: reasonText } },
-        { url: `/bookings/${bookingItem.id}`, method: 'PATCH', body: { status: newStatus, catatan_admin: reasonText } }
-      ];
-
-      for (const reqCfg of endpoints) {
-        try {
-          await apiRequest(reqCfg.url, {
-            method: reqCfg.method,
-            ...(reqCfg.body ? { body: JSON.stringify(reqCfg.body) } : {})
-          });
-          return;
-        } catch (err) {
-          if (err.status && err.status !== 404 && err.status !== 405) {
-            break;
-          }
-        }
+      try {
+        await apiRequest(`/bookings/${bookingItem.id}/verify`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            status: newStatus,
+            catatan_admin: reasonText || ''
+          })
+        });
+      } catch (err) {
+        console.error('Gagal memverifikasi booking di server:', err);
+        alert('Gagal menyimpan verifikasi ke server: ' + (err.message || 'Cek koneksi backend'));
       }
     }
 
